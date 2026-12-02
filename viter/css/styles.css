@@ -89,8 +89,8 @@ p{margin:0 0 1em}
 .mq-track{display:flex;width:max-content;animation:mq 28s linear infinite}
 .mq:hover .mq-track{animation-play-state:paused}
 .mq-dup{display:flex}
-.mq-item{display:flex;align-items:center;justify-content:center;height:72px;padding:0 44px;text-decoration:none;filter:grayscale(1);opacity:.7;transition:filter .3s,opacity .3s}
-.mq-item:hover{filter:none;opacity:1}
+.mq-item{display:flex;align-items:center;justify-content:center;height:72px;padding:0 44px;text-decoration:none;transition:transform .3s}
+.mq-item:hover{transform:scale(1.06)}
 .mq-logo{height:38px;width:auto}
 .mq-txt,.seca{font:800 2.1rem/1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.04em;color:#e2001a}
 @keyframes mq{to{transform:translateX(-50%)}}
