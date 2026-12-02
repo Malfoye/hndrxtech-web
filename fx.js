@@ -11,6 +11,7 @@
   var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
   var rand = function (a, b) { return a + Math.random() * (b - a); };
   var pick = function (a) { return a[(Math.random() * a.length) | 0]; };
+  var LIGHT = function () { return document.documentElement.getAttribute("data-theme") === "light"; };
   var langHooks = [];
   new MutationObserver(function () { langHooks.forEach(function (f) { f(); }); })
     .observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
@@ -49,7 +50,7 @@
       gx = 50 + cx * 60; gy = 40 + cy * 60;
       tilt.style.setProperty("--gx", gx + "%"); tilt.style.setProperty("--gy", gy + "%");
       tilt.style.setProperty("--go", (0.35 + Math.min(1, Math.hypot(cx, cy)) * 0.65).toFixed(2));
-      img.style.filter = "drop-shadow(" + (-cx * 18).toFixed(1) + "px " + (8 - cy * 14).toFixed(1) + "px 26px rgba(225,29,46,.6)) drop-shadow(0 0 2px rgba(255,255,255,.35))";
+      img.style.filter = (LIGHT() ? "invert(1) hue-rotate(180deg) " : "") + "drop-shadow(" + (-cx * 18).toFixed(1) + "px " + (8 - cy * 14).toFixed(1) + "px 26px rgba(225,29,46,.6)) drop-shadow(0 0 2px rgba(255,255,255,.35))";
       if (Math.abs(tx - cx) + Math.abs(ty - cy) > 0.002) requestAnimationFrame(tiltLoop); else tiltOn = false;
     }
     hero.addEventListener("mousemove", function (e) {
@@ -90,7 +91,7 @@
         if (d[i + 3] > 120) {
           var red = Math.random() < 0.22;
           out.push({ hx: r.left - hr.left + x, hy: r.top - hr.top + y, x: 0, y: 0, vx: 0, vy: 0,
-            c: red ? "255,59,72" : (d[i] + "," + d[i + 1] + "," + d[i + 2]), s: step * (red ? 0.9 : 0.75) });
+            c: red ? "255,59,72" : (LIGHT() ? "21,10,12" : d[i] + "," + d[i + 1] + "," + d[i + 2]), s: step * (red ? 0.9 : 0.75) });
         }
       }
       return out;
@@ -115,7 +116,7 @@
     function frame(now) {
       var t = (now - t0) / 1000, settled = true;
       ctx.globalCompositeOperation = "destination-out"; ctx.fillStyle = "rgba(0,0,0,.32)"; ctx.fillRect(0, 0, W, H);
-      ctx.globalCompositeOperation = "lighter";
+      ctx.globalCompositeOperation = LIGHT() ? "source-over" : "lighter";
       for (var i = 0; i < parts.length; i++) {
         var p = parts[i];
         if (t < 1.05) { p.vx *= 0.955; p.vy = p.vy * 0.955 + 0.06; }
@@ -245,7 +246,11 @@
         }, i * 120);
       })(i);
     };
-    if (!RM) setInterval(function () { if (visible && active && Math.random() < 0.5) heart.onclick(); }, 2600);
+    if (!RM) setInterval(function () {
+      if (!visible || !active || Math.random() < 0.6) return;
+      var h = el("span", "", pick(["❤️", "💜", "🔥"])); h.style.setProperty("--dx", rand(-50, 10) + "px");
+      fx.appendChild(h); setTimeout(function () { fx.removeChild(h); }, 1900);
+    }, 4000);
     langHooks.push(labels);
     var io = new IntersectionObserver(function (es) {
       visible = es[0].isIntersecting;
@@ -388,50 +393,52 @@
      ===================================================== */
   (function cursor() {
     if (!FINE || RM) return;
-    var dot = el("div", "cdot"), ring = el("div", "cring"), cv = el("canvas", "ctrail");
-    document.body.appendChild(cv); document.body.appendChild(ring); document.body.appendChild(dot);
-    var x = innerWidth / 2, y = innerHeight / 2, rx = x, ry = y, pts = [], ctx = cv.getContext("2d"), on = false, raf = 0;
+    // keeps the normal cursor; just a short, faint red trail behind it
+    var cv = el("canvas", "ctrail"); document.body.appendChild(cv);
+    var pts = [], ctx = cv.getContext("2d"), raf = 0, LIFE = 140;
     function size() { cv.width = innerWidth * DPR; cv.height = innerHeight * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0); }
     size(); addEventListener("resize", size);
-    document.documentElement.classList.add("cur");
-    function kick() { if (!raf) raf = requestAnimationFrame(loop); }
     addEventListener("mousemove", function (e) {
-      x = e.clientX; y = e.clientY; pts.push({ x: x, y: y, t: performance.now() });
-      if (!on) { on = true; rx = x; ry = y; }
-      document.documentElement.classList.remove("cout");
-      kick();
+      pts.push({ x: e.clientX, y: e.clientY, t: performance.now() });
+      if (!raf) raf = requestAnimationFrame(loop);
     }, { passive: true });
-    document.addEventListener("mouseleave", function () { document.documentElement.classList.add("cout"); });
-    addEventListener("mousedown", function () { ring.classList.add("down"); });
-    addEventListener("mouseup", function () { ring.classList.remove("down"); });
-    var SEL = "a,button,.flip,#wm3d,input,label,[role=button]";
-    document.addEventListener("mouseover", function (e) { ring.classList.toggle("big", !!e.target.closest(SEL)); });
     function loop() {
       raf = 0;
-      rx += (x - rx) * 0.2; ry += (y - ry) * 0.2;
-      dot.style.transform = "translate(" + x + "px," + y + "px)";
-      ring.style.transform = "translate(" + rx.toFixed(1) + "px," + ry.toFixed(1) + "px)";
       var now = performance.now();
-      while (pts.length && now - pts[0].t > 260) pts.shift();
+      while (pts.length && now - pts[0].t > LIFE) pts.shift();
       ctx.clearRect(0, 0, innerWidth, innerHeight);
-      if (pts.length > 1) {
-        ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.shadowColor = "rgba(225,29,46,.9)"; ctx.shadowBlur = 14;
-        for (var i = 1; i < pts.length; i++) {
-          var a = 1 - (now - pts[i].t) / 260;
-          ctx.strokeStyle = "rgba(255," + (40 + a * 60 | 0) + ",60," + (a * 0.7).toFixed(2) + ")"; ctx.lineWidth = a * 5;
-          ctx.beginPath(); ctx.moveTo(pts[i - 1].x, pts[i - 1].y); ctx.lineTo(pts[i].x, pts[i].y); ctx.stroke();
-        }
+      ctx.lineCap = "round"; ctx.shadowColor = "rgba(225,29,46,.6)"; ctx.shadowBlur = 6;
+      for (var i = 1; i < pts.length; i++) {
+        var a = 1 - (now - pts[i].t) / LIFE;
+        ctx.strokeStyle = "rgba(255,70,80," + (a * 0.35).toFixed(2) + ")"; ctx.lineWidth = 0.5 + a * 1.5;
+        ctx.beginPath(); ctx.moveTo(pts[i - 1].x, pts[i - 1].y); ctx.lineTo(pts[i].x, pts[i].y); ctx.stroke();
       }
-      if (pts.length || Math.abs(x - rx) + Math.abs(y - ry) > 0.3) kick();
+      if (pts.length) raf = requestAnimationFrame(loop);
     }
-    // magnetic buttons
-    $$(".btn,.vlink,.auc-bid,.tbtn").forEach(function (b) {
+    // subtle magnetic pull on the main buttons
+    $$(".btn").forEach(function (b) {
       b.addEventListener("mousemove", function (e) {
         var r = b.getBoundingClientRect();
-        b.style.transform = "translate(" + ((e.clientX - r.left - r.width / 2) * 0.25).toFixed(1) + "px," + ((e.clientY - r.top - r.height / 2) * 0.35).toFixed(1) + "px)";
+        b.style.transform = "translate(" + ((e.clientX - r.left - r.width / 2) * 0.1).toFixed(1) + "px," + ((e.clientY - r.top - r.height / 2) * 0.15).toFixed(1) + "px)";
       });
       b.addEventListener("mouseleave", function () { b.style.transform = ""; });
     });
+  })();
+
+  /* glitch text: section titles on hover, hero line now and then */
+  (function glitch() {
+    var els = $$(".h2, .hero h1 .grad, .contact h2 .grad");
+    function sync() { els.forEach(function (e) { e.setAttribute("data-text", e.textContent); }); }
+    els.forEach(function (e) {
+      e.classList.add("gl");
+      if (RM) return;
+      e.addEventListener("mouseenter", function () { hit(e); });
+    });
+    sync(); langHooks.push(sync);
+    function hit(e) { e.classList.remove("on"); void e.offsetWidth; e.classList.add("on"); setTimeout(function () { e.classList.remove("on"); }, 450); }
+    if (RM) return;
+    var hero = $(".hero h1 .grad");
+    (function loop() { setTimeout(function () { if (hero && !document.hidden && scrollY < innerHeight) hit(hero); loop(); }, rand(5000, 9000)); })();
   })();
 
   /* =====================================================
@@ -719,4 +726,58 @@
     requestAnimationFrame(f);
     toast(T("Pulsa ` para volver a la terminal", "Press ` to return to the terminal"));
   }
+  /* ---------- light / dark theme (dark by default) ---------- */
+  (function theme() {
+    var b = $("#thm"), meta = $('meta[name="theme-color"]'); if (!b) return;
+    function paint() { if (meta) meta.content = LIGHT() ? "#f2ecea" : "#060304"; var img = $("#wm3d .wm"); if (img) img.style.filter = ""; }
+    paint();
+    b.addEventListener("click", function () {
+      var go = function () {
+        if (LIGHT()) document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", "light");
+        store("theme", LIGHT() ? "light" : "dark"); paint();
+      };
+      if (document.startViewTransition && !RM) document.startViewTransition(go); else go();
+    });
+  })();
+
+  /* ---------- Pikko stats: real numbers only, from /pikko-stats.json ---------- */
+  (function stats() {
+    var box = $("#pstats"); if (!box || !window.fetch) return;
+    fetch("/pikko-stats.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      if (!d || !d.show) return;
+      box.hidden = false;
+      var bs = $$("b[data-k]", box);
+      function run() {
+        bs.forEach(function (b) {
+          var to = +d[b.dataset.k] || 0, t0 = performance.now();
+          (function f(now) { var k = RM ? 1 : Math.min(1, (now - t0) / 1400); b.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))).toLocaleString("es-MX"); if (k < 1) requestAnimationFrame(f); })(t0);
+        });
+      }
+      var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); run(); } }); io.observe(box);
+    }).catch(function () {});
+  })();
+
+  /* ---------- contact form -> info@hndrxtech.com ---------- */
+  (function contact() {
+    var f = $("#cform"); if (!f) return;
+    var msg = $(".cf-msg", f), btn = $(".cf-send", f);
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var fd = new FormData(f), name = (fd.get("name") || "").trim(), email = (fd.get("email") || "").trim(), text = (fd.get("message") || "").trim();
+      msg.textContent = "";
+      if (fd.get("_honey")) return;
+      if (!name || !text || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg.textContent = T("Llena tu nombre, un correo válido y tu mensaje.", "Please add your name, a valid email and your message."); return; }
+      btn.disabled = true; btn.classList.add("busy");
+      fetch("https://formsubmit.co/ajax/info@hndrxtech.com", {
+        method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({ name: name, email: email, message: text, _subject: "hndrxtech.com: mensaje de " + name, _template: "table", _captcha: "false" })
+      }).then(function (r) { return r.json().then(function (j) { if (!r.ok || String(j.success) === "false") throw 0; }); })
+        .then(function () { f.classList.add("sent"); f.reset(); setTimeout(function () { f.classList.remove("sent"); }, 7000); })
+        .catch(function () {
+          msg.textContent = T("No se pudo enviar. Escríbenos directo a ", "Couldn't send it. Email us at ");
+          var a = el("a"); a.href = "mailto:info@hndrxtech.com?subject=" + encodeURIComponent("hndrxtech.com") + "&body=" + encodeURIComponent(text); a.textContent = "info@hndrxtech.com"; msg.appendChild(a);
+        })
+        .then(function () { btn.disabled = false; btn.classList.remove("busy"); });
+    });
+  })();
 })();

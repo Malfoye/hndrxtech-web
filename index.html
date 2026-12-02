@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="es">
 <head>
+<script>(function(){var d=document.documentElement;try{if(localStorage.getItem("theme")==="light")d.setAttribute("data-theme","light");if(!sessionStorage.getItem("ld")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){d.className+=" ld";sessionStorage.setItem("ld","1")}}catch(e){}})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HNDRX Tech · Productos digitales en México y EE. UU.</title>
@@ -180,10 +181,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media (max-width:900px){.links{display:none}.vgrid,.work{grid-template-columns:1fr}.v{min-height:380px}}
 @media (max-width:620px){.flagship{min-height:500px;padding:28px}.v.side{padding:26px}.subh{margin:44px 0 -26px}section{padding:72px 0}.map{grid-template-columns:1fr}.v{padding:26px}.vlogo{font-size:28px}.mark{width:46px;height:48px}.logo b{display:none}.wm{margin-bottom:22px}.contact{padding:60px 20px}}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="/fx.css">
 <script src="/fx.js" defer></script>
 </head>
 <body>
+<div id="ld" aria-hidden="true"><img src="/img/hndrx-logo.webp" width="1028" height="487" alt=""><i></i></div>
 
 <nav id="nav"><div class="wrap">
   <a href="#" class="logo" aria-label="HNDRX Tech">
@@ -196,7 +200,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <a href="#portafolio" data-i="nav5">Portafolio</a>
     <a href="#ecosistema" data-i="nav1">Ecosistema</a>
   </div>
-  <div class="nr"><button class="tbtn" id="tbtn" aria-label="Terminal" title="Terminal ( ` )">&gt;_</button><div class="lang" role="group" aria-label="Idioma / Language"><button data-l="es" class="on">ES</button><button data-l="en">EN</button></div></div>
+  <div class="nr"><button class="tbtn thm" id="thm" type="button" aria-label="Tema claro u oscuro" title="Tema"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button><button class="tbtn" id="tbtn" aria-label="Terminal" title="Terminal ( ` )">&gt;_</button><div class="lang" role="group" aria-label="Idioma / Language"><button data-l="es" class="on">ES</button><button data-l="en">EN</button></div></div>
 </div></nav>
 
 <header class="hero">
@@ -238,6 +242,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div class="chips"><span>💳 <span data-i="pk7">Tarjeta</span></span><span>🏦 SPEI</span><span>🏪 OXXO</span></div>
       <span class="vlink">pikko.com.mx ↗</span>
     </a>
+  </div>
+  <div class="pstats" id="pstats" hidden>
+    <div><b data-k="items">0</b><span data-i="ps1">artículos publicados</span></div>
+    <div><b data-k="sellers">0</b><span data-i="ps2">vendedores</span></div>
+    <div><b data-k="auctions">0</b><span data-i="ps3">subastas en vivo</span></div>
   </div>
   <div class="auc rv" id="auc">
     <div class="auc-h"><span class="kick" style="margin:0;color:#c6f432" data-i="au1">Pruébalo</span><b data-i="au2">Una subasta de Pikko, aquí mismo.</b><span data-i="au3">Demo en vivo: los otros postores son simulados y no se cobra nada.</span></div>
@@ -370,9 +379,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="orb o1" style="opacity:.25;top:-200px;left:30%"></div>
     <h2 style="position:relative"><span data-i="ct1">¿Tienes una idea?</span><br><span class="grad" data-i="ct2">Construyámosla.</span></h2>
     <p style="position:relative" data-i="ct3">Escríbenos y te respondemos rápido.</p>
-    <div class="cta" style="position:relative">
-      <a href="mailto:info@hndrxtech.com" class="btn b1">✉️ info@hndrxtech.com</a>
-    </div>
+    <form class="cform" id="cform" novalidate>
+      <div class="cf-row">
+        <label><span data-i="cf1">Nombre</span><input name="name" required autocomplete="name" maxlength="80"></label>
+        <label><span data-i="cf2">Correo</span><input name="email" type="email" required autocomplete="email" maxlength="120" inputmode="email"></label>
+      </div>
+      <label><span data-i="cf3">Mensaje</span><textarea name="message" required rows="4" maxlength="3000"></textarea></label>
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn b1 cf-send" type="submit"><span data-i="cf4">Enviar mensaje</span> <b aria-hidden="true">→</b></button>
+      <p class="cf-msg" role="status" aria-live="polite"></p>
+      <div class="cf-ok" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg><b data-i="cf5">Mensaje enviado</b><span data-i="cf6">Te respondemos pronto.</span></div>
+    </form>
+    <p class="cf-alt"><span data-i="cf7">¿Prefieres correo?</span> <a href="mailto:info@hndrxtech.com">info@hndrxtech.com</a></p>
   </div>
 </div></section>
 
@@ -383,7 +401,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <script>
 (function(){
-var EN={sw6:"Retro pixel art",wmh:"✦ click the logo",au1:"Try it",au2:"A Pikko auction, right here.",au3:"Live demo: the other bidders are simulated and nothing is charged.",au4:"Current bid",au5:"Ends in",au6:"Protected payment",fl1:"↻ Specs",fl2:"↺ Back",fl3:"Specs",sp1:"Type",sv1:"Company website",sp2:"Stack",sv2:"HTML, CSS and JavaScript, no frameworks",sp3:"Pages",sp4:"Homepage",sv4:"26 KB of HTML",sp5:"Images",sp6:"Hosting",sp7:"Live since",sv7:"December 2026",sz1:"Online store",sz2:"City",sz3:"Industry",sz4:"Premium cycling",sz5:"Brands",sz6:"Pas Normal Studios and more",sz7:"Status",sl1:"Mobile game",sl2:"Genre",sl3:"Aquarium simulator",sl4:"Platforms",sl5:"Studio",sl6:"Pace",sl7:"Relaxing, no rush",sw3:"Climbing arcade",sw4:"Style",sw5:"🤫 There is a playable version hidden on this site. Hint: open the terminal.",th:"opens the terminal",nav5:"Portfolio",kf:"Main project",tf:"Our focus: Pikko.",tfp:"The live auction marketplace we are building in Mexico, and the ecosystem around it.",ks:"Side project",ts:"Also live.",kp:"Portfolio",tp:"What we\u2019ve built.",tpp:"Websites and games that show what we can do.",sw:"Websites",sg:"Mobile games",k5:"Early projects",t5:"Where we started.",t5p:"The projects HNDRX started with.",lr3:"Mobile game",wa3:"Mobile game",lr1:"Aquarium simulator · iOS and Android",lr2:"Build and care for your own reef in a cozy aquarium.",wa1:"Retro adventure · iOS and Android",wa2:"Ride the elevator as high as you can in this retro pixel art climber.",nav1:"Ecosystem",nav2:"Ventures",nav3:"Services",nav4:"Clients",pill:"Pikko opens December 11",h1a:"We build and run",h1b:"digital products.",hp:"Right now our whole focus is Pikko: live auctions for collectors in Mexico.",mx:"Mexico",c1:"Meet Pikko →",c2:"Contact",k1:"Ecosystem",t1:"One group, two countries.",us:"United States",ym1:"Brands arriving in Mexico",pk1:"Live auctions",wd:"Web development",wd2:"Websites for businesses",k2:"Our ventures",t2:"What we build for ourselves.",pk2:"Opens Dec 11",pk3:"Buy. Sell. Live.",pk4:"Live auctions for collectibles in Mexico, with protected payments.",pk5:"Sneakers",pk6:"Sports cards",pk7:"Card",ym2:"Has it arrived?",ym3:"The international brands already in Mexico and the ones on their way.",ym4:"brands",ym5:"new",ym6:"coming soon",ym7:"Map",ym8:"Explore ↗",k3:"Services",t3:"Your business online, end to end.",s1:"Websites",s1p:"Fast, bilingual and ready for Google.",s2:"Apps & platforms",s2p:"Marketplaces, accounts and live video.",s3:"Payments & e-commerce",s3p:"Cards, SPEI and OXXO.",s4:"Domains & hosting",s4p:"Email, DNS and HTTPS set up.",s5:"SEO",s5p:"Get found first.",s6:"Brand & design",s6p:"Logos, colors and identity.",k4:"Clients",t4:"Recent work.",vt1:"Medical equipment distributor: Hill-Rom, Welch Allyn, Steris and Mortara.",vt2:"pages",vt3:"brands",vt4:"blazing fast",vt5:"View site →",zl1:"Online store for a Miami cycling shop, carrying brands like Pas Normal Studios.",zl2:"No longer online",nx1:"Is your company next?",nx2:"Let's build your website.",nx3:"Get a quote →",ct1:"Got an idea?",ct2:"Let's build it.",ct3:"Write to us and we'll get back to you fast."};
+var EN={ps1:"items listed",ps2:"sellers",ps3:"live auctions",cf1:"Name",cf2:"Email",cf3:"Message",cf4:"Send message",cf5:"Message sent",cf6:"We'll get back to you soon.",cf7:"Prefer email?",sw6:"Retro pixel art",wmh:"✦ click the logo",au1:"Try it",au2:"A Pikko auction, right here.",au3:"Live demo: the other bidders are simulated and nothing is charged.",au4:"Current bid",au5:"Ends in",au6:"Protected payment",fl1:"↻ Specs",fl2:"↺ Back",fl3:"Specs",sp1:"Type",sv1:"Company website",sp2:"Stack",sv2:"HTML, CSS and JavaScript, no frameworks",sp3:"Pages",sp4:"Homepage",sv4:"26 KB of HTML",sp5:"Images",sp6:"Hosting",sp7:"Live since",sv7:"December 2026",sz1:"Online store",sz2:"City",sz3:"Industry",sz4:"Premium cycling",sz5:"Brands",sz6:"Pas Normal Studios and more",sz7:"Status",sl1:"Mobile game",sl2:"Genre",sl3:"Aquarium simulator",sl4:"Platforms",sl5:"Studio",sl6:"Pace",sl7:"Relaxing, no rush",sw3:"Climbing arcade",sw4:"Style",sw5:"🤫 There is a playable version hidden on this site. Hint: open the terminal.",th:"opens the terminal",nav5:"Portfolio",kf:"Main project",tf:"Our focus: Pikko.",tfp:"The live auction marketplace we are building in Mexico, and the ecosystem around it.",ks:"Side project",ts:"Also live.",kp:"Portfolio",tp:"What we\u2019ve built.",tpp:"Websites and games that show what we can do.",sw:"Websites",sg:"Mobile games",k5:"Early projects",t5:"Where we started.",t5p:"The projects HNDRX started with.",lr3:"Mobile game",wa3:"Mobile game",lr1:"Aquarium simulator · iOS and Android",lr2:"Build and care for your own reef in a cozy aquarium.",wa1:"Retro adventure · iOS and Android",wa2:"Ride the elevator as high as you can in this retro pixel art climber.",nav1:"Ecosystem",nav2:"Ventures",nav3:"Services",nav4:"Clients",pill:"Pikko opens December 11",h1a:"We build and run",h1b:"digital products.",hp:"Right now our whole focus is Pikko: live auctions for collectors in Mexico.",mx:"Mexico",c1:"Meet Pikko →",c2:"Contact",k1:"Ecosystem",t1:"One group, two countries.",us:"United States",ym1:"Brands arriving in Mexico",pk1:"Live auctions",wd:"Web development",wd2:"Websites for businesses",k2:"Our ventures",t2:"What we build for ourselves.",pk2:"Opens Dec 11",pk3:"Buy. Sell. Live.",pk4:"Live auctions for collectibles in Mexico, with protected payments.",pk5:"Sneakers",pk6:"Sports cards",pk7:"Card",ym2:"Has it arrived?",ym3:"The international brands already in Mexico and the ones on their way.",ym4:"brands",ym5:"new",ym6:"coming soon",ym7:"Map",ym8:"Explore ↗",k3:"Services",t3:"Your business online, end to end.",s1:"Websites",s1p:"Fast, bilingual and ready for Google.",s2:"Apps & platforms",s2p:"Marketplaces, accounts and live video.",s3:"Payments & e-commerce",s3p:"Cards, SPEI and OXXO.",s4:"Domains & hosting",s4p:"Email, DNS and HTTPS set up.",s5:"SEO",s5p:"Get found first.",s6:"Brand & design",s6p:"Logos, colors and identity.",k4:"Clients",t4:"Recent work.",vt1:"Medical equipment distributor: Hill-Rom, Welch Allyn, Steris and Mortara.",vt2:"pages",vt3:"brands",vt4:"blazing fast",vt5:"View site →",zl1:"Online store for a Miami cycling shop, carrying brands like Pas Normal Studios.",zl2:"No longer online",nx1:"Is your company next?",nx2:"Let's build your website.",nx3:"Get a quote →",ct1:"Got an idea?",ct2:"Let's build it.",ct3:"Write to us and we'll get back to you fast."};
 var els=document.querySelectorAll("[data-i]"),ES={};
 els.forEach(function(e){ES[e.dataset.i]=e.textContent});
 function set(l){els.forEach(function(e){var d=l==="en"?EN:ES;if(d[e.dataset.i])e.textContent=d[e.dataset.i]});
@@ -394,6 +412,7 @@ var s=null;try{s=localStorage.getItem("lang")}catch(e){}
 if(s==="en"||(!s&&/^en/i.test(navigator.language||"")&&!/^es/i.test(navigator.language)))set("en");
 var n=document.getElementById("nav");function sc(){n.classList.toggle("s",scrollY>20)}addEventListener("scroll",sc,{passive:true});sc();
 document.getElementById("y").textContent=new Date().getFullYear();
+var d=document.documentElement;if(/\bld\b/.test(d.className)){var t0=Date.now(),done=function(){setTimeout(function(){d.className+=" ldd"},Math.max(0,650-(Date.now()-t0)))};if(document.readyState==="complete")done();else addEventListener("load",done);setTimeout(function(){d.className+=" ldd"},1800)}
 if("IntersectionObserver"in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.12,rootMargin:"0px 0px -40px 0px"});document.querySelectorAll(".rv").forEach(function(e){io.observe(e)})}else document.querySelectorAll(".rv").forEach(function(e){e.classList.add("in")});
 })();
 </script>
