@@ -10,11 +10,17 @@
 <meta property="og:url" content="https://hndrxtech.com/">
 <meta property="og:title" content="HNDRX Tech">
 <meta property="og:description" content="Creamos y operamos productos digitales en México y Estados Unidos.">
-<meta property="og:image" content="https://hndrxtech.com/img/og.png">
-<meta name="theme-color" content="#07070c">
-<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<meta property="og:image" content="https://hndrxtech.com/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#060304">
+<link rel="icon" href="/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/img/favicon-64.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preload" href="/img/hndrx-logo.webp" as="image" type="image/webp">
 <style>
-:root{--bg:#07070c;--bg2:#0e0e17;--card:#12121d;--line:#23233a;--tx:#f2f2f7;--mut:#9a9ab3;--a1:#7c5cff;--a2:#21d4fd;--a3:#c6f432;--r:22px}
+:root{--bg:#060304;--bg2:#0c0607;--card:#110a0b;--line:#251416;--line2:#3d1a1f;--tx:#f5eeee;--mut:#a3979a;--a1:#8b0d1f;--a2:#e11d2e;--a3:#ff6b6b;--r:20px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--tx);font:16px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:hidden}
@@ -22,30 +28,35 @@ a{color:inherit;text-decoration:none}
 img,svg{display:block;max-width:100%}
 .wrap{width:min(1160px,100% - 32px);margin-inline:auto}
 h1,h2,h3{line-height:1.05;letter-spacing:-.03em;font-weight:800}
-.grad{background:linear-gradient(90deg,var(--a1),var(--a2) 55%,var(--a3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.grad{background:linear-gradient(90deg,#ff5a63,var(--a2) 45%,#a3101f);-webkit-background-clip:text;background-clip:text;color:transparent}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+::selection{background:var(--a2);color:#fff}
 /* nav */
 nav{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
-nav.s{background:rgba(7,7,12,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+nav.s{background:rgba(6,3,4,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.06em}
-.logo b{font-weight:500;color:var(--mut);letter-spacing:.02em}
+.logo{display:flex;align-items:center;gap:12px}
+.logo img{height:34px;width:auto;filter:drop-shadow(0 0 10px rgba(225,29,46,.45))}
+.logo b{font-size:12px;font-weight:700;letter-spacing:.32em;color:var(--mut);border-left:1px solid var(--line2);padding-left:12px}
 .links{display:flex;gap:28px;font-size:15px;color:var(--mut)}
 .links a:hover{color:var(--tx)}
 .lang{display:flex;border:1px solid var(--line);border-radius:99px;padding:3px;font-size:13px;font-weight:700}
 .lang button{all:unset;cursor:pointer;padding:5px 11px;border-radius:99px;color:var(--mut)}
-.lang button.on{background:var(--tx);color:var(--bg)}
+.lang button.on{background:var(--a2);color:#fff}
 /* hero */
 .hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;padding:110px 0 70px;overflow:hidden}
-.grid{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 70% 60% at 50% 45%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 45%,#000 20%,transparent 75%);opacity:.55}
-.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.5;animation:float 14s ease-in-out infinite}
-.o1{width:460px;height:460px;background:var(--a1);top:-120px;left:-80px}
-.o2{width:380px;height:380px;background:var(--a2);bottom:-120px;right:-60px;animation-delay:-5s;opacity:.35}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(225,29,46,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(225,29,46,.09) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 70% 60% at 50% 45%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 45%,#000 20%,transparent 75%);opacity:.55}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;animation:float 14s ease-in-out infinite}
+.o1{width:620px;height:620px;background:var(--a1);top:6%;left:50%;margin-left:-310px}
+.o2{width:380px;height:380px;background:#4a0610;bottom:-140px;right:-80px;animation-delay:-5s;opacity:.6}
+.hero:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,transparent 45%,rgba(0,0,0,.85));pointer-events:none}
+.wm{width:min(560px,82vw);height:auto;margin:0 auto 30px;filter:drop-shadow(0 0 28px rgba(225,29,46,.55)) drop-shadow(0 0 2px rgba(255,255,255,.35))}
 @keyframes float{50%{transform:translate(40px,30px) scale(1.08)}}
-.hero .in{position:relative}
+.hero .in{position:relative;z-index:1}
 .pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:99px;padding:7px 14px;font-size:13px;color:var(--mut);margin-bottom:26px}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--a3);box-shadow:0 0 0 0 rgba(198,244,50,.6);animation:pulse 2s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(198,244,50,0)}100%{box-shadow:0 0 0 0 rgba(198,244,50,0)}}
-.hero h1{font-size:clamp(44px,8.4vw,108px)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--a2);box-shadow:0 0 0 0 rgba(225,29,46,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(225,29,46,0)}100%{box-shadow:0 0 0 0 rgba(225,29,46,0)}}
+.hero h1{font-size:clamp(38px,6.6vw,84px)}
 .hero p{max-width:600px;margin:22px auto 0;color:var(--mut);font-size:clamp(17px,2vw,20px)}
 .flags{display:flex;justify-content:center;gap:12px;margin-top:34px;flex-wrap:wrap}
 .flag{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 16px;font-weight:700;font-size:15px}
@@ -53,28 +64,31 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .cta{display:flex;justify-content:center;gap:12px;margin-top:30px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:99px;font-weight:700;font-size:15px;transition:transform .2s,box-shadow .2s}
 .btn:hover{transform:translateY(-2px)}
-.b1{background:var(--tx);color:var(--bg)}
-.b1:hover{box-shadow:0 10px 30px -8px rgba(124,92,255,.7)}
-.b2{border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.b1{background:linear-gradient(180deg,#e8202f,#a50f1d);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.b1:hover{box-shadow:0 12px 34px -8px rgba(225,29,46,.75),inset 0 1px 0 rgba(255,255,255,.18)}
+.b2{border:1px solid var(--line2);background:rgba(255,255,255,.03)}
+.b2:hover{border-color:var(--a2)}
 .scroll{position:absolute;bottom:26px;left:50%;width:24px;height:38px;border:2px solid var(--line);border-radius:14px;transform:translateX(-50%)}
 .scroll:after{content:"";position:absolute;top:7px;left:50%;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--mut);animation:sc 1.8s infinite}
 @keyframes sc{to{transform:translateY(12px);opacity:0}}
 /* sections */
 section{padding:100px 0}
-.kick{font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--a2);margin-bottom:12px}
+.kick{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:var(--a2);margin-bottom:14px}
+.kick:before{content:"";width:28px;height:1px;background:var(--a2)}
 .h2{font-size:clamp(34px,5vw,58px);max-width:760px}
 .sub{color:var(--mut);margin-top:14px;max-width:560px;font-size:18px}
 /* ecosystem map */
 .map{margin-top:54px;display:grid;grid-template-columns:1fr 1fr;gap:20px;position:relative}
-.root{grid-column:1/-1;justify-self:center;display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#1a1430,#0f1a26);border:1px solid #3a3360;border-radius:20px;padding:16px 24px;font-weight:800;font-size:20px}
+.root{grid-column:1/-1;justify-self:center;display:flex;align-items:center;gap:16px;background:radial-gradient(120% 140% at 50% 0,#2a0a10,#0c0607 70%);border:1px solid var(--line2);border-radius:20px;padding:16px 26px;font-weight:700;font-size:14px;letter-spacing:.3em;color:var(--mut);box-shadow:0 0 40px -12px rgba(225,29,46,.45)}
+.root img{height:40px;width:auto;filter:drop-shadow(0 0 10px rgba(225,29,46,.5))}
 .branch{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;position:relative}
-.branch:before{content:"";position:absolute;top:-21px;left:50%;width:1px;height:20px;background:linear-gradient(var(--line),#3a3360)}
+.branch:before{content:"";position:absolute;top:-21px;left:50%;width:1px;height:20px;background:linear-gradient(var(--line),var(--a1))}
 .bh{display:flex;align-items:center;gap:12px;margin-bottom:18px}
 .bh i{font-style:normal;font-size:30px}
 .bh h3{font-size:20px;letter-spacing:-.01em}
 .bh small{display:block;color:var(--mut);font-size:13px;font-weight:600;letter-spacing:0}
 .node{display:flex;align-items:center;gap:14px;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px;transition:border-color .2s,transform .2s}
-a.node:hover{border-color:var(--a1);transform:translateX(4px)}
+a.node:hover{border-color:var(--a2);transform:translateX(4px)}
 .node .ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;flex:none}
 .node b{display:block;font-size:16px}
 .node span{color:var(--mut);font-size:13px}
@@ -84,7 +98,7 @@ a.node:hover{border-color:var(--a1);transform:translateX(4px)}
 .v{border-radius:28px;overflow:hidden;position:relative;padding:34px;min-height:420px;display:flex;flex-direction:column;border:1px solid var(--line);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .v:hover{transform:translateY(-6px)}
 .pk{background:radial-gradient(120% 90% at 100% 0,#6c3bff 0,#2a1477 45%,#140a36 80%)}
-.ym{background:radial-gradient(120% 90% at 100% 0,#ffe7a3 0,#fff8ee 55%);color:#202322;border-color:#e9dfcc}.ym .tag{background:#16717A;color:#fff}.ym p{color:#5f6d61}.ym .chips span{background:#fff;border:1px solid #e9dfcc}.ym .vlink{background:#16717A;color:#fff}.ym .vlogo span{color:#16717A}.ys div{background:#fff;border-color:#e9dfcc}.ys span{color:#5f6d61}
+.ym{background:radial-gradient(120% 90% at 100% 0,#ffe7a3 0,#fff8ee 55%);color:#202322;border-color:#e9dfcc}.ym .tag{background:#16717A;color:#fff}.v.ym p{color:#5f6d61}.ym .chips span{background:#fff;border:1px solid #e9dfcc}.ym .vlink{background:#16717A;color:#fff}.ym .vlogo span{color:#16717A}.stats.ys div{background:#fff;border-color:#e9dfcc}.ys span{color:#5f6d61}
 .vtop{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .vlogo{display:flex;align-items:center;gap:10px;font-size:34px;font-weight:800;letter-spacing:-.04em}
 .tag{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:7px 12px;border-radius:99px;background:rgba(255,255,255,.12);white-space:nowrap}
@@ -99,30 +113,32 @@ a.node:hover{border-color:var(--a1);transform:translateX(4px)}
 /* services */
 .sgrid{margin-top:50px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .s{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;transition:border-color .25s,background .25s}
-.s:hover{border-color:#3a3360;background:#151524}
-.s .ic{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;margin-bottom:18px;background:linear-gradient(135deg,rgba(124,92,255,.22),rgba(33,212,253,.15));border:1px solid #2f2a52}
-.s .ic svg{width:26px;height:26px;stroke:#cfc7ff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.s:hover{border-color:var(--line2);background:#160c0e}
+.s .ic{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;margin-bottom:18px;background:linear-gradient(135deg,rgba(225,29,46,.2),rgba(139,13,31,.12));border:1px solid var(--line2)}
+.s .ic svg{width:26px;height:26px;stroke:#ff8a90;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .s h3{font-size:19px;letter-spacing:-.01em}
 .s p{color:var(--mut);font-size:15px;margin-top:6px}
 /* early */
 .early{margin-top:50px;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
-.ecard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;display:flex;flex-direction:column;gap:14px}
+.ecard{transition:border-color .25s;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;display:flex;flex-direction:column;gap:14px}
 .ecard .eh{display:flex;align-items:center;gap:14px}
-.ecard .eic{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;font-size:26px;background:linear-gradient(135deg,#0e3a4a,#0d5a6a);border:1px solid #1d5566}
+.ecard .eic{width:60px;height:60px;border-radius:15px;flex:none;border:1px solid var(--line2);overflow:hidden}
+.ecard .eic img{width:100%;height:100%;object-fit:cover}
 .ecard h3{font-size:20px;letter-spacing:-.01em}
 .ecard small{display:block;color:var(--mut);font-size:13px;font-weight:600}
 .ecard p{color:var(--mut);font-size:15px}
 .stores{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
 .store{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);font-weight:700;font-size:14px;transition:border-color .2s}
-.store:hover{border-color:#3a3360}
+.store:hover{border-color:var(--a2)}
+.ecard:hover{border-color:var(--line2)}
 .store svg{width:18px;height:18px;fill:currentColor}
 /* work */
 .work{margin-top:50px;display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:stretch}
 .shot{border-radius:24px;overflow:hidden;border:1px solid var(--line);background:var(--card);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
 .shot:hover{transform:translateY(-6px) rotate(-.4deg)}
-.bar{display:flex;align-items:center;gap:6px;padding:12px 14px;border-bottom:1px solid var(--line);background:#0c0c14}
-.bar i{width:10px;height:10px;border-radius:50%;background:#2c2c40}
-.bar span{margin-left:10px;font-size:12px;color:var(--mut);background:#16162a;border-radius:8px;padding:4px 10px;flex:1;max-width:280px}
+.bar{display:flex;align-items:center;gap:6px;padding:12px 14px;border-bottom:1px solid var(--line);background:#0b0607}
+.bar i{width:10px;height:10px;border-radius:50%;background:#3a1c20}
+.bar span{margin-left:10px;font-size:12px;color:var(--mut);background:#1a0d10;border-radius:8px;padding:4px 10px;flex:1;max-width:280px}
 .shot img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
 .wcard{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:30px;display:flex;flex-direction:column}
 .wcard img.vl{height:44px;width:auto;align-self:flex-start;background:#fff;border-radius:12px;padding:8px 12px}
@@ -134,14 +150,16 @@ a.node:hover{border-color:var(--a1);transform:translateX(4px)}
 .stats span{font-size:12px;color:var(--mut)}
 .wcard .btn{margin-top:auto;align-self:flex-start}
 .wcard .btn.b1{margin-top:26px}
-.next{margin-top:20px;border:1px dashed #33334d;border-radius:24px;padding:26px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--mut)}
+.next{margin-top:20px;border:1px dashed var(--line2);border-radius:24px;padding:26px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--mut)}
 .next b{color:var(--tx);font-size:20px}
 /* contact */
-.contact{text-align:center;position:relative;overflow:hidden;border-radius:32px;border:1px solid var(--line);padding:80px 24px;background:radial-gradient(80% 120% at 50% 0,#251a55 0,#0e0e17 70%)}
+.contact{text-align:center;position:relative;overflow:hidden;border-radius:32px;border:1px solid var(--line);padding:80px 24px;background:radial-gradient(80% 120% at 50% 0,#3a0812 0,#0c0607 70%);border-color:var(--line2)}
 .contact h2{font-size:clamp(36px,6vw,68px)}
 .contact p{color:var(--mut);margin:14px auto 0;max-width:520px;font-size:18px}
 .contact .cta{margin-top:30px}
-footer{padding:40px 0 50px;color:var(--mut);font-size:14px}
+footer{padding:40px 0 50px;color:var(--mut);font-size:14px;border-top:1px solid var(--line);margin-top:40px}
+footer img{height:22px;width:auto;opacity:.8}
+footer .fl{display:flex;align-items:center;gap:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 /* reveal */
 .rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
@@ -149,15 +167,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 @media (max-width:900px){.links{display:none}.vgrid,.work{grid-template-columns:1fr}.sgrid{grid-template-columns:1fr 1fr}.v{min-height:380px}}
-@media (max-width:620px){section{padding:72px 0}.map{grid-template-columns:1fr}.branch:before{display:none}.sgrid{grid-template-columns:1fr}.v{padding:26px}.vlogo{font-size:28px}.mark{width:46px;height:48px}.logo b{display:none}.contact{padding:60px 20px}}
+@media (max-width:620px){section{padding:72px 0}.map{grid-template-columns:1fr}.branch:before{display:none}.sgrid{grid-template-columns:1fr}.v{padding:26px}.vlogo{font-size:28px}.mark{width:46px;height:48px}.logo b{display:none}.wm{margin-bottom:22px}.contact{padding:60px 20px}}
 </style>
 </head>
 <body>
 
 <nav id="nav"><div class="wrap">
   <a href="#" class="logo" aria-label="HNDRX Tech">
-    <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset=".6" stop-color="#21d4fd"/><stop offset="1" stop-color="#c6f432"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#lg)"/><path d="M18 16v32M18 32h14M32 16v32" stroke="#07070c" stroke-width="6" stroke-linecap="round"/><path d="M40 18l10 14-10 14" stroke="#07070c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
-    <span>HNDRX <b>TECH</b></span>
+    <img src="/img/hndrx-logo-sm.webp" width="514" height="244" alt="HNDRX">
+    <b>TECH</b>
   </a>
   <div class="links">
     <a href="#ecosistema" data-i="nav1">Ecosistema</a>
@@ -171,7 +189,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <header class="hero">
   <div class="grid"></div><div class="orb o1"></div><div class="orb o2"></div>
   <div class="in wrap">
-    <div class="pill rv"><span class="dot"></span><span data-i="pill">Pikko abre el 11 de diciembre</span></div>
+    <img class="wm rv" src="/img/hndrx-logo.webp" width="1028" height="487" alt="HNDRX LLC">
+    <div class="pill rv d1"><span class="dot"></span><span data-i="pill">Pikko abre el 11 de diciembre</span></div>
     <h1 class="rv d1"><span data-i="h1a">Creamos y operamos</span><br><span class="grad" data-i="h1b">productos digitales.</span></h1>
     <p class="rv d2" data-i="hp">Marketplaces, plataformas y sitios web, desde México y Estados Unidos.</p>
     <div class="flags rv d3">
@@ -191,8 +210,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <h2 class="h2 rv d1" data-i="t1">Un grupo, dos países.</h2>
   <div class="map">
     <div class="root rv">
-      <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="url(#lg)"/><path d="M18 16v32M18 32h14M32 16v32" stroke="#07070c" stroke-width="6" stroke-linecap="round"/><path d="M40 18l10 14-10 14" stroke="#07070c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
-      HNDRX Tech
+      <img src="/img/hndrx-logo-sm.webp" width="514" height="244" alt="HNDRX">
+      TECH
     </div>
     <div class="branch rv d1">
       <div class="bh"><i>🇺🇸</i><div><h3>HNDRX LLC</h3><small data-i="us">Estados Unidos</small></div></div>
@@ -285,10 +304,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <p class="sub rv d2" data-i="t5p">Los proyectos con los que arrancó HNDRX.</p>
   <div class="early">
     <div class="ecard rv">
-      <div class="eh"><div class="eic" aria-hidden="true">🐠</div><div><h3>Little Reef Life</h3><small data-i="lr1">App móvil · iOS y Android</small></div></div>
+      <div class="eh"><div class="eic"><img src="/img/little-reef-world.webp" width="112" height="112" alt="" loading="lazy"></div><div><h3>Little Reef World</h3><small data-i="lr1">Simulador de acuario · iOS y Android</small></div></div>
+      <p data-i="lr2">Crea y cuida tu propio arrecife en un acuario relajante.</p>
       <div class="stores">
-        <a class="store" href="APP_STORE_URL" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.2.7-3 1.5-.6.7-1.2 1.9-1 3.1 1.1.1 2.3-.6 3-1.4z"/></svg>App Store</a>
-        <a class="store" href="PLAY_STORE_URL" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 2.3c-.3.3-.4.7-.4 1.2v17c0 .5.1.9.4 1.2l9.5-9.7-9.5-9.7zm10.6 10.8 2.7 2.8-11.4 6.5 8.7-9.3zm0-2.2L5.5 1.6l11.4 6.5-2.7 2.8zm3.9-1.9 3 1.7c.9.5.9 1.9 0 2.4l-3 1.7-3-3 3-2.8z"/></svg>Google Play</a>
+        <a class="store" href="https://apps.apple.com/dk/app/little-reef-world/id6763019413" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.2.7-3 1.5-.6.7-1.2 1.9-1 3.1 1.1.1 2.3-.6 3-1.4z"/></svg>App Store</a>
+        <a class="store" href="https://play.google.com/store/apps/details?id=com.littlereefworld.game" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 2.3c-.3.3-.4.7-.4 1.2v17c0 .5.1.9.4 1.2l9.5-9.7-9.5-9.7zm10.6 10.8 2.7 2.8-11.4 6.5 8.7-9.3zm0-2.2L5.5 1.6l11.4 6.5-2.7 2.8zm3.9-1.9 3 1.7c.9.5.9 1.9 0 2.4l-3 1.7-3-3 3-2.8z"/></svg>Google Play</a>
+      </div>
+    </div>
+    <div class="ecard rv d1">
+      <div class="eh"><div class="eic"><img src="/img/whats-above.webp" width="112" height="112" alt="" loading="lazy"></div><div><h3>What&#39;s Above?</h3><small data-i="wa1">Aventura retro · iOS y Android</small></div></div>
+      <p data-i="wa2">Sube en elevador lo más alto que puedas en este juego retro de pixel art.</p>
+      <div class="stores">
+        <a class="store" href="https://apps.apple.com/us/app/whats-above-climbing-up-rush/id6749298697" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.2.7-3 1.5-.6.7-1.2 1.9-1 3.1 1.1.1 2.3-.6 3-1.4z"/></svg>App Store</a>
+        <a class="store" href="https://play.google.com/store/apps/details?id=com.hndrxStuiods.whatsAbove.games" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 2.3c-.3.3-.4.7-.4 1.2v17c0 .5.1.9.4 1.2l9.5-9.7-9.5-9.7zm10.6 10.8 2.7 2.8-11.4 6.5 8.7-9.3zm0-2.2L5.5 1.6l11.4 6.5-2.7 2.8zm3.9-1.9 3 1.7c.9.5.9 1.9 0 2.4l-3 1.7-3-3 3-2.8z"/></svg>Google Play</a>
       </div>
     </div>
   </div>
@@ -306,13 +334,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </div></section>
 
 <footer><div class="wrap">
-  <span>© <span id="y">2026</span> HNDRX LLC · HNDRX Tech</span>
+  <span class="fl"><img src="/img/hndrx-logo-sm.webp" width="514" height="244" alt="HNDRX" loading="lazy">© <span id="y">2026</span> HNDRX LLC · HNDRX Tech</span>
   <span>🇺🇸 🇲🇽</span>
 </div></footer>
 
 <script>
 (function(){
-var EN={k5:"Early projects",t5:"Where we started.",t5p:"The projects HNDRX started with.",lr1:"Mobile app · iOS and Android",nav1:"Ecosystem",nav2:"Ventures",nav3:"Services",nav4:"Clients",pill:"Pikko opens December 11",h1a:"We build and run",h1b:"digital products.",hp:"Marketplaces, platforms and websites, from Mexico and the United States.",mx:"Mexico",c1:"See ventures →",c2:"Work with us",k1:"Ecosystem",t1:"One group, two countries.",us:"United States",ym1:"Brands arriving in Mexico",pf:"Sole proprietor",pk1:"Live auctions",wd:"Web development",wd2:"Websites for businesses",k2:"Our ventures",t2:"What we build for ourselves.",pk2:"Opens Dec 11",pk3:"Buy. Sell. Live.",pk4:"Live auctions for collectibles in Mexico, with protected payments.",pk5:"Sneakers",pk6:"Sports cards",pk7:"Card",ym2:"Has it arrived?",ym3:"The international brands already in Mexico and the ones on their way.",ym4:"brands",ym5:"new",ym6:"coming soon",ym7:"Map",ym8:"Explore ↗",k3:"Services",t3:"Your business online, end to end.",s1:"Websites",s1p:"Fast, bilingual and ready for Google.",s2:"Apps & platforms",s2p:"Marketplaces, accounts and live video.",s3:"Payments & e-commerce",s3p:"Cards, SPEI and OXXO.",s4:"Domains & hosting",s4p:"Email, DNS and HTTPS set up.",s5:"SEO",s5p:"Get found first.",s6:"Brand & design",s6p:"Logos, colors and identity.",k4:"Clients",t4:"Recent work.",vt1:"Medical equipment distributor: Hill-Rom, Welch Allyn, Steris and Mortara.",vt2:"pages",vt3:"brands",vt4:"blazing fast",vt5:"View site →",nx1:"Is your company next?",nx2:"Let's build your website.",nx3:"Get a quote →",ct1:"Got an idea?",ct2:"Let's build it.",ct3:"Write to us and we'll get back to you fast."};
+var EN={k5:"Early projects",t5:"Where we started.",t5p:"The projects HNDRX started with.",lr1:"Aquarium simulator · iOS and Android",lr2:"Build and care for your own reef in a cozy aquarium.",wa1:"Retro adventure · iOS and Android",wa2:"Ride the elevator as high as you can in this retro pixel art climber.",nav1:"Ecosystem",nav2:"Ventures",nav3:"Services",nav4:"Clients",pill:"Pikko opens December 11",h1a:"We build and run",h1b:"digital products.",hp:"Marketplaces, platforms and websites, from Mexico and the United States.",mx:"Mexico",c1:"See ventures →",c2:"Work with us",k1:"Ecosystem",t1:"One group, two countries.",us:"United States",ym1:"Brands arriving in Mexico",pf:"Sole proprietor",pk1:"Live auctions",wd:"Web development",wd2:"Websites for businesses",k2:"Our ventures",t2:"What we build for ourselves.",pk2:"Opens Dec 11",pk3:"Buy. Sell. Live.",pk4:"Live auctions for collectibles in Mexico, with protected payments.",pk5:"Sneakers",pk6:"Sports cards",pk7:"Card",ym2:"Has it arrived?",ym3:"The international brands already in Mexico and the ones on their way.",ym4:"brands",ym5:"new",ym6:"coming soon",ym7:"Map",ym8:"Explore ↗",k3:"Services",t3:"Your business online, end to end.",s1:"Websites",s1p:"Fast, bilingual and ready for Google.",s2:"Apps & platforms",s2p:"Marketplaces, accounts and live video.",s3:"Payments & e-commerce",s3p:"Cards, SPEI and OXXO.",s4:"Domains & hosting",s4p:"Email, DNS and HTTPS set up.",s5:"SEO",s5p:"Get found first.",s6:"Brand & design",s6p:"Logos, colors and identity.",k4:"Clients",t4:"Recent work.",vt1:"Medical equipment distributor: Hill-Rom, Welch Allyn, Steris and Mortara.",vt2:"pages",vt3:"brands",vt4:"blazing fast",vt5:"View site →",nx1:"Is your company next?",nx2:"Let's build your website.",nx3:"Get a quote →",ct1:"Got an idea?",ct2:"Let's build it.",ct3:"Write to us and we'll get back to you fast."};
 var els=document.querySelectorAll("[data-i]"),ES={};
 els.forEach(function(e){ES[e.dataset.i]=e.textContent});
 function set(l){els.forEach(function(e){var d=l==="en"?EN:ES;if(d[e.dataset.i])e.textContent=d[e.dataset.i]});
