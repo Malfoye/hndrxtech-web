@@ -83,6 +83,7 @@ section{padding:100px 0}
 .root img{height:40px;width:auto;filter:drop-shadow(0 0 10px rgba(225,29,46,.5))}
 .branch{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;position:relative}
 .branch:before{content:"";position:absolute;top:-21px;left:50%;width:1px;height:20px;background:linear-gradient(var(--line),var(--a1))}
+.branch{align-self:start}
 .bh{display:flex;align-items:center;gap:12px;margin-bottom:18px}
 .bh i{font-style:normal;font-size:30px}
 .bh h3{font-size:20px;letter-spacing:-.01em}
@@ -152,11 +153,22 @@ a.node:hover{border-color:var(--a2);transform:translateX(4px)}
 .wcard .btn.b1{margin-top:26px}
 .next{margin-top:20px;border:1px dashed var(--line2);border-radius:24px;padding:26px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--mut)}
 .next b{color:var(--tx);font-size:20px}
-.past{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px 26px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.past .pic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;flex:none;background:linear-gradient(135deg,rgba(225,29,46,.2),rgba(139,13,31,.12));border:1px solid var(--line2);font-weight:800;font-size:20px;color:#ff8a90}
-.past b{display:block;font-size:18px}
-.past span{color:var(--mut);font-size:14px}
-.past em{margin-left:auto;font-style:normal;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);border:1px solid var(--line2);border-radius:99px;padding:6px 12px}
+.past{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;transition:border-color .25s}
+.past:hover{border-color:var(--line2)}
+.past .pb{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:22px 26px}
+.past b{display:block;font-size:22px;letter-spacing:-.02em}
+.past .pb span{color:var(--mut);font-size:14px}
+.past em{display:inline-flex;align-items:center;gap:8px;font-style:normal;font-size:13px;font-weight:600;color:var(--mut)}
+.past .off{width:8px;height:8px;border-radius:50%;background:#5a4a4d}
+.subh{font-size:14px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin:56px 0 -26px}
+.vone{margin-top:40px}
+.flagship{min-height:560px;padding:52px}
+.flagship h3{font-size:clamp(40px,5.6vw,72px)}
+.flagship p{font-size:19px;max-width:520px}
+.flagship .vmark-bg{width:min(560px,60%);right:-30px;bottom:-90px;opacity:.16}
+.v.side{min-height:0;padding:30px 34px}
+.v.side h3{padding-top:26px}
+.v.side .stats{max-width:520px}
 /* contact */
 .contact{text-align:center;position:relative;overflow:hidden;border-radius:32px;border:1px solid var(--line);padding:80px 24px;background:radial-gradient(80% 120% at 50% 0,#3a0812 0,#0c0607 70%);border-color:var(--line2)}
 .contact h2{font-size:clamp(36px,6vw,68px)}
@@ -172,7 +184,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 @media (max-width:900px){.links{display:none}.vgrid,.work{grid-template-columns:1fr}.sgrid{grid-template-columns:1fr 1fr}.v{min-height:380px}}
-@media (max-width:620px){section{padding:72px 0}.map{grid-template-columns:1fr}.branch:before{display:none}.sgrid{grid-template-columns:1fr}.v{padding:26px}.vlogo{font-size:28px}.mark{width:46px;height:48px}.logo b{display:none}.wm{margin-bottom:22px}.contact{padding:60px 20px}}
+@media (max-width:620px){.flagship{min-height:500px;padding:28px}.v.side{padding:26px}.subh{margin:44px 0 -26px}section{padding:72px 0}.map{grid-template-columns:1fr}.branch:before{display:none}.sgrid{grid-template-columns:1fr}.v{padding:26px}.vlogo{font-size:28px}.mark{width:46px;height:48px}.logo b{display:none}.wm{margin-bottom:22px}.contact{padding:60px 20px}}
 </style>
 </head>
 <body>
@@ -183,10 +195,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <b>TECH</b>
   </a>
   <div class="links">
-    <a href="#ecosistema" data-i="nav1">Ecosistema</a>
+    <a href="#enfoque">Pikko</a>
     <a href="#proyectos" data-i="nav2">Proyectos</a>
-    <a href="#servicios" data-i="nav3">Servicios</a>
-    <a href="#clientes" data-i="nav4">Clientes</a>
+    <a href="#portafolio" data-i="nav5">Portafolio</a>
+    <a href="#ecosistema" data-i="nav1">Ecosistema</a>
   </div>
   <div class="lang" role="group" aria-label="Idioma / Language"><button data-l="es" class="on">ES</button><button data-l="en">EN</button></div>
 </div></nav>
@@ -197,63 +209,28 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <img class="wm rv" src="/img/hndrx-logo.webp" width="1028" height="487" alt="HNDRX LLC">
     <div class="pill rv d1"><span class="dot"></span><span data-i="pill">Pikko abre el 11 de diciembre</span></div>
     <h1 class="rv d1"><span data-i="h1a">Creamos y operamos</span><br><span class="grad" data-i="h1b">productos digitales.</span></h1>
-    <p class="rv d2" data-i="hp">Marketplaces, plataformas y sitios web, desde México y Estados Unidos.</p>
+    <p class="rv d2" data-i="hp">Hoy todo nuestro enfoque está en Pikko: subastas en vivo para coleccionistas en México.</p>
     <div class="flags rv d3">
       <div class="flag"><i>🇺🇸</i>HNDRX LLC</div>
       <div class="flag"><i>🇲🇽</i>GRUPO CAROME</div>
     </div>
     <div class="cta rv d3">
-      <a href="#proyectos" class="btn b1" data-i="c1">Ver proyectos →</a>
-      <a href="#contacto" class="btn b2" data-i="c2">Trabajemos juntos</a>
+      <a href="#enfoque" class="btn b1" data-i="c1">Conoce Pikko →</a>
+      <a href="#contacto" class="btn b2" data-i="c2">Contacto</a>
     </div>
   </div>
-  <a href="#ecosistema" class="scroll" aria-label="Scroll"></a>
+  <a href="#enfoque" class="scroll" aria-label="Scroll"></a>
 </header>
 
-<section id="ecosistema"><div class="wrap">
-  <div class="kick rv" data-i="k1">Ecosistema</div>
-  <h2 class="h2 rv d1" data-i="t1">Un grupo, dos países.</h2>
-  <div class="map">
-    <div class="root rv">
-      <img src="/img/hndrx-logo-sm.webp" width="514" height="244" alt="HNDRX">
-      TECH
-    </div>
-    <div class="branch rv d1">
-      <div class="bh"><i>🇺🇸</i><div><h3>HNDRX LLC</h3><small data-i="us">Estados Unidos</small></div></div>
-      <a class="node" href="#ya-en-mexico">
-        <div class="ic" style="background:#fff8ee"><svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="14" fill="#FFD66B"/><text x="28" y="43" text-anchor="middle" font-family="Arial,sans-serif" font-size="30" font-weight="900" letter-spacing="-1.5" fill="#1F8A8F">ya</text><circle cx="49" cy="39.5" r="4" fill="#E8573A"/></svg></div>
-        <div><b>Ya en México</b><span data-i="ym1">Marcas que llegan a México</span></div><span class="go">→</span>
-      </a>
-      <a class="node" href="#clientes" style="margin-top:10px">
-        <div class="ic" style="background:radial-gradient(circle at 50% 60%,#3a0812,#0c0607 75%);border:1px solid var(--line2)"><img src="/img/hndrx-logo-sm.webp" width="40" height="19" alt="" style="width:40px;height:auto;filter:drop-shadow(0 0 4px rgba(225,29,46,.6))"></div>
-        <div><b data-i="wd">Desarrollo web</b><span data-i="wd2">Sitios para empresas</span></div><span class="go">→</span>
-      </a>
-      <a class="node" href="#inicios" style="margin-top:10px">
-        <div class="ic" style="overflow:hidden;padding:0"><img src="/img/little-reef-world.webp" width="46" height="46" alt="" loading="lazy"></div>
-        <div><b>Little Reef World</b><span data-i="lr3">Juego móvil</span></div><span class="go">→</span>
-      </a>
-      <a class="node" href="#inicios" style="margin-top:10px">
-        <div class="ic" style="overflow:hidden;padding:0"><img src="/img/whats-above.webp" width="46" height="46" alt="" loading="lazy"></div>
-        <div><b>What&#39;s Above?</b><span data-i="wa3">Juego móvil</span></div><span class="go">→</span>
-      </a>
-    </div>
-    <div class="branch rv d2">
-      <div class="bh"><i>🇲🇽</i><div><h3>GRUPO CAROME</h3><small data-i="mx">México</small></div></div>
-      <a class="node" href="#pikko">
-        <div class="ic" style="background:#6c3bff"><svg width="30" height="31" viewBox="60 40 960 1000" aria-hidden="true"><use href="#pkm"/></svg></div>
-        <div><b>Pikko</b><span data-i="pk1">Subastas en vivo</span></div><span class="go">→</span>
-      </a>
-    </div>
-  </div>
-</div></section>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="pkm"><line x1="289.66" y1="478.85" x2="201.57" y2="443.26" stroke="#C6F432" stroke-width="46" stroke-linecap="round"/><line x1="389.01" y1="356.15" x2="335.89" y2="277.40" stroke="#C6F432" stroke-width="46" stroke-linecap="round"/><line x1="540" y1="310" x2="540" y2="215" stroke="#C6F432" stroke-width="46" stroke-linecap="round"/><line x1="690.98" y1="356.15" x2="744.10" y2="277.40" stroke="#C6F432" stroke-width="46" stroke-linecap="round"/><line x1="790.33" y1="478.85" x2="878.42" y2="443.26" stroke="#C6F432" stroke-width="46" stroke-linecap="round"/><rect x="325" y="580" width="150" height="395" rx="75" fill="#fff"/><rect x="325" y="580" width="150" height="215" fill="#fff"/><circle cx="540" cy="580" r="215" fill="#fff"/><circle cx="540" cy="580" r="100" fill="#FF3B5C"/><circle cx="572" cy="546" r="24" fill="#fff"/></g></defs></svg>
 
-<section id="proyectos" style="padding-top:40px"><div class="wrap">
-  <div class="kick rv" data-i="k2">Proyectos propios</div>
-  <h2 class="h2 rv d1" data-i="t2">Lo que construimos para nosotros.</h2>
-  <div class="vgrid">
-    <a id="pikko" href="https://pikko.com.mx" target="_blank" rel="noopener" class="v pk rv">
+<section id="enfoque"><div class="wrap">
+  <div class="kick rv" data-i="kf">Proyecto principal</div>
+  <h2 class="h2 rv d1" data-i="tf">Nuestro enfoque: Pikko.</h2>
+  <p class="sub rv d2" data-i="tfp">El marketplace de subastas en vivo que estamos construyendo en México, y el ecosistema a su alrededor.</p>
+  <div class="vone">
+    <a id="pikko" href="https://pikko.com.mx" target="_blank" rel="noopener" class="v pk flagship rv">
       <svg class="vmark-bg" viewBox="60 40 960 1000" aria-hidden="true"><use href="#pkm"/></svg>
       <div class="vtop">
         <div class="vlogo"><svg class="mark" viewBox="60 40 960 1000" aria-hidden="true"><use href="#pkm"/></svg>pikko</div>
@@ -265,7 +242,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div class="chips"><span>💳 <span data-i="pk7">Tarjeta</span></span><span>🏦 SPEI</span><span>🏪 OXXO</span></div>
       <span class="vlink">pikko.com.mx ↗</span>
     </a>
-    <a id="ya-en-mexico" href="https://yaenmexico.hndrxtech.com/" target="_blank" rel="noopener" class="v ym rv d1">
+  </div>
+</div></section>
+
+<section id="proyectos" style="padding-top:30px"><div class="wrap">
+  <div class="kick rv" data-i="ks">Proyecto paralelo</div>
+  <h2 class="h2 rv d1" data-i="ts">También en línea.</h2>
+  <div class="vone">
+    <a id="ya-en-mexico" href="https://yaenmexico.hndrxtech.com/" target="_blank" rel="noopener" class="v ym side rv">
       <div class="vtop">
         <div class="vlogo"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="14" fill="#FFD66B"/><text x="28" y="43" text-anchor="middle" font-family="Arial,sans-serif" font-size="30" font-weight="900" letter-spacing="-1.5" fill="#1F8A8F">ya</text><circle cx="49" cy="39.5" r="4" fill="#E8573A"/></svg><span>ya en méxico<i style="color:#E8573A;font-style:normal">.</i></span></div>
         <span class="tag">🇺🇸 HNDRX LLC</span>
@@ -279,22 +263,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </div></section>
 
-<section id="servicios"><div class="wrap">
-  <div class="kick rv" data-i="k3">Servicios</div>
-  <h2 class="h2 rv d1" data-i="t3">Tu negocio en línea, de punta a punta.</h2>
-  <div class="sgrid">
-    <div class="s rv"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8M12 18v3"/></svg></div><h3 data-i="s1">Sitios web</h3><p data-i="s1p">Rápidos, bilingües y listos para Google.</p></div>
-    <div class="s rv d1"><div class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div><h3 data-i="s2">Apps y plataformas</h3><p data-i="s2p">Marketplaces, cuentas y video en vivo.</p></div>
-    <div class="s rv d2"><div class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></div><h3 data-i="s3">Pagos y e-commerce</h3><p data-i="s3p">Tarjeta, SPEI y OXXO.</p></div>
-    <div class="s rv"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><h3 data-i="s4">Dominios y hosting</h3><p data-i="s4p">Correo, DNS y HTTPS configurados.</p></div>
-    <div class="s rv d1"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg></div><h3 data-i="s5">SEO</h3><p data-i="s5p">Que te encuentren primero.</p></div>
-    <div class="s rv d2"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6L20 9.3l-4 4 1 5.7-5-2.8-5 2.8 1-5.7-4-4 5.4-.7z"/></svg></div><h3 data-i="s6">Marca y diseño</h3><p data-i="s6p">Logos, colores e imagen.</p></div>
-  </div>
-</div></section>
-
-<section id="clientes" style="padding-top:40px"><div class="wrap">
-  <div class="kick rv" data-i="k4">Clientes</div>
-  <h2 class="h2 rv d1" data-i="t4">Trabajo reciente.</h2>
+<section id="portafolio"><div class="wrap">
+  <div class="kick rv" data-i="kp">Portafolio</div>
+  <h2 class="h2 rv d1" data-i="tp">Lo que hemos construido.</h2>
+  <p class="sub rv d2" data-i="tpp">Sitios web y juegos que muestran lo que sabemos hacer.</p>
+  <h3 class="subh rv" data-i="sw">Sitios web</h3>
   <div class="work">
     <a href="/viter/" class="shot rv">
       <div class="bar"><i></i><i></i><i></i><span>hndrxtech.com/viter</span></div>
@@ -308,14 +281,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <a href="/viter/" class="btn b1" data-i="vt5">Ver sitio →</a>
     </div>
   </div>
-  <div class="past rv"><div class="pic" aria-hidden="true">Z</div><div><b>Ziel Miami</b><span data-i="zl1">Sitio web · Miami, Florida</span></div><em data-i="zl2">Proyecto anterior</em></div>
-  <a href="#contacto" class="next rv"><div><b data-i="nx1">¿Tu empresa sigue?</b><div data-i="nx2">Hagamos tu sitio.</div></div><span class="btn b2" data-i="nx3">Cotizar →</span></a>
-</div></section>
-
-<section id="inicios" style="padding-top:40px"><div class="wrap">
-  <div class="kick rv" data-i="k5">Primeros proyectos</div>
-  <h2 class="h2 rv d1" data-i="t5">Donde empezamos.</h2>
-  <p class="sub rv d2" data-i="t5p">Los proyectos con los que arrancó HNDRX.</p>
+  <div class="past rv">
+    <div class="bar"><i></i><i></i><i></i><span>ziel.miami</span></div>
+    <div class="pb"><div><b>Ziel Miami</b><span data-i="zl1">Sitio web · Miami, Florida</span></div><em><span class="off"></span><span data-i="zl2">Ya no está en línea</span></em></div>
+  </div>
+  <h3 class="subh rv" data-i="sg">Juegos móviles</h3>
   <div class="early">
     <div class="ecard rv">
       <div class="eh"><div class="eic"><img src="/img/little-reef-world.webp" width="112" height="112" alt="" loading="lazy"></div><div><h3>Little Reef World</h3><small data-i="lr1">Simulador de acuario · iOS y Android</small></div></div>
@@ -332,6 +302,47 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <a class="store" href="https://apps.apple.com/us/app/whats-above-climbing-up-rush/id6749298697" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.2.7-3 1.5-.6.7-1.2 1.9-1 3.1 1.1.1 2.3-.6 3-1.4z"/></svg>App Store</a>
         <a class="store" href="https://play.google.com/store/apps/details?id=com.hndrxStuiods.whatsAbove.games" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 2.3c-.3.3-.4.7-.4 1.2v17c0 .5.1.9.4 1.2l9.5-9.7-9.5-9.7zm10.6 10.8 2.7 2.8-11.4 6.5 8.7-9.3zm0-2.2L5.5 1.6l11.4 6.5-2.7 2.8zm3.9-1.9 3 1.7c.9.5.9 1.9 0 2.4l-3 1.7-3-3 3-2.8z"/></svg>Google Play</a>
       </div>
+    </div>
+  </div>
+</div></section>
+
+
+
+
+
+<section id="ecosistema" style="padding-top:30px"><div class="wrap">
+  <div class="kick rv" data-i="k1">Ecosistema</div>
+  <h2 class="h2 rv d1" data-i="t1">Un grupo, dos países.</h2>
+  <div class="map">
+    <div class="root rv">
+      <img src="/img/hndrx-logo-sm.webp" width="514" height="244" alt="HNDRX">
+      TECH
+    </div>
+    <div class="branch rv d1">
+      <div class="bh"><i>🇺🇸</i><div><h3>HNDRX LLC</h3><small data-i="us">Estados Unidos</small></div></div>
+      <a class="node" href="#ya-en-mexico">
+        <div class="ic" style="background:#fff8ee"><svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="14" fill="#FFD66B"/><text x="28" y="43" text-anchor="middle" font-family="Arial,sans-serif" font-size="30" font-weight="900" letter-spacing="-1.5" fill="#1F8A8F">ya</text><circle cx="49" cy="39.5" r="4" fill="#E8573A"/></svg></div>
+        <div><b>Ya en México</b><span data-i="ym1">Marcas que llegan a México</span></div><span class="go">→</span>
+      </a>
+      <a class="node" href="#portafolio" style="margin-top:10px">
+        <div class="ic" style="background:radial-gradient(circle at 50% 60%,#3a0812,#0c0607 75%);border:1px solid var(--line2)"><img src="/img/hndrx-logo-sm.webp" width="40" height="19" alt="" style="width:40px;height:auto;filter:drop-shadow(0 0 4px rgba(225,29,46,.6))"></div>
+        <div><b data-i="wd">Desarrollo web</b><span data-i="wd2">Sitios para empresas</span></div><span class="go">→</span>
+      </a>
+      <a class="node" href="#portafolio" style="margin-top:10px">
+        <div class="ic" style="overflow:hidden;padding:0"><img src="/img/little-reef-world.webp" width="46" height="46" alt="" loading="lazy"></div>
+        <div><b>Little Reef World</b><span data-i="lr3">Juego móvil</span></div><span class="go">→</span>
+      </a>
+      <a class="node" href="#portafolio" style="margin-top:10px">
+        <div class="ic" style="overflow:hidden;padding:0"><img src="/img/whats-above.webp" width="46" height="46" alt="" loading="lazy"></div>
+        <div><b>What&#39;s Above?</b><span data-i="wa3">Juego móvil</span></div><span class="go">→</span>
+      </a>
+    </div>
+    <div class="branch rv d2">
+      <div class="bh"><i>🇲🇽</i><div><h3>GRUPO CAROME</h3><small data-i="mx">México</small></div></div>
+      <a class="node" href="#pikko">
+        <div class="ic" style="background:#6c3bff"><svg width="30" height="31" viewBox="60 40 960 1000" aria-hidden="true"><use href="#pkm"/></svg></div>
+        <div><b>Pikko</b><span data-i="pk1">Subastas en vivo</span></div><span class="go">→</span>
+      </a>
     </div>
   </div>
 </div></section>
@@ -354,7 +365,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <script>
 (function(){
-var EN={k5:"Early projects",t5:"Where we started.",t5p:"The projects HNDRX started with.",lr3:"Mobile game",wa3:"Mobile game",lr1:"Aquarium simulator · iOS and Android",lr2:"Build and care for your own reef in a cozy aquarium.",wa1:"Retro adventure · iOS and Android",wa2:"Ride the elevator as high as you can in this retro pixel art climber.",nav1:"Ecosystem",nav2:"Ventures",nav3:"Services",nav4:"Clients",pill:"Pikko opens December 11",h1a:"We build and run",h1b:"digital products.",hp:"Marketplaces, platforms and websites, from Mexico and the United States.",mx:"Mexico",c1:"See ventures →",c2:"Work with us",k1:"Ecosystem",t1:"One group, two countries.",us:"United States",ym1:"Brands arriving in Mexico",pk1:"Live auctions",wd:"Web development",wd2:"Websites for businesses",k2:"Our ventures",t2:"What we build for ourselves.",pk2:"Opens Dec 11",pk3:"Buy. Sell. Live.",pk4:"Live auctions for collectibles in Mexico, with protected payments.",pk5:"Sneakers",pk6:"Sports cards",pk7:"Card",ym2:"Has it arrived?",ym3:"The international brands already in Mexico and the ones on their way.",ym4:"brands",ym5:"new",ym6:"coming soon",ym7:"Map",ym8:"Explore ↗",k3:"Services",t3:"Your business online, end to end.",s1:"Websites",s1p:"Fast, bilingual and ready for Google.",s2:"Apps & platforms",s2p:"Marketplaces, accounts and live video.",s3:"Payments & e-commerce",s3p:"Cards, SPEI and OXXO.",s4:"Domains & hosting",s4p:"Email, DNS and HTTPS set up.",s5:"SEO",s5p:"Get found first.",s6:"Brand & design",s6p:"Logos, colors and identity.",k4:"Clients",t4:"Recent work.",vt1:"Medical equipment distributor: Hill-Rom, Welch Allyn, Steris and Mortara.",vt2:"pages",vt3:"brands",vt4:"blazing fast",vt5:"View site →",zl1:"Website · Miami, Florida",zl2:"Past project",nx1:"Is your company next?",nx2:"Let's build your website.",nx3:"Get a quote →",ct1:"Got an idea?",ct2:"Let's build it.",ct3:"Write to us and we'll get back to you fast."};
+var EN={nav5:"Portfolio",kf:"Main project",tf:"Our focus: Pikko.",tfp:"The live auction marketplace we are building in Mexico, and the ecosystem around it.",ks:"Side project",ts:"Also live.",kp:"Portfolio",tp:"What we\u2019ve built.",tpp:"Websites and games that show what we can do.",sw:"Websites",sg:"Mobile games",k5:"Early projects",t5:"Where we started.",t5p:"The projects HNDRX started with.",lr3:"Mobile game",wa3:"Mobile game",lr1:"Aquarium simulator · iOS and Android",lr2:"Build and care for your own reef in a cozy aquarium.",wa1:"Retro adventure · iOS and Android",wa2:"Ride the elevator as high as you can in this retro pixel art climber.",nav1:"Ecosystem",nav2:"Ventures",nav3:"Services",nav4:"Clients",pill:"Pikko opens December 11",h1a:"We build and run",h1b:"digital products.",hp:"Right now our whole focus is Pikko: live auctions for collectors in Mexico.",mx:"Mexico",c1:"Meet Pikko →",c2:"Contact",k1:"Ecosystem",t1:"One group, two countries.",us:"United States",ym1:"Brands arriving in Mexico",pk1:"Live auctions",wd:"Web development",wd2:"Websites for businesses",k2:"Our ventures",t2:"What we build for ourselves.",pk2:"Opens Dec 11",pk3:"Buy. Sell. Live.",pk4:"Live auctions for collectibles in Mexico, with protected payments.",pk5:"Sneakers",pk6:"Sports cards",pk7:"Card",ym2:"Has it arrived?",ym3:"The international brands already in Mexico and the ones on their way.",ym4:"brands",ym5:"new",ym6:"coming soon",ym7:"Map",ym8:"Explore ↗",k3:"Services",t3:"Your business online, end to end.",s1:"Websites",s1p:"Fast, bilingual and ready for Google.",s2:"Apps & platforms",s2p:"Marketplaces, accounts and live video.",s3:"Payments & e-commerce",s3p:"Cards, SPEI and OXXO.",s4:"Domains & hosting",s4p:"Email, DNS and HTTPS set up.",s5:"SEO",s5p:"Get found first.",s6:"Brand & design",s6p:"Logos, colors and identity.",k4:"Clients",t4:"Recent work.",vt1:"Medical equipment distributor: Hill-Rom, Welch Allyn, Steris and Mortara.",vt2:"pages",vt3:"brands",vt4:"blazing fast",vt5:"View site →",zl1:"Website · Miami, Florida",zl2:"No longer online",nx1:"Is your company next?",nx2:"Let's build your website.",nx3:"Get a quote →",ct1:"Got an idea?",ct2:"Let's build it.",ct3:"Write to us and we'll get back to you fast."};
 var els=document.querySelectorAll("[data-i]"),ES={};
 els.forEach(function(e){ES[e.dataset.i]=e.textContent});
 function set(l){els.forEach(function(e){var d=l==="en"?EN:ES;if(d[e.dataset.i])e.textContent=d[e.dataset.i]});
