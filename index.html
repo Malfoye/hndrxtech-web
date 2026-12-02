@@ -1,1 +1,330 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><title>HNDRX Tech</title><meta http-equiv="refresh" content="0; url=/viter/"><link rel="canonical" href="https://hndrxtech.com/viter/"></head><body><a href="/viter/">Viter Medical</a></body></html>
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HNDRX Tech · Productos digitales en México y EE. UU.</title>
+<meta name="description" content="HNDRX Tech crea y opera productos digitales: Pikko, Ya en México y sitios web para empresas como Viter Medical.">
+<link rel="canonical" href="https://hndrxtech.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hndrxtech.com/">
+<meta property="og:title" content="HNDRX Tech">
+<meta property="og:description" content="Creamos y operamos productos digitales en México y Estados Unidos.">
+<meta property="og:image" content="https://hndrxtech.com/img/og.png">
+<meta name="theme-color" content="#07070c">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#07070c;--bg2:#0e0e17;--card:#12121d;--line:#23233a;--tx:#f2f2f7;--mut:#9a9ab3;--a1:#7c5cff;--a2:#21d4fd;--a3:#c6f432;--r:22px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font:16px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img,svg{display:block;max-width:100%}
+.wrap{width:min(1160px,100% - 32px);margin-inline:auto}
+h1,h2,h3{line-height:1.05;letter-spacing:-.03em;font-weight:800}
+.grad{background:linear-gradient(90deg,var(--a1),var(--a2) 55%,var(--a3));-webkit-background-clip:text;background-clip:text;color:transparent}
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+nav.s{background:rgba(7,7,12,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.06em}
+.logo b{font-weight:500;color:var(--mut);letter-spacing:.02em}
+.links{display:flex;gap:28px;font-size:15px;color:var(--mut)}
+.links a:hover{color:var(--tx)}
+.lang{display:flex;border:1px solid var(--line);border-radius:99px;padding:3px;font-size:13px;font-weight:700}
+.lang button{all:unset;cursor:pointer;padding:5px 11px;border-radius:99px;color:var(--mut)}
+.lang button.on{background:var(--tx);color:var(--bg)}
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;padding:110px 0 70px;overflow:hidden}
+.grid{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 70% 60% at 50% 45%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 45%,#000 20%,transparent 75%);opacity:.55}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.5;animation:float 14s ease-in-out infinite}
+.o1{width:460px;height:460px;background:var(--a1);top:-120px;left:-80px}
+.o2{width:380px;height:380px;background:var(--a2);bottom:-120px;right:-60px;animation-delay:-5s;opacity:.35}
+@keyframes float{50%{transform:translate(40px,30px) scale(1.08)}}
+.hero .in{position:relative}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:99px;padding:7px 14px;font-size:13px;color:var(--mut);margin-bottom:26px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--a3);box-shadow:0 0 0 0 rgba(198,244,50,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(198,244,50,0)}100%{box-shadow:0 0 0 0 rgba(198,244,50,0)}}
+.hero h1{font-size:clamp(44px,8.4vw,108px)}
+.hero p{max-width:600px;margin:22px auto 0;color:var(--mut);font-size:clamp(17px,2vw,20px)}
+.flags{display:flex;justify-content:center;gap:12px;margin-top:34px;flex-wrap:wrap}
+.flag{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 16px;font-weight:700;font-size:15px}
+.flag i{font-style:normal;font-size:22px}
+.cta{display:flex;justify-content:center;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:99px;font-weight:700;font-size:15px;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.b1{background:var(--tx);color:var(--bg)}
+.b1:hover{box-shadow:0 10px 30px -8px rgba(124,92,255,.7)}
+.b2{border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.scroll{position:absolute;bottom:26px;left:50%;width:24px;height:38px;border:2px solid var(--line);border-radius:14px;transform:translateX(-50%)}
+.scroll:after{content:"";position:absolute;top:7px;left:50%;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--mut);animation:sc 1.8s infinite}
+@keyframes sc{to{transform:translateY(12px);opacity:0}}
+/* sections */
+section{padding:100px 0}
+.kick{font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--a2);margin-bottom:12px}
+.h2{font-size:clamp(34px,5vw,58px);max-width:760px}
+.sub{color:var(--mut);margin-top:14px;max-width:560px;font-size:18px}
+/* ecosystem map */
+.map{margin-top:54px;display:grid;grid-template-columns:1fr 1fr;gap:20px;position:relative}
+.root{grid-column:1/-1;justify-self:center;display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#1a1430,#0f1a26);border:1px solid #3a3360;border-radius:20px;padding:16px 24px;font-weight:800;font-size:20px}
+.branch{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;position:relative}
+.branch:before{content:"";position:absolute;top:-21px;left:50%;width:1px;height:20px;background:linear-gradient(var(--line),#3a3360)}
+.bh{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.bh i{font-style:normal;font-size:30px}
+.bh h3{font-size:20px;letter-spacing:-.01em}
+.bh small{display:block;color:var(--mut);font-size:13px;font-weight:600;letter-spacing:0}
+.node{display:flex;align-items:center;gap:14px;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px;transition:border-color .2s,transform .2s}
+a.node:hover{border-color:var(--a1);transform:translateX(4px)}
+.node .ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;flex:none}
+.node b{display:block;font-size:16px}
+.node span{color:var(--mut);font-size:13px}
+.node .go{margin-left:auto;color:var(--mut);font-size:18px}
+/* ventures */
+.vgrid{margin-top:50px;display:grid;grid-template-columns:1.25fr 1fr;gap:20px}
+.v{border-radius:28px;overflow:hidden;position:relative;padding:34px;min-height:420px;display:flex;flex-direction:column;border:1px solid var(--line);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.v:hover{transform:translateY(-6px)}
+.pk{background:radial-gradient(120% 90% at 100% 0,#6c3bff 0,#2a1477 45%,#140a36 80%)}
+.ym{background:radial-gradient(120% 90% at 100% 0,#ffe7a3 0,#fff8ee 55%);color:#202322;border-color:#e9dfcc}.ym .tag{background:#16717A;color:#fff}.ym p{color:#5f6d61}.ym .chips span{background:#fff;border:1px solid #e9dfcc}.ym .vlink{background:#16717A;color:#fff}.ym .vlogo span{color:#16717A}.ys div{background:#fff;border-color:#e9dfcc}.ys span{color:#5f6d61}
+.vtop{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.vlogo{display:flex;align-items:center;gap:10px;font-size:34px;font-weight:800;letter-spacing:-.04em}
+.tag{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:7px 12px;border-radius:99px;background:rgba(255,255,255,.12);white-space:nowrap}
+.tag.lime{background:#c6f432;color:#140a36}
+.v h3{font-size:clamp(28px,3.4vw,40px);margin-top:auto;padding-top:40px}
+.v p{color:rgba(255,255,255,.75);margin-top:10px;max-width:440px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chips span{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border-radius:12px;padding:7px 11px;font-size:14px;font-weight:600}
+.vlink{margin-top:24px;align-self:flex-start;background:#fff;color:#111;padding:12px 20px;border-radius:99px;font-weight:800;font-size:14px}
+.mark{width:56px;height:58px}
+.vmark-bg{position:absolute;right:-60px;bottom:-60px;width:320px;opacity:.12;pointer-events:none}
+/* services */
+.sgrid{margin-top:50px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.s{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;transition:border-color .25s,background .25s}
+.s:hover{border-color:#3a3360;background:#151524}
+.s .ic{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;margin-bottom:18px;background:linear-gradient(135deg,rgba(124,92,255,.22),rgba(33,212,253,.15));border:1px solid #2f2a52}
+.s .ic svg{width:26px;height:26px;stroke:#cfc7ff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.s h3{font-size:19px;letter-spacing:-.01em}
+.s p{color:var(--mut);font-size:15px;margin-top:6px}
+/* early */
+.early{margin-top:50px;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.ecard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;display:flex;flex-direction:column;gap:14px}
+.ecard .eh{display:flex;align-items:center;gap:14px}
+.ecard .eic{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;font-size:26px;background:linear-gradient(135deg,#0e3a4a,#0d5a6a);border:1px solid #1d5566}
+.ecard h3{font-size:20px;letter-spacing:-.01em}
+.ecard small{display:block;color:var(--mut);font-size:13px;font-weight:600}
+.ecard p{color:var(--mut);font-size:15px}
+.stores{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+.store{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);font-weight:700;font-size:14px;transition:border-color .2s}
+.store:hover{border-color:#3a3360}
+.store svg{width:18px;height:18px;fill:currentColor}
+/* work */
+.work{margin-top:50px;display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:stretch}
+.shot{border-radius:24px;overflow:hidden;border:1px solid var(--line);background:var(--card);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.shot:hover{transform:translateY(-6px) rotate(-.4deg)}
+.bar{display:flex;align-items:center;gap:6px;padding:12px 14px;border-bottom:1px solid var(--line);background:#0c0c14}
+.bar i{width:10px;height:10px;border-radius:50%;background:#2c2c40}
+.bar span{margin-left:10px;font-size:12px;color:var(--mut);background:#16162a;border-radius:8px;padding:4px 10px;flex:1;max-width:280px}
+.shot img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.wcard{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:30px;display:flex;flex-direction:column}
+.wcard img.vl{height:44px;width:auto;align-self:flex-start;background:#fff;border-radius:12px;padding:8px 12px}
+.wcard h3{font-size:28px;margin-top:22px}
+.wcard p{color:var(--mut);margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.stats div{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.stats b{display:block;font-size:22px}
+.stats span{font-size:12px;color:var(--mut)}
+.wcard .btn{margin-top:auto;align-self:flex-start}
+.wcard .btn.b1{margin-top:26px}
+.next{margin-top:20px;border:1px dashed #33334d;border-radius:24px;padding:26px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--mut)}
+.next b{color:var(--tx);font-size:20px}
+/* contact */
+.contact{text-align:center;position:relative;overflow:hidden;border-radius:32px;border:1px solid var(--line);padding:80px 24px;background:radial-gradient(80% 120% at 50% 0,#251a55 0,#0e0e17 70%)}
+.contact h2{font-size:clamp(36px,6vw,68px)}
+.contact p{color:var(--mut);margin:14px auto 0;max-width:520px;font-size:18px}
+.contact .cta{margin-top:30px}
+footer{padding:40px 0 50px;color:var(--mut);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+@media (max-width:900px){.links{display:none}.vgrid,.work{grid-template-columns:1fr}.sgrid{grid-template-columns:1fr 1fr}.v{min-height:380px}}
+@media (max-width:620px){section{padding:72px 0}.map{grid-template-columns:1fr}.branch:before{display:none}.sgrid{grid-template-columns:1fr}.v{padding:26px}.vlogo{font-size:28px}.mark{width:46px;height:48px}.logo b{display:none}.contact{padding:60px 20px}}
+</style>
+</head>
+<body>
+
+<nav id="nav"><div class="wrap">
+  <a href="#" class="logo" aria-label="HNDRX Tech">
+    <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset=".6" stop-color="#21d4fd"/><stop offset="1" stop-color="#c6f432"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#lg)"/><path d="M18 16v32M18 32h14M32 16v32" stroke="#07070c" stroke-width="6" stroke-linecap="round"/><path d="M40 18l10 14-10 14" stroke="#07070c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+    <span>HNDRX <b>TECH</b></span>
+  </a>
+  <div class="links">
+    <a href="#ecosistema" data-i="nav1">Ecosistema</a>
+    <a href="#proyectos" data-i="nav2">Proyectos</a>
+    <a href="#servicios" data-i="nav3">Servicios</a>
+    <a href="#clientes" data-i="nav4">Clientes</a>
+  </div>
+  <div class="lang" role="group" aria-label="Idioma / Language"><button data-l="es" class="on">ES</button><button data-l="en">EN</button></div>
+</div></nav>
+
+<header class="hero">
+  <div class="grid"></div><div class="orb o1"></div><div class="orb o2"></div>
+  <div class="in wrap">
+    <div class="pill rv"><span class="dot"></span><span data-i="pill">Pikko abre el 11 de diciembre</span></div>
+    <h1 class="rv d1"><span data-i="h1a">Creamos y operamos</span><br><span class="grad" data-i="h1b">productos digitales.</span></h1>
+    <p class="rv d2" data-i="hp">Marketplaces, plataformas y sitios web, desde México y Estados Unidos.</p>
+    <div class="flags rv d3">
+      <div class="flag"><i>🇺🇸</i>HNDRX LLC</div>
+      <div class="flag"><i>🇲🇽</i><span data-i="mx">México</span></div>
+    </div>
+    <div class="cta rv d3">
+      <a href="#proyectos" class="btn b1" data-i="c1">Ver proyectos →</a>
+      <a href="#contacto" class="btn b2" data-i="c2">Trabajemos juntos</a>
+    </div>
+  </div>
+  <a href="#ecosistema" class="scroll" aria-label="Scroll"></a>
+</header>
+
+<section id="ecosistema"><div class="wrap">
+  <div class="kick rv" data-i="k1">Ecosistema</div>
+  <h2 class="h2 rv d1" data-i="t1">Un grupo, dos países.</h2>
+  <div class="map">
+    <div class="root rv">
+      <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="url(#lg)"/><path d="M18 16v32M18 32h14M32 16v32" stroke="#07070c" stroke-width="6" stroke-linecap="round"/><path d="M40 18l10 14-10 14" stroke="#07070c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+      HNDRX Tech
+    </div>
+    <div class="branch rv d1">
+      <div class="bh"><i>🇺🇸</i><div><h3>HNDRX LLC</h3><small data-i="us">Estados Unidos</small></div></div>
+      <a class="node" href="#ya-en-mexico">
+        <div class="ic" style="background:#fff8ee"><svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="14" fill="#FFD66B"/><text x="28" y="43" text-anchor="middle" font-family="Arial,sans-serif" font-size="30" font-weight="900" letter-spacing="-1.5" fill="#1F8A8F">ya</text><circle cx="49" cy="39.5" r="4" fill="#E8573A"/></svg></div>
+        <div><b>Ya en México</b><span data-i="ym1">Marcas que llegan a México</span></div><span class="go">→</span>
+      </a>
+    </div>
+    <div class="branch rv d2">
+      <div class="bh"><i>🇲🇽</i><div><h3 data-i="mx">México</h3><small data-i="pf">Persona física</small></div></div>
+      <a class="node" href="#pikko">
+        <div class="ic" style="background:#6c3bff"><svg width="30" height="31" viewBox="60 40 960 1000" aria-hidden="true"><use href="#pkm"/></svg></div>
+        <div><b>Pikko</b><span data-i="pk1">Subastas en vivo</span></div><span class="go">→</span>
+      </a>
+      <a class="node" href="#clientes" style="margin-top:10px">
+        <div class="ic" style="background:#1b1b2c;font-size:22px">🌐</div>
+        <div><b data-i="wd">Desarrollo web</b><span data-i="wd2">Sitios para empresas</span></div><span class="go">→</span>
+      </a>
+    </div>
+  </div>
+</div></section>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="pkm"><line x1="289.66" y1="478.85" x2="201.57" y2="443.26" stroke="#C6F432" stroke-width="46" stroke-linecap="round"/><line x1="389.01" y1="356.15" x2="335.89" y2="277.40" stroke="#C6F432" stroke-width="46" stroke-linecap="round"/><line x1="540" y1="310" x2="540" y2="215" stroke="#C6F432" stroke-width="46" stroke-linecap="round"/><line x1="690.98" y1="356.15" x2="744.10" y2="277.40" stroke="#C6F432" stroke-width="46" stroke-linecap="round"/><line x1="790.33" y1="478.85" x2="878.42" y2="443.26" stroke="#C6F432" stroke-width="46" stroke-linecap="round"/><rect x="325" y="580" width="150" height="395" rx="75" fill="#fff"/><rect x="325" y="580" width="150" height="215" fill="#fff"/><circle cx="540" cy="580" r="215" fill="#fff"/><circle cx="540" cy="580" r="100" fill="#FF3B5C"/><circle cx="572" cy="546" r="24" fill="#fff"/></g></defs></svg>
+
+<section id="proyectos" style="padding-top:40px"><div class="wrap">
+  <div class="kick rv" data-i="k2">Proyectos propios</div>
+  <h2 class="h2 rv d1" data-i="t2">Lo que construimos para nosotros.</h2>
+  <div class="vgrid">
+    <a id="pikko" href="https://pikko.com.mx" target="_blank" rel="noopener" class="v pk rv">
+      <svg class="vmark-bg" viewBox="60 40 960 1000" aria-hidden="true"><use href="#pkm"/></svg>
+      <div class="vtop">
+        <div class="vlogo"><svg class="mark" viewBox="60 40 960 1000" aria-hidden="true"><use href="#pkm"/></svg>pikko</div>
+        <span class="tag lime" data-i="pk2">Abre 11 dic</span>
+      </div>
+      <h3 data-i="pk3">Compra. Vende. En vivo.</h3>
+      <p data-i="pk4">Subastas en vivo de coleccionables en México, con pago protegido.</p>
+      <div class="chips"><span>🃏 TCG</span><span>👕 Vintage</span><span>👟 <span data-i="pk5">Tenis</span></span><span>🧸 Funko</span><span>⚾ <span data-i="pk6">Deportivas</span></span></div>
+      <div class="chips"><span>💳 <span data-i="pk7">Tarjeta</span></span><span>🏦 SPEI</span><span>🏪 OXXO</span></div>
+      <span class="vlink">pikko.com.mx ↗</span>
+    </a>
+    <a id="ya-en-mexico" href="https://yaenmexico.hndrxtech.com/" target="_blank" rel="noopener" class="v ym rv d1">
+      <div class="vtop">
+        <div class="vlogo"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="14" fill="#FFD66B"/><text x="28" y="43" text-anchor="middle" font-family="Arial,sans-serif" font-size="30" font-weight="900" letter-spacing="-1.5" fill="#1F8A8F">ya</text><circle cx="49" cy="39.5" r="4" fill="#E8573A"/></svg><span>ya en méxico<i style="color:#E8573A;font-style:normal">.</i></span></div>
+        <span class="tag">🇺🇸 HNDRX LLC</span>
+      </div>
+      <h3 data-i="ym2">¿Ya llegó?</h3>
+      <p data-i="ym3">Las marcas internacionales que ya están en México y las que están por llegar.</p>
+      <div class="stats ys"><div><b>405</b><span data-i="ym4">marcas</span></div><div><b>37</b><span data-i="ym5">nuevas</span></div><div><b>10</b><span data-i="ym6">por llegar</span></div></div>
+      <div class="chips"><span>🍔</span><span>☕</span><span>👗</span><span>👟</span><span>💎</span><span>🗺️ <span data-i="ym7">Mapa</span></span></div>
+      <span class="vlink" data-i="ym8">Explorar ↗</span>
+    </a>
+  </div>
+</div></section>
+
+<section id="servicios"><div class="wrap">
+  <div class="kick rv" data-i="k3">Servicios</div>
+  <h2 class="h2 rv d1" data-i="t3">Tu negocio en línea, de punta a punta.</h2>
+  <div class="sgrid">
+    <div class="s rv"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8M12 18v3"/></svg></div><h3 data-i="s1">Sitios web</h3><p data-i="s1p">Rápidos, bilingües y listos para Google.</p></div>
+    <div class="s rv d1"><div class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div><h3 data-i="s2">Apps y plataformas</h3><p data-i="s2p">Marketplaces, cuentas y video en vivo.</p></div>
+    <div class="s rv d2"><div class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></div><h3 data-i="s3">Pagos y e-commerce</h3><p data-i="s3p">Tarjeta, SPEI y OXXO.</p></div>
+    <div class="s rv"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><h3 data-i="s4">Dominios y hosting</h3><p data-i="s4p">Correo, DNS y HTTPS configurados.</p></div>
+    <div class="s rv d1"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg></div><h3 data-i="s5">SEO</h3><p data-i="s5p">Que te encuentren primero.</p></div>
+    <div class="s rv d2"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6L20 9.3l-4 4 1 5.7-5-2.8-5 2.8 1-5.7-4-4 5.4-.7z"/></svg></div><h3 data-i="s6">Marca y diseño</h3><p data-i="s6p">Logos, colores e imagen.</p></div>
+  </div>
+</div></section>
+
+<section id="clientes" style="padding-top:40px"><div class="wrap">
+  <div class="kick rv" data-i="k4">Clientes</div>
+  <h2 class="h2 rv d1" data-i="t4">Trabajo reciente.</h2>
+  <div class="work">
+    <a href="/viter/" class="shot rv">
+      <div class="bar"><i></i><i></i><i></i><span>hndrxtech.com/viter</span></div>
+      <img src="/img/viter-shot.webp" width="1200" height="750" alt="Sitio web de Viter Medical" loading="lazy" decoding="async">
+    </a>
+    <div class="wcard rv d1">
+      <img class="vl" src="/viter/img/logo-viter.webp" alt="Viter Medical" loading="lazy">
+      <h3>Viter Medical</h3>
+      <p data-i="vt1">Distribuidor de equipo médico: Hill-Rom, Welch Allyn, Steris y Mortara.</p>
+      <div class="stats"><div><b>12</b><span data-i="vt2">páginas</span></div><div><b>4</b><span data-i="vt3">marcas</span></div><div><b>⚡</b><span data-i="vt4">ultra rápido</span></div></div>
+      <a href="/viter/" class="btn b1" data-i="vt5">Ver sitio →</a>
+    </div>
+  </div>
+  <a href="#contacto" class="next rv"><div><b data-i="nx1">¿Tu empresa sigue?</b><div data-i="nx2">Hagamos tu sitio.</div></div><span class="btn b2" data-i="nx3">Cotizar →</span></a>
+</div></section>
+
+<section id="inicios" style="padding-top:40px"><div class="wrap">
+  <div class="kick rv" data-i="k5">Primeros proyectos</div>
+  <h2 class="h2 rv d1" data-i="t5">Donde empezamos.</h2>
+  <p class="sub rv d2" data-i="t5p">Los proyectos con los que arrancó HNDRX.</p>
+  <div class="early">
+    <div class="ecard rv">
+      <div class="eh"><div class="eic" aria-hidden="true">🐠</div><div><h3>Little Reef Life</h3><small data-i="lr1">App móvil · iOS y Android</small></div></div>
+      <div class="stores">
+        <a class="store" href="APP_STORE_URL" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.2.7-3 1.5-.6.7-1.2 1.9-1 3.1 1.1.1 2.3-.6 3-1.4z"/></svg>App Store</a>
+        <a class="store" href="PLAY_STORE_URL" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 2.3c-.3.3-.4.7-.4 1.2v17c0 .5.1.9.4 1.2l9.5-9.7-9.5-9.7zm10.6 10.8 2.7 2.8-11.4 6.5 8.7-9.3zm0-2.2L5.5 1.6l11.4 6.5-2.7 2.8zm3.9-1.9 3 1.7c.9.5.9 1.9 0 2.4l-3 1.7-3-3 3-2.8z"/></svg>Google Play</a>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="contacto"><div class="wrap">
+  <div class="contact rv">
+    <div class="orb o1" style="opacity:.25;top:-200px;left:30%"></div>
+    <h2 style="position:relative"><span data-i="ct1">¿Tienes una idea?</span><br><span class="grad" data-i="ct2">Construyámosla.</span></h2>
+    <p style="position:relative" data-i="ct3">Escríbenos y te respondemos rápido.</p>
+    <div class="cta" style="position:relative">
+      <a href="mailto:info@hndrxtech.com" class="btn b1">✉️ info@hndrxtech.com</a>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <span>© <span id="y">2026</span> HNDRX LLC · HNDRX Tech</span>
+  <span>🇺🇸 🇲🇽</span>
+</div></footer>
+
+<script>
+(function(){
+var EN={k5:"Early projects",t5:"Where we started.",t5p:"The projects HNDRX started with.",lr1:"Mobile app · iOS and Android",nav1:"Ecosystem",nav2:"Ventures",nav3:"Services",nav4:"Clients",pill:"Pikko opens December 11",h1a:"We build and run",h1b:"digital products.",hp:"Marketplaces, platforms and websites, from Mexico and the United States.",mx:"Mexico",c1:"See ventures →",c2:"Work with us",k1:"Ecosystem",t1:"One group, two countries.",us:"United States",ym1:"Brands arriving in Mexico",pf:"Sole proprietor",pk1:"Live auctions",wd:"Web development",wd2:"Websites for businesses",k2:"Our ventures",t2:"What we build for ourselves.",pk2:"Opens Dec 11",pk3:"Buy. Sell. Live.",pk4:"Live auctions for collectibles in Mexico, with protected payments.",pk5:"Sneakers",pk6:"Sports cards",pk7:"Card",ym2:"Has it arrived?",ym3:"The international brands already in Mexico and the ones on their way.",ym4:"brands",ym5:"new",ym6:"coming soon",ym7:"Map",ym8:"Explore ↗",k3:"Services",t3:"Your business online, end to end.",s1:"Websites",s1p:"Fast, bilingual and ready for Google.",s2:"Apps & platforms",s2p:"Marketplaces, accounts and live video.",s3:"Payments & e-commerce",s3p:"Cards, SPEI and OXXO.",s4:"Domains & hosting",s4p:"Email, DNS and HTTPS set up.",s5:"SEO",s5p:"Get found first.",s6:"Brand & design",s6p:"Logos, colors and identity.",k4:"Clients",t4:"Recent work.",vt1:"Medical equipment distributor: Hill-Rom, Welch Allyn, Steris and Mortara.",vt2:"pages",vt3:"brands",vt4:"blazing fast",vt5:"View site →",nx1:"Is your company next?",nx2:"Let's build your website.",nx3:"Get a quote →",ct1:"Got an idea?",ct2:"Let's build it.",ct3:"Write to us and we'll get back to you fast."};
+var els=document.querySelectorAll("[data-i]"),ES={};
+els.forEach(function(e){ES[e.dataset.i]=e.textContent});
+function set(l){els.forEach(function(e){var d=l==="en"?EN:ES;if(d[e.dataset.i])e.textContent=d[e.dataset.i]});
+document.documentElement.lang=l;document.querySelectorAll(".lang button").forEach(function(b){b.classList.toggle("on",b.dataset.l===l)});
+try{localStorage.setItem("lang",l)}catch(e){}}
+document.querySelectorAll(".lang button").forEach(function(b){b.onclick=function(){set(b.dataset.l)}});
+var s=null;try{s=localStorage.getItem("lang")}catch(e){}
+if(s==="en"||(!s&&/^en/i.test(navigator.language||"")&&!/^es/i.test(navigator.language)))set("en");
+var n=document.getElementById("nav");function sc(){n.classList.toggle("s",scrollY>20)}addEventListener("scroll",sc,{passive:true});sc();
+document.getElementById("y").textContent=new Date().getFullYear();
+if("IntersectionObserver"in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.12,rootMargin:"0px 0px -40px 0px"});document.querySelectorAll(".rv").forEach(function(e){io.observe(e)})}else document.querySelectorAll(".rv").forEach(function(e){e.classList.add("in")});
+})();
+</script>
+</body>
+</html>
