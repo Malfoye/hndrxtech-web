@@ -152,6 +152,11 @@ a.node:hover{border-color:var(--a2);transform:translateX(4px)}
 .wcard .btn.b1{margin-top:26px}
 .next{margin-top:20px;border:1px dashed var(--line2);border-radius:24px;padding:26px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--mut)}
 .next b{color:var(--tx);font-size:20px}
+.past{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px 26px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.past .pic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;flex:none;background:linear-gradient(135deg,rgba(225,29,46,.2),rgba(139,13,31,.12));border:1px solid var(--line2);font-weight:800;font-size:20px;color:#ff8a90}
+.past b{display:block;font-size:18px}
+.past span{color:var(--mut);font-size:14px}
+.past em{margin-left:auto;font-style:normal;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);border:1px solid var(--line2);border-radius:99px;padding:6px 12px}
 /* contact */
 .contact{text-align:center;position:relative;overflow:hidden;border-radius:32px;border:1px solid var(--line);padding:80px 24px;background:radial-gradient(80% 120% at 50% 0,#3a0812 0,#0c0607 70%);border-color:var(--line2)}
 .contact h2{font-size:clamp(36px,6vw,68px)}
@@ -195,7 +200,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <p class="rv d2" data-i="hp">Marketplaces, plataformas y sitios web, desde México y Estados Unidos.</p>
     <div class="flags rv d3">
       <div class="flag"><i>🇺🇸</i>HNDRX LLC</div>
-      <div class="flag"><i>🇲🇽</i><span data-i="mx">México</span></div>
+      <div class="flag"><i>🇲🇽</i>GRUPO CAROME</div>
     </div>
     <div class="cta rv d3">
       <a href="#proyectos" class="btn b1" data-i="c1">Ver proyectos →</a>
@@ -219,16 +224,24 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <div class="ic" style="background:#fff8ee"><svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="14" fill="#FFD66B"/><text x="28" y="43" text-anchor="middle" font-family="Arial,sans-serif" font-size="30" font-weight="900" letter-spacing="-1.5" fill="#1F8A8F">ya</text><circle cx="49" cy="39.5" r="4" fill="#E8573A"/></svg></div>
         <div><b>Ya en México</b><span data-i="ym1">Marcas que llegan a México</span></div><span class="go">→</span>
       </a>
+      <a class="node" href="#clientes" style="margin-top:10px">
+        <div class="ic" style="background:#1a0d10;font-size:22px">🌐</div>
+        <div><b data-i="wd">Desarrollo web</b><span data-i="wd2">Sitios para empresas</span></div><span class="go">→</span>
+      </a>
+      <a class="node" href="#inicios" style="margin-top:10px">
+        <div class="ic" style="overflow:hidden;padding:0"><img src="/img/little-reef-world.webp" width="46" height="46" alt="" loading="lazy"></div>
+        <div><b>Little Reef World</b><span data-i="lr3">Juego móvil</span></div><span class="go">→</span>
+      </a>
+      <a class="node" href="#inicios" style="margin-top:10px">
+        <div class="ic" style="overflow:hidden;padding:0"><img src="/img/whats-above.webp" width="46" height="46" alt="" loading="lazy"></div>
+        <div><b>What&#39;s Above?</b><span data-i="wa3">Juego móvil</span></div><span class="go">→</span>
+      </a>
     </div>
     <div class="branch rv d2">
-      <div class="bh"><i>🇲🇽</i><div><h3 data-i="mx">México</h3><small data-i="pf">Persona física</small></div></div>
+      <div class="bh"><i>🇲🇽</i><div><h3>GRUPO CAROME</h3><small data-i="mx">México</small></div></div>
       <a class="node" href="#pikko">
         <div class="ic" style="background:#6c3bff"><svg width="30" height="31" viewBox="60 40 960 1000" aria-hidden="true"><use href="#pkm"/></svg></div>
         <div><b>Pikko</b><span data-i="pk1">Subastas en vivo</span></div><span class="go">→</span>
-      </a>
-      <a class="node" href="#clientes" style="margin-top:10px">
-        <div class="ic" style="background:#1b1b2c;font-size:22px">🌐</div>
-        <div><b data-i="wd">Desarrollo web</b><span data-i="wd2">Sitios para empresas</span></div><span class="go">→</span>
       </a>
     </div>
   </div>
@@ -295,6 +308,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <a href="/viter/" class="btn b1" data-i="vt5">Ver sitio →</a>
     </div>
   </div>
+  <div class="past rv"><div class="pic" aria-hidden="true">Z</div><div><b>Ziel Miami</b><span data-i="zl1">Sitio web · Miami, Florida</span></div><em data-i="zl2">Proyecto anterior</em></div>
   <a href="#contacto" class="next rv"><div><b data-i="nx1">¿Tu empresa sigue?</b><div data-i="nx2">Hagamos tu sitio.</div></div><span class="btn b2" data-i="nx3">Cotizar →</span></a>
 </div></section>
 
@@ -340,7 +354,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <script>
 (function(){
-var EN={k5:"Early projects",t5:"Where we started.",t5p:"The projects HNDRX started with.",lr1:"Aquarium simulator · iOS and Android",lr2:"Build and care for your own reef in a cozy aquarium.",wa1:"Retro adventure · iOS and Android",wa2:"Ride the elevator as high as you can in this retro pixel art climber.",nav1:"Ecosystem",nav2:"Ventures",nav3:"Services",nav4:"Clients",pill:"Pikko opens December 11",h1a:"We build and run",h1b:"digital products.",hp:"Marketplaces, platforms and websites, from Mexico and the United States.",mx:"Mexico",c1:"See ventures →",c2:"Work with us",k1:"Ecosystem",t1:"One group, two countries.",us:"United States",ym1:"Brands arriving in Mexico",pf:"Sole proprietor",pk1:"Live auctions",wd:"Web development",wd2:"Websites for businesses",k2:"Our ventures",t2:"What we build for ourselves.",pk2:"Opens Dec 11",pk3:"Buy. Sell. Live.",pk4:"Live auctions for collectibles in Mexico, with protected payments.",pk5:"Sneakers",pk6:"Sports cards",pk7:"Card",ym2:"Has it arrived?",ym3:"The international brands already in Mexico and the ones on their way.",ym4:"brands",ym5:"new",ym6:"coming soon",ym7:"Map",ym8:"Explore ↗",k3:"Services",t3:"Your business online, end to end.",s1:"Websites",s1p:"Fast, bilingual and ready for Google.",s2:"Apps & platforms",s2p:"Marketplaces, accounts and live video.",s3:"Payments & e-commerce",s3p:"Cards, SPEI and OXXO.",s4:"Domains & hosting",s4p:"Email, DNS and HTTPS set up.",s5:"SEO",s5p:"Get found first.",s6:"Brand & design",s6p:"Logos, colors and identity.",k4:"Clients",t4:"Recent work.",vt1:"Medical equipment distributor: Hill-Rom, Welch Allyn, Steris and Mortara.",vt2:"pages",vt3:"brands",vt4:"blazing fast",vt5:"View site →",nx1:"Is your company next?",nx2:"Let's build your website.",nx3:"Get a quote →",ct1:"Got an idea?",ct2:"Let's build it.",ct3:"Write to us and we'll get back to you fast."};
+var EN={k5:"Early projects",t5:"Where we started.",t5p:"The projects HNDRX started with.",lr3:"Mobile game",wa3:"Mobile game",lr1:"Aquarium simulator · iOS and Android",lr2:"Build and care for your own reef in a cozy aquarium.",wa1:"Retro adventure · iOS and Android",wa2:"Ride the elevator as high as you can in this retro pixel art climber.",nav1:"Ecosystem",nav2:"Ventures",nav3:"Services",nav4:"Clients",pill:"Pikko opens December 11",h1a:"We build and run",h1b:"digital products.",hp:"Marketplaces, platforms and websites, from Mexico and the United States.",mx:"Mexico",c1:"See ventures →",c2:"Work with us",k1:"Ecosystem",t1:"One group, two countries.",us:"United States",ym1:"Brands arriving in Mexico",pk1:"Live auctions",wd:"Web development",wd2:"Websites for businesses",k2:"Our ventures",t2:"What we build for ourselves.",pk2:"Opens Dec 11",pk3:"Buy. Sell. Live.",pk4:"Live auctions for collectibles in Mexico, with protected payments.",pk5:"Sneakers",pk6:"Sports cards",pk7:"Card",ym2:"Has it arrived?",ym3:"The international brands already in Mexico and the ones on their way.",ym4:"brands",ym5:"new",ym6:"coming soon",ym7:"Map",ym8:"Explore ↗",k3:"Services",t3:"Your business online, end to end.",s1:"Websites",s1p:"Fast, bilingual and ready for Google.",s2:"Apps & platforms",s2p:"Marketplaces, accounts and live video.",s3:"Payments & e-commerce",s3p:"Cards, SPEI and OXXO.",s4:"Domains & hosting",s4p:"Email, DNS and HTTPS set up.",s5:"SEO",s5p:"Get found first.",s6:"Brand & design",s6p:"Logos, colors and identity.",k4:"Clients",t4:"Recent work.",vt1:"Medical equipment distributor: Hill-Rom, Welch Allyn, Steris and Mortara.",vt2:"pages",vt3:"brands",vt4:"blazing fast",vt5:"View site →",zl1:"Website · Miami, Florida",zl2:"Past project",nx1:"Is your company next?",nx2:"Let's build your website.",nx3:"Get a quote →",ct1:"Got an idea?",ct2:"Let's build it.",ct3:"Write to us and we'll get back to you fast."};
 var els=document.querySelectorAll("[data-i]"),ES={};
 els.forEach(function(e){ES[e.dataset.i]=e.textContent});
 function set(l){els.forEach(function(e){var d=l==="en"?EN:ES;if(d[e.dataset.i])e.textContent=d[e.dataset.i]});
