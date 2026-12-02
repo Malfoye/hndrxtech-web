@@ -395,7 +395,7 @@
     if (!FINE || RM) return;
     // keeps the normal cursor; a long, thin electric arc crackles along its path
     var cv = el("canvas", "ctrail"); document.body.appendChild(cv);
-    var pts = [], ctx = cv.getContext("2d"), raf = 0, LIFE = 520, last = 0;
+    var pts = [], ctx = cv.getContext("2d"), raf = 0, LIFE = 520, last = 0, MAXLEN = 140;
     function size() { cv.width = innerWidth * DPR; cv.height = innerHeight * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0); }
     size(); addEventListener("resize", size);
     addEventListener("mousemove", function (e) {
@@ -437,6 +437,16 @@
     function loop(now) {
       raf = 0;
       while (pts.length && now - pts[0].t > LIFE) pts.shift();
+      // cap the arc length so fast moves never stretch it across the screen
+      for (var d = 0, i = pts.length - 1; i > 0; i--) {
+        var sl = Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y);
+        if (d + sl > MAXLEN) {
+          var f = (MAXLEN - d) / sl, q = pts[i - 1];
+          q.x = pts[i].x + (q.x - pts[i].x) * f; q.y = pts[i].y + (q.y - pts[i].y) * f;
+          pts.splice(0, i - 1); break;
+        }
+        d += sl;
+      }
       if (now - last > 40 || !pts.length) { // ~25 fps re-roll so it crackles
         last = now;
         ctx.clearRect(0, 0, innerWidth, innerHeight);
