@@ -393,54 +393,62 @@
      ===================================================== */
   (function cursor() {
     if (!FINE || RM) return;
-    // keeps the normal cursor; a thin, flickering lightning trail follows it
+    // keeps the normal cursor; a long, thin electric arc crackles along its path
     var cv = el("canvas", "ctrail"); document.body.appendChild(cv);
-    var pts = [], ctx = cv.getContext("2d"), raf = 0, LIFE = 260, last = 0;
+    var pts = [], ctx = cv.getContext("2d"), raf = 0, LIFE = 520, last = 0;
     function size() { cv.width = innerWidth * DPR; cv.height = innerHeight * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0); }
     size(); addEventListener("resize", size);
     addEventListener("mousemove", function (e) {
       var p = pts[pts.length - 1];
-      if (p && Math.abs(p.x - e.clientX) + Math.abs(p.y - e.clientY) < 4) return;
+      if (p && Math.abs(p.x - e.clientX) + Math.abs(p.y - e.clientY) < 6) return;
       pts.push({ x: e.clientX, y: e.clientY, t: performance.now() });
+      if (pts.length > 60) pts.shift();
       if (!raf) raf = requestAnimationFrame(loop);
     }, { passive: true });
-    // jagged path through the trail points, re-rolled every frame so it flickers
-    function bolt(list, amp) {
+    // midpoint displacement: a real lightning-looking zigzag between two points
+    function zig(a, b, amp, depth, out) {
+      if (depth === 0) { out.push(b); return; }
+      var dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1, off = (Math.random() - 0.5) * amp;
+      var m = { x: (a.x + b.x) / 2 - dy / L * off, y: (a.y + b.y) / 2 + dx / L * off, t: (a.t + b.t) / 2 };
+      zig(a, m, amp / 2, depth - 1, out); zig(m, b, amp / 2, depth - 1, out);
+    }
+    function bolt(list) {
       var out = [list[0]];
       for (var i = 1; i < list.length; i++) {
-        var a = list[i - 1], b = list[i], dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1, n = Math.max(1, Math.round(L / 6));
-        for (var k = 1; k <= n; k++) {
-          var f = k / n, off = k === n ? 0 : (Math.random() - 0.5) * amp * 2;
-          out.push({ x: a.x + dx * f - dy / L * off, y: a.y + dy * f + dx / L * off, t: a.t + (b.t - a.t) * f });
-        }
+        var L = Math.hypot(list[i].x - list[i - 1].x, list[i].y - list[i - 1].y);
+        zig(list[i - 1], list[i], Math.min(34, 8 + L * 0.6), L > 30 ? 3 : 2, out);
       }
       return out;
     }
     function stroke(path, now, w, col, alpha) {
       for (var i = 1; i < path.length; i++) {
         var age = 1 - (now - path[i].t) / LIFE; if (age <= 0) continue;
-        ctx.strokeStyle = "rgba(" + col + "," + (age * alpha).toFixed(2) + ")"; ctx.lineWidth = w * (0.4 + age * 0.6);
+        age = Math.sqrt(age);
+        ctx.strokeStyle = "rgba(" + col + "," + (age * alpha).toFixed(2) + ")"; ctx.lineWidth = w * (0.35 + age * 0.65);
         ctx.beginPath(); ctx.moveTo(path[i - 1].x, path[i - 1].y); ctx.lineTo(path[i].x, path[i].y); ctx.stroke();
       }
+    }
+    function fork(o, now) {
+      var ang = Math.random() * Math.PI * 2, len = 22 + Math.random() * 40, end = { x: o.x + Math.cos(ang) * len, y: o.y + Math.sin(ang) * len, t: o.t }, f = [o];
+      zig(o, end, len * 0.5, 3, f);
+      ctx.shadowBlur = 8; stroke(f, now, 1.3, "255,70,85", 0.7);
+      ctx.shadowBlur = 0; stroke(f, now, 0.5, LIGHT() ? "120,0,12" : "255,235,235", 0.7);
     }
     function loop(now) {
       raf = 0;
       while (pts.length && now - pts[0].t > LIFE) pts.shift();
-      if (now - last > 33 || !pts.length) { // ~30 fps flicker reads more like electricity
+      if (now - last > 40 || !pts.length) { // ~25 fps re-roll so it crackles
         last = now;
         ctx.clearRect(0, 0, innerWidth, innerHeight);
         if (pts.length > 1) {
-          var path = bolt(pts, 5);
+          var path = bolt(pts);
           ctx.lineCap = "round"; ctx.lineJoin = "round";
-          ctx.shadowColor = "rgba(255,40,60,1)"; ctx.shadowBlur = 12;
-          stroke(path, now, 2.4, "235,35,50", 0.8);
+          ctx.shadowColor = "rgba(255,40,60,1)"; ctx.shadowBlur = 14;
+          stroke(path, now, 2.6, "235,35,50", 0.8);
           ctx.shadowBlur = 0;
-          stroke(path, now, 0.9, LIGHT() ? "120,0,12" : "255,240,240", 1);
-          if (Math.random() < 0.35 && path.length > 4) { // small fork
-            var o = path[(Math.random() * (path.length - 2) + 1) | 0], ang = Math.random() * Math.PI * 2, len = 8 + Math.random() * 14, f = [o];
-            for (var j = 1; j <= 3; j++) f.push({ x: o.x + Math.cos(ang) * len * j / 3 + (Math.random() - 0.5) * 5, y: o.y + Math.sin(ang) * len * j / 3 + (Math.random() - 0.5) * 5, t: o.t });
-            ctx.shadowBlur = 6; stroke(f, now, 1, "255,90,99", 0.6); ctx.shadowBlur = 0;
-          }
+          stroke(path, now, 1, LIGHT() ? "120,0,12" : "255,240,240", 1);
+          var forks = path.length > 12 ? 1 + (Math.random() < 0.6 ? 1 : 0) : (Math.random() < 0.5 ? 1 : 0);
+          for (var j = 0; j < forks; j++) fork(path[(Math.random() * (path.length - 2) + 1) | 0], now);
         }
       }
       if (pts.length) raf = requestAnimationFrame(loop); else ctx.clearRect(0, 0, innerWidth, innerHeight);
