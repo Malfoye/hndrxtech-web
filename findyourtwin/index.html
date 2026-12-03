@@ -52,10 +52,10 @@ input:focus,select:focus{outline:2px solid var(--violet);border-color:transparen
 .plat.on{background:var(--lime);color:#1b0b3a;border-color:var(--lime)}
 .topbar{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#0006}
 .tb{display:flex;align-items:center;justify-content:center;gap:8px;padding:9px 8px;text-decoration:none;font:500 13px Inter;white-space:nowrap}
-.tb i{font-style:normal;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font:700 14px "Chakra Petch"}
+.tb img{width:24px;height:24px;border-radius:7px;display:block;box-shadow:0 0 0 1.5px #ffffffaa}
 .tb b{font-weight:700}
-.pk{background:#8b5cf6;color:#fff}.pk i{background:#1b0b3a;color:#c6ff3d}.pk b{color:#c6ff3d}
-.ym{background:#FFD66B;color:#202322}.ym i{background:#fff8ee;font-size:13px}
+.pk{background:#6C3BFF;color:#fff}.pk b{color:#C6F432}
+.ym{background:#FFF8EE;color:#202322}.ym b{color:#1F8A8F}
 @media(max-width:360px){.tb{font-size:11.5px}}
 .by{display:inline-flex;align-items:center;gap:6px;font:600 12px Inter;color:var(--mute);text-decoration:none;margin-top:2px}
 .by i{width:18px;height:18px;border-radius:6px;background:var(--violet);color:var(--lime);display:grid;place-items:center;font:700 12px "Chakra Petch";font-style:normal}
@@ -64,7 +64,7 @@ input:focus,select:focus{outline:2px solid var(--violet);border-color:transparen
 .miss{border-color:var(--err)!important;box-shadow:0 0 0 1px var(--err)}
 .err{color:var(--err);font-size:14px;min-height:20px;margin:8px 0}
 .pikko{text-decoration:none;color:inherit;display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,#2a1458,#1e0d40);border:1px solid var(--violet);border-radius:18px;padding:14px;margin-top:14px}
-.pikko .logo{width:46px;height:46px;border-radius:14px;background:var(--violet);display:grid;place-items:center;flex:0 0 46px;font:700 26px "Chakra Petch";color:var(--lime)}
+.pikko .logo{width:46px;height:46px;border-radius:12px;flex:0 0 46px;display:block}
 .pikko p{margin:0;font-size:14px;color:var(--mute)}.pikko b{color:var(--txt)}
 .result{text-align:center;padding:26px 18px}
 .big{font-size:64px;line-height:1;margin:6px 0 10px}
@@ -84,8 +84,8 @@ dialog::backdrop{background:#000a}
 </head>
 <body>
 <div class="topbar">
-  <a class="tb pk" href="https://pikko.com.mx/?utm_source=findyourtwin" target="_blank" rel="noopener"><i>p</i><span>Powered by <b>pikko.com.mx</b></span></a>
-  <a class="tb ym" href="https://yaenmexico.hndrxtech.com/?utm_source=findyourtwin" target="_blank" rel="noopener"><i>🇲🇽</i><span><b>Ya en México</b></span></a>
+  <a class="tb pk" href="https://pikko.com.mx/?utm_source=findyourtwin" target="_blank" rel="noopener"><img src="pikko-logo.svg" alt="Pikko"><span>Powered by <b>pikko.com.mx</b></span></a>
+  <a class="tb ym" href="https://yaenmexico.hndrxtech.com/?utm_source=findyourtwin" target="_blank" rel="noopener"><img src="yaenmexico-logo.svg" alt="Ya en México"><span><b>Ya en México</b></span></a>
 </div>
 <div class="wrap">
   <div id="demo" class="demo hidden">DEMO MODE — data stays in this browser only (add Supabase keys to go live)</div>
@@ -155,7 +155,7 @@ dialog::backdrop{background:#000a}
       </div>
     </div>
     <a class="pikko" href="https://pikko.com.mx/?utm_source=findyourtwin" target="_blank" rel="noopener">
-      <div class="logo">p</div>
+      <img class="logo" src="pikko-logo.svg" alt="Pikko">
       <div><p><b data-i="pikkoTitle"></b></p><p data-i="pikkoText"></p></div>
     </a>
     <button class="btn ghost" style="margin-top:14px" id="againBtn" data-i="again"></button>
@@ -186,7 +186,7 @@ const T = {
   times:['Mañana','Tarde','Noche','Madrugada'],choose:'Elige…',
   contactTitle:'¿Cómo te encuentra?',contactHint:'Elige dónde te escribe. Solo tu gemelo lo verá, y solo si sus tarjetas coinciden.',
   adult:'Tengo 18 años o más y acepto el <a href="#" class="pl">aviso de privacidad</a>.',
-  pikkoOpt:'Quiero acceso anticipado a <b>Pikko</b>, la nueva app de compras en vivo de México 🇲🇽 (opcional)',
+  pikkoOpt:'Quiero acceso anticipado a <b>Pikko</b>, la nueva app de compras en vivo de México (opcional)',
   go:'Buscar a mi gemelo 👯',safe:'Sin nombres ni datos de Spotify. No pedimos contraseñas.',
   errReq:'Llena todos los datos, los tuyos y los de tu gemelo.',errAge:'Solo mayores de 18.',errIg:'Pon un usuario válido.',errAdult:'Confirma que tienes 18+ y aceptas el aviso.',errEmail:'Pon tu email para la lista de Pikko.',errNet:'Algo falló. Intenta de nuevo.',
   foundTitle:'¡Encontramos a tu gemelo!',foundHint:'Escríbele, ya sabe que lo estás buscando:',from:'Desde',
@@ -205,7 +205,7 @@ const T = {
   times:['Morning','Afternoon','Evening','Late night'],choose:'Choose…',
   contactTitle:'How do they reach you?',contactHint:'Pick where they can message you. Only your twin sees it, and only if both cards match.',
   adult:'I’m 18 or older and accept the <a href="#" class="pl">privacy notice</a>.',
-  pikkoOpt:'Give me early access to <b>Pikko</b>, Mexico’s new live shopping app 🇲🇽 (optional)',
+  pikkoOpt:'Give me early access to <b>Pikko</b>, Mexico’s new live shopping app (optional)',
   go:'Find my twin 👯',safe:'No names, no Spotify login, no passwords.',
   errReq:'Fill in every field, for you and your twin.',errAge:'18+ only.',errIg:'Add a valid username.',errAdult:'Confirm you’re 18+ and accept the notice.',errEmail:'Add your email for the Pikko list.',errNet:'Something went wrong. Try again.',
   foundTitle:'We found your twin!',foundHint:'Say hi — they’re looking for you too:',from:'From',
