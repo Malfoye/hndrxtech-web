@@ -34,7 +34,10 @@ h1 em{font-style:normal;color:var(--lime)}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0 26px}
 .step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 10px;text-align:center;font-size:13px;color:var(--mute)}
 .step b{display:block;font-size:22px;margin-bottom:4px}
-.count{font-size:14px;color:var(--mute);margin-bottom:20px}.count b{color:var(--lime)}
+.count{font-size:14px;color:var(--mute);margin-bottom:20px;display:flex;align-items:center;gap:8px}.count b{color:var(--lime)}.count:empty{display:none}
+.live{width:9px;height:9px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 #c6ff3d88;animation:pulse 1.6s infinite;flex:none}@keyframes pulse{70%{box-shadow:0 0 0 9px #c6ff3d00}100%{box-shadow:0 0 0 0 #c6ff3d00}}
+.near{background:#c6ff3d14;border:1px solid #c6ff3d55;color:var(--txt);border-radius:14px;padding:10px 12px;font-size:14px;margin:0 0 14px}.near b{color:var(--lime)}
+#waitPrev{width:100%;max-width:260px;display:block;margin:0 auto 12px;border-radius:16px}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px}
 .panel h2{font-family:"Chakra Petch";font-size:20px;margin:0 0 2px;display:flex;align-items:center;gap:8px}
 .panel p.hint{margin:0 0 14px;color:var(--mute);font-size:14px}
@@ -168,6 +171,9 @@ dialog::backdrop{background:#000a}
       <div class="big">⏳</div>
       <h2 data-i="waitTitle"></h2>
       <p class="hint" data-i="waitHint"></p>
+      <p class="near hidden" id="near"></p>
+      <img id="waitPrev" alt="" class="hidden">
+      <div class="row" id="storyRow"><button class="btn" id="shareStory" data-i="shareStory"></button><button class="btn ghost" id="dlStory" data-i="dlCard"></button></div>
       <div class="linkbox"><input id="myLink" readonly><button class="btn" id="copyBtn" data-i="copy"></button></div>
       <div class="row">
         <button class="btn" id="shareBtn" data-i="share"></button>
@@ -318,6 +324,14 @@ T.it={poweredBy:'Offerto da <b>pikko.com.mx</b>',h1:'Wrapped ti ha dato un <em>g
 SIGNS.pt=['Áries','Touro','Gêmeos','Câncer','Leão','Virgem','Libra','Escorpião','Sagitário','Capricórnio','Aquário','Peixes'];
 SIGNS.fr=['Bélier','Taureau','Gémeaux','Cancer','Lion','Vierge','Balance','Scorpion','Sagittaire','Capricorne','Verseau','Poissons'];
 SIGNS.de=['Widder','Stier','Zwillinge','Krebs','Löwe','Jungfrau','Waage','Skorpion','Schütze','Steinbock','Wassermann','Fische'];
+const X={
+ es:{storyTop:'BUSCO A MI',storyTop2:'GEMELO MUSICAL',storyIs:'¿Eres tú? 👀',shareStory:'Subir a mi historia 📸',near:(n,c)=>`📍 <b>${n}</b> personas cerca de ${c} ya están buscando a su gemelo`,live:'en vivo'},
+ en:{storyTop:'LOOKING FOR MY',storyTop2:'AUDIO TWIN',storyIs:'Is it you? 👀',shareStory:'Post to my story 📸',near:(n,c)=>`📍 <b>${n}</b> people near ${c} are already looking for their twin`,live:'live'},
+ pt:{storyTop:'PROCURANDO MEU',storyTop2:'GÊMEO MUSICAL',storyIs:'É você? 👀',shareStory:'Postar no meu story 📸',near:(n,c)=>`📍 <b>${n}</b> pessoas perto de ${c} já estão procurando seu gêmeo`,live:'ao vivo'},
+ fr:{storyTop:'JE CHERCHE MON',storyTop2:'JUMEAU MUSICAL',storyIs:'C’est toi ? 👀',shareStory:'Publier en story 📸',near:(n,c)=>`📍 <b>${n}</b> personnes près de ${c} cherchent déjà leur jumeau`,live:'en direct'},
+ de:{storyTop:'ICH SUCHE MEINEN',storyTop2:'AUDIO-ZWILLING',storyIs:'Bist du es? 👀',shareStory:'In meine Story 📸',near:(n,c)=>`📍 <b>${n}</b> Leute in der Nähe von ${c} suchen schon ihren Zwilling`,live:'live'},
+ it:{storyTop:'CERCO IL MIO',storyTop2:'GEMELLO MUSICALE',storyIs:'Sei tu? 👀',shareStory:'Metti nella mia storia 📸',near:(n,c)=>`📍 <b>${n}</b> persone vicino a ${c} cercano già il loro gemello`,live:'live'}};
+for(const k in X)Object.assign(T[k],X[k]);
 SIGNS.it=['Ariete','Toro','Gemelli','Cancro','Leone','Vergine','Bilancia','Scorpione','Sagittario','Capricorno','Acquario','Pesci'];
 const LANGS=[['es','Español'],['en','English'],['pt','Português'],['fr','Français'],['de','Deutsch'],['it','Italiano']];
 const OCR_LANG={es:'spa',en:'eng',pt:'por',fr:'fra',de:'deu',it:'ita'};
@@ -380,7 +394,8 @@ const api={
     const m=all.find(o=>o.id!==c.id&&fits(c,o)&&fits(o,c));
     return{me:{handle:c.handle,platform:c.contact_platform,city:c.me_city,country:c.me_country},match:m?{handle:m.handle,platform:m.contact_platform,city:m.me_city,country:m.me_country}:null}}
 };
-async function showCount(){try{const n=await api.count();$('#count').innerHTML=n>=25?T[L].count(n):''}catch(e){}}
+async function showCount(){try{const n=await api.count();$('#count').innerHTML=n>=5?'<span class="live"></span><span>'+T[L].count(n)+'</span>':''}catch(e){}}
+setInterval(()=>{if(!document.hidden)showCount()},20000);
 
 /* ---------- submit ---------- */
 $('#f').onsubmit=async e=>{
@@ -399,6 +414,7 @@ $('#f').onsubmit=async e=>{
   if(!$('#adult').checked)return err.textContent=t.errAdult;
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(p.email))return err.textContent=t.errEmail;
   const b=$('#go');b.disabled=true;
+  TW={age:p.tw_age,sign:p.tw_sign,city:p.tw_city,cc:p.tw_country};MYPOS={lat:+p.me_lat,lon:+p.me_lon,city:p.me_city};try{localStorage.fyt_tw=JSON.stringify(TW);localStorage.fyt_pos=JSON.stringify(MYPOS)}catch(_){}
   try{const r=await api.submit(p);try{localStorage.fyt_token=r.token}catch(_){ }show(r.token,r.match,r.me);notify(r.token,r.match?'match':'welcome')}
   catch(x){console.error(x);err.textContent=t.errNet}finally{b.disabled=false}
 };
@@ -407,7 +423,7 @@ function show(token,match,me){ME=me||ME;MATCH=match;
   $('#found').classList.toggle('hidden',!match);$('#waiting').classList.toggle('hidden',!!match);
   if(match){const h=match.handle||match.instagram,pl=match.platform||'instagram';$('#igLink').textContent=PLAT_NAME[pl]+' · @'+h;$('#igLink').href=PLAT_URL[pl](h);makeCard();
     $('#foundWhere').textContent=`${t.from} ${match.city}${match.country?', '+match.country:''}`;}
-  else{$('#myLink').value=location.origin+location.pathname+'?t='+token;$('#myLink').dataset.token=token}
+  else{if(token){$('#myLink').value=location.origin+location.pathname+'?t='+token;$('#myLink').dataset.token=token}makeStory();showNear()}
 }
 $('#copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText($('#myLink').value);$('#copyBtn').textContent=T[L].copied}catch(e){$('#myLink').select()}};
 $('#shareBtn').onclick=async()=>{const url=location.origin+location.pathname+'?utm_source=share';const text=T[L].shareText;
@@ -452,6 +468,34 @@ function makeCard(){
 }
 $('#shareCard').onclick=async()=>{if(!CARD_BLOB)return;const f=new File([CARD_BLOB],'mi-gemelo-musical.png',{type:'image/png'});
   if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:T[L].shareText+' '+location.origin+location.pathname})}catch(e){}}else $('#dlCard').click()};
+let TW=null,MYPOS=null,STORY_BLOB=null;
+try{TW=TW||JSON.parse(localStorage.fyt_tw||'null');MYPOS=JSON.parse(localStorage.fyt_pos||'null')}catch(e){}
+async function showNear(){const el=$('#near');el.classList.add('hidden');if(!LIVE||!MYPOS||!isFinite(MYPOS.lat)||!isFinite(MYPOS.lon)||!MYPOS.lat)return;
+  try{const{data}=await sb.rpc('nearby_count',{p_lat:MYPOS.lat,p_lon:MYPOS.lon});const n=+data||0;if(n>=2){el.innerHTML=T[L].near(n.toLocaleString(L),MYPOS.city.replace(/[<>&]/g,''));el.classList.remove('hidden')}}catch(e){}}
+function makeStory(){
+  const row=$('#storyRow'),img=$('#waitPrev');if(!TW||!TW.age){row.classList.add('hidden');img.classList.add('hidden');return}row.classList.remove('hidden');
+  const t=T[L],c=document.createElement('canvas');c.width=1080;c.height=1920;const g=c.getContext('2d');
+  const bg=g.createLinearGradient(0,0,1080,1920);bg.addColorStop(0,'#3b1a7a');bg.addColorStop(.55,'#120626');bg.addColorStop(1,'#1f3a08');g.fillStyle=bg;g.fillRect(0,0,1080,1920);
+  const glow=(x,y,r,col)=>{const rg=g.createRadialGradient(x,y,0,x,y,r);rg.addColorStop(0,col);rg.addColorStop(1,'transparent');g.fillStyle=rg;g.fillRect(0,0,1080,1920)};
+  glow(200,300,700,'#8b5cf655');glow(950,1500,700,'#c6ff3d33');
+  const F=(w,sz)=>`${w} ${sz}px "Chakra Petch", Inter, sans-serif`;g.textAlign='center';
+  g.fillStyle='#f4efff';g.font=F(700,78);g.fillText(t.storyTop,540,300);g.fillStyle='#c6ff3d';g.font=F(700,116);g.fillText(t.storyTop2,540,430);
+  const rr=(x,y,w,h,r)=>{g.beginPath();g.roundRect?g.roundRect(x,y,w,h,r):g.rect(x,y,w,h)};
+  g.fillStyle='#ffffff10';rr(120,540,840,700,48);g.fill();g.strokeStyle='#c6ff3d88';g.lineWidth=4;rr(120,540,840,700,48);g.stroke();
+  const i=SIGNS.en.indexOf(TW.sign),sg=i>=0?SIGNS[L][i]:TW.sign;let place=TW.city||'';try{if(TW.cc&&TW.cc.length===2)place+=', '+new Intl.DisplayNames([L],{type:'region'}).of(TW.cc)}catch(e){}
+  const fit=(txt,max,size)=>{let s=size;g.font=F(700,s);while(g.measureText(txt).width>max&&s>36){s-=4;g.font=F(700,s)}};
+  g.fillStyle='#b6a6dc';g.font='600 44px Inter, sans-serif';g.fillText(t.age,330,660);g.fillText(t.sign,750,660);
+  g.fillStyle='#f4efff';g.font=F(700,110);g.fillText(String(TW.age),330,790);fit(sg,360,86);g.fillText(sg,750,780);
+  g.fillStyle='#b6a6dc';g.font='600 44px Inter, sans-serif';g.fillText(t.city,540,930);g.fillStyle='#c6ff3d';fit(place,760,84);g.fillText(place,540,1050);
+  g.font='120px sans-serif';g.fillText('👯',540,1400);
+  g.fillStyle='#f4efff';g.font=F(700,96);g.fillText(t.storyIs,540,1540);
+  g.fillStyle='#c6ff3d';rr(140,1620,800,150,75);g.fill();g.fillStyle='#1b0b3a';g.font=F(700,52);g.fillText('hndrxtech.com/findyourtwin',540,1712);
+  g.fillStyle='#b6a6dc';g.font='600 38px Inter, sans-serif';g.fillText(t.pikkoTitle+' 💜💚',540,1850);
+  c.toBlob(b=>{STORY_BLOB=b;img.src=URL.createObjectURL(b);img.classList.remove('hidden')},'image/png');
+}
+$('#shareStory').onclick=async()=>{track('share_story');if(!STORY_BLOB)return;const f=new File([STORY_BLOB],'busco-a-mi-gemelo.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:T[L].shareText+' '+location.origin+location.pathname+'?utm_source=story'})}catch(e){}}else $('#dlStory').click()};
+$('#dlStory').onclick=()=>{track('download_story');if(!STORY_BLOB)return;const a=document.createElement('a');a.href=URL.createObjectURL(STORY_BLOB);a.download='busco-a-mi-gemelo.png';a.click()};
 $('#dlCard').onclick=()=>{if(!CARD_BLOB)return;const a=document.createElement('a');a.href=URL.createObjectURL(CARD_BLOB);a.download='mi-gemelo-musical.png';a.click()};
 
 /* ---------- city picker (GeoNames, every city 15k+ people, all spellings) ---------- */
