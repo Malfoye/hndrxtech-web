@@ -118,7 +118,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;ma
         <div class="k"><h3>Aceptan marketing</h3><div class="n" id="p-mkt">—</div><small>Usuarios</small></div>
         <div class="k"><h3>Shows</h3><div class="n" id="p-shows">—</div><small id="p-shows2">—</small></div>
         <div class="k"><h3>Productos</h3><div class="n" id="p-lots">—</div><small id="p-bids">—</small></div>
-        <div class="k hi"><h3>Ventas (GMV)</h3><div class="n" id="p-gmv">—</div><small id="p-orders">—</small></div>
+        <div class="k hi"><h3>Tu ganancia</h3><div class="n" id="p-profit">—</div><small id="p-orders">—</small></div>
         <div class="k"><h3>Seguidores</h3><div class="n" id="p-follows">—</div><small>Follows a vendedores</small></div>
       </div>
       <div class="sec"><h2>Usuarios nuevos por día</h2><p class="sub">Últimos 30 días · hora de CDMX</p><div class="bars" id="p-chart"></div><div class="axis" id="p-axis"></div></div>
@@ -219,7 +219,7 @@ function drawPikko(p){
   set('p-apps',nf.format(p.seller_apps_pending));set('p-mkt',nf.format(p.marketing_opt_in));
   set('p-shows',nf.format(p.shows_scheduled+p.shows_live+p.shows_ended));set('p-shows2',`${p.shows_live} en vivo · ${p.shows_scheduled} programados`);
   set('p-lots',nf.format(p.lots));set('p-bids',`${nf.format(p.bids)} pujas`);
-  set('p-gmv',money.format(p.gmv_mxn));set('p-orders',`${nf.format(p.orders_paid)} pedidos pagados · ${nf.format(p.orders_pending)} por pagar`);
+  const profit=(+p.commission_mxn||0)-(+p.pikko_refunds_mxn||0);set('p-profit',money.format(profit));set('p-orders',`Comisiones de ${money.format(p.gmv_mxn)} en ventas · ${nf.format(p.orders_paid)} pedidos`+(+p.pikko_refunds_mxn?` · −${money.format(p.pikko_refunds_mxn)} reembolsos`:''));
   set('p-follows',nf.format(p.follows));
   bars('p-chart','p-axis',(p.signups_by_day||[]).map(r=>({k:r.day,n:r.n})),dayLbl);
 }
