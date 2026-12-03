@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080"><rect width="1080" height="1080" rx="240" fill="#6C3BFF"/><g transform="translate(540 540) scale(0.92) translate(-540 -540)"><line x1="289.66035926696736" y1="478.85621977770376" x2="201.5778930831226" y2="443.26859340319214" stroke="#C6F432" stroke-width="46" stroke-linecap="round"/><line x1="389.01791606289834" y1="356.1598554101388" x2="335.8945902331774" y2="277.4012860174098" stroke="#C6F432" stroke-width="46" stroke-linecap="round"/><line x1="540" y1="310" x2="540" y2="215" stroke="#C6F432" stroke-width="46" stroke-linecap="round"/><line x1="690.9820839371016" y1="356.1598554101388" x2="744.1054097668226" y2="277.4012860174098" stroke="#C6F432" stroke-width="46" stroke-linecap="round"/><line x1="790.3396407330326" y1="478.85621977770376" x2="878.4221069168774" y2="443.26859340319214" stroke="#C6F432" stroke-width="46" stroke-linecap="round"/>
+  <rect x="325" y="580" width="150" height="395" rx="75" fill="#FFFFFF"/>
+  <rect x="325" y="580" width="150" height="215" fill="#FFFFFF"/>
+  <circle cx="540" cy="580" r="215" fill="#FFFFFF"/>
+  <circle cx="540" cy="580" r="100" fill="#FF3B5C"/>
+  <circle cx="572" cy="546" r="24" fill="#FFFFFF"/></g></svg>
