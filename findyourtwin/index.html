@@ -103,7 +103,7 @@ dialog::backdrop{background:#000a}
 </head>
 <body>
 <div class="topbar">
-  <a class="tb pk" data-track="pikko" data-place="top" href="https://pikko.com.mx/?utm_source=findyourtwin&amp;utm_content=top" target="_blank" rel="noopener"><img src="pikko-logo.svg" alt="Pikko"><span>Powered by <b>pikko.com.mx</b></span></a>
+  <a class="tb pk" data-track="pikko" data-place="top" href="https://pikko.com.mx/?utm_source=findyourtwin&amp;utm_content=top" target="_blank" rel="noopener"><img src="pikko-logo.svg" alt="Pikko"><span data-i="poweredBy">Powered by <b>pikko.com.mx</b></span></a>
 </div>
 <div class="wrap">
   <div id="demo" class="demo hidden">DEMO MODE — data stays in this browser only (add Supabase keys to go live)</div>
@@ -197,7 +197,7 @@ const SUPABASE_ANON_KEY = "sb_publishable_xzuHAzb0b_qbZQfS6d9Qog_IwpsZFKK";
 /* ============================================================== */
 
 const T = {
- es:{h1:'Wrapped te dio un <em>gemelo musical</em>. Encuéntralo.',lead:'Pon lo que dice tu tarjeta de gemelo y tus propios datos. Si tu gemelo hace lo mismo, los conectamos.',
+ es:{poweredBy:'Impulsado por <b>pikko.com.mx</b>',h1:'Wrapped te dio un <em>gemelo musical</em>. Encuéntralo.',lead:'Pon lo que dice tu tarjeta de gemelo y tus propios datos. Si tu gemelo hace lo mismo, los conectamos.',
   s1:'Abre tu tarjeta de gemelo',s2:'Llena su info y la tuya',s3:'Si coinciden, ¡match!',
   count:n=>`<b>${n.toLocaleString('es-MX')}</b> personas buscando a su gemelo`,
   tagTwin:'1',twinTitle:'Tu gemelo',shotBtn:'Sube la captura de tu tarjeta de gemelo',shotSub:'La leemos y llenamos esto por ti (opcional)',shotReading:'Leyendo tu captura…',shotOk:n=>`Llenamos ${n} dato${n>1?'s':''}. Revisa que esté bien y completa lo que falte.`,shotBad:'No pudimos leer la captura. Llénalo a mano, es rápido.',twinHint:'Copia lo que muestra tu tarjeta de gemelo en Wrapped.',
@@ -216,7 +216,7 @@ const T = {
   pikkoTitle:'Hecho por Pikko',by:'por',madeBy:'Hecho con 💜 por <a href="https://pikko.com.mx/?utm_source=findyourtwin" target="_blank" rel="noopener">Pikko</a> — compras en vivo en México',shareCard:'Compartir mi match 📸',dlCard:'Descargar imagen',cardTop:'ENCONTRÉ A MI',cardTop2:'GEMELO MUSICAL',cardCta:'Encuentra al tuyo',pikkoText:'Compra y vende en vivo en México. Muy pronto →',again:'Llenar otra tarjeta',
   notAff:'No afiliado con Spotify. Proyecto independiente de HNDRX Tech.',privacy:'Aviso de privacidad',
   priv:`<h3>Aviso de privacidad</h3><p><b>Responsable:</b> HNDRX Tech (info@hndrxtech.com).</p><p><b>Datos:</b> edad, signo, ciudad, país, año en Spotify y hora de escucha (tuyos y los que muestra tu tarjeta de gemelo), tu usuario de Instagram, TikTok o X y tu email.</p><p><b>Para qué:</b> encontrar a la persona cuya tarjeta coincide con la tuya y mostrarle ese usuario solo a ella. Tu email se usa para avisarte cuando aparezca tu gemelo. Solo si marcas la casilla de Pikko lo usamos también para noticias de Pikko; puedes darte de baja cuando quieras.</p><p><b>No</b> vendemos tus datos. Para borrar tus datos o ejercer tus derechos ARCO escribe a info@hndrxtech.com.</p>`},
- en:{h1:'Wrapped gave you an <em>audio twin</em>. Go find them.',lead:'Enter what your twin card says plus your own stats. If your twin does the same, we connect you.',
+ en:{poweredBy:'Powered by <b>pikko.com.mx</b>',h1:'Wrapped gave you an <em>audio twin</em>. Go find them.',lead:'Enter what your twin card says plus your own stats. If your twin does the same, we connect you.',
   s1:'Open your twin card',s2:'Enter theirs + yours',s3:'If both match, it’s a match!',
   count:n=>`<b>${n.toLocaleString('en-US')}</b> people looking for their twin`,
   tagTwin:'1',twinTitle:'Your twin',shotBtn:'Upload a screenshot of your twin card',shotSub:'We’ll read it and fill this in for you (optional)',shotReading:'Reading your screenshot…',shotOk:n=>`We filled in ${n} field${n>1?'s':''}. Check it’s right and finish the rest.`,shotBad:'We couldn’t read that screenshot. Fill it in by hand — it’s quick.',twinHint:'Copy what your Wrapped twin card shows.',
@@ -239,7 +239,7 @@ const T = {
 const SIGNS={es:['Aries','Tauro','Géminis','Cáncer','Leo','Virgo','Libra','Escorpio','Sagitario','Capricornio','Acuario','Piscis'],en:['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces']};
 /* ---------- more languages ---------- */
 const PIKKO_LINK=t=>`<a href="https://pikko.com.mx/?utm_source=findyourtwin" target="_blank" rel="noopener">Pikko</a>`;
-T.pt={h1:'O Wrapped te deu um <em>gêmeo musical</em>. Ache ele.',lead:'Coloque o que diz o seu cartão de gêmeo e os seus próprios dados. Se o seu gêmeo fizer o mesmo, conectamos vocês.',
+T.pt={poweredBy:'Desenvolvido por <b>pikko.com.mx</b>',h1:'O Wrapped te deu um <em>gêmeo musical</em>. Ache ele.',lead:'Coloque o que diz o seu cartão de gêmeo e os seus próprios dados. Se o seu gêmeo fizer o mesmo, conectamos vocês.',
   s1:'Abra seu cartão de gêmeo',s2:'Preencha os dados dele e os seus',s3:'Se combinarem, é match!',
   count:n=>`<b>${n.toLocaleString('pt-BR')}</b> pessoas procurando seu gêmeo`,
   tagTwin:'1',twinTitle:'Seu gêmeo',shotBtn:'Envie o print do seu cartão de gêmeo',shotSub:'A gente lê e preenche isto pra você (opcional)',shotReading:'Lendo seu print…',shotOk:n=>`Preenchemos ${n} campo${n>1?'s':''}. Confira e complete o que faltar.`,shotBad:'Não conseguimos ler o print. Preencha à mão, é rápido.',twinHint:'Copie o que mostra o seu cartão de gêmeo do Wrapped.',
@@ -258,7 +258,7 @@ T.pt={h1:'O Wrapped te deu um <em>gêmeo musical</em>. Ache ele.',lead:'Coloque 
   pikkoTitle:'Feito pela Pikko',by:'por',madeBy:`Feito com 💜 pela ${PIKKO_LINK()} — compras ao vivo no México`,shareCard:'Compartilhar meu match 📸',dlCard:'Baixar imagem',cardTop:'ENCONTREI MEU',cardTop2:'GÊMEO MUSICAL',cardCta:'Encontre o seu',pikkoText:'Compras ao vivo no México. Em breve →',again:'Preencher outro cartão',
   notAff:'Não afiliado ao Spotify. Projeto independente da HNDRX Tech.',privacy:'Aviso de privacidade',
   priv:`<h3>Aviso de privacidade</h3><p><b>Responsável:</b> HNDRX Tech (info@hndrxtech.com).</p><p><b>Dados:</b> idade, signo, cidade, país, data de entrada no Spotify e horário de escuta (seus e do cartão do seu gêmeo), seu usuário de Instagram, TikTok ou X e seu e-mail.</p><p><b>Para quê:</b> encontrar a pessoa cujo cartão combina com o seu e mostrar esse usuário só para ela. Seu e-mail é usado para avisar quando seu gêmeo aparecer. Só se você marcar a opção da Pikko usamos também para novidades da Pikko; cancele quando quiser.</p><p><b>Não</b> vendemos seus dados. Para apagá-los, escreva para info@hndrxtech.com.</p>`};
-T.fr={h1:'Wrapped t’a donné un <em>jumeau musical</em>. Retrouve-le.',lead:'Entre ce que dit ta carte de jumeau et tes propres infos. Si ton jumeau fait pareil, on vous met en contact.',
+T.fr={poweredBy:'Propulsé par <b>pikko.com.mx</b>',h1:'Wrapped t’a donné un <em>jumeau musical</em>. Retrouve-le.',lead:'Entre ce que dit ta carte de jumeau et tes propres infos. Si ton jumeau fait pareil, on vous met en contact.',
   s1:'Ouvre ta carte de jumeau',s2:'Remplis ses infos et les tiennes',s3:'Si ça colle, c’est un match !',
   count:n=>`<b>${n.toLocaleString('fr-FR')}</b> personnes cherchent leur jumeau`,
   tagTwin:'1',twinTitle:'Ton jumeau',shotBtn:'Envoie la capture de ta carte de jumeau',shotSub:'On la lit et on remplit ça pour toi (facultatif)',shotReading:'Lecture de ta capture…',shotOk:n=>`On a rempli ${n} champ${n>1?'s':''}. Vérifie et complète le reste.`,shotBad:'Impossible de lire la capture. Remplis à la main, c’est rapide.',twinHint:'Recopie ce qu’affiche ta carte de jumeau Wrapped.',
@@ -277,7 +277,7 @@ T.fr={h1:'Wrapped t’a donné un <em>jumeau musical</em>. Retrouve-le.',lead:'E
   pikkoTitle:'Créé par Pikko',by:'par',madeBy:`Fait avec 💜 par ${PIKKO_LINK()} — shopping en direct au Mexique`,shareCard:'Partager mon match 📸',dlCard:'Télécharger l’image',cardTop:'J’AI TROUVÉ MON',cardTop2:'JUMEAU MUSICAL',cardCta:'Trouve le tien',pikkoText:'Shopping en direct au Mexique. Bientôt →',again:'Remplir une autre carte',
   notAff:'Non affilié à Spotify. Projet indépendant de HNDRX Tech.',privacy:'Avis de confidentialité',
   priv:`<h3>Avis de confidentialité</h3><p><b>Responsable :</b> HNDRX Tech (info@hndrxtech.com).</p><p><b>Données :</b> âge, signe, ville, pays, date d’arrivée sur Spotify et moment d’écoute (les tiens et ceux de ta carte de jumeau), ton pseudo Instagram, TikTok ou X et ton e-mail.</p><p><b>Finalité :</b> trouver la personne dont la carte correspond à la tienne et lui montrer ce pseudo à elle seule. Ton e-mail sert à te prévenir quand ton jumeau arrive. Seulement si tu coches la case Pikko, on l’utilise aussi pour les nouvelles de Pikko ; désinscription à tout moment.</p><p>Nous <b>ne vendons pas</b> tes données. Pour les supprimer, écris à info@hndrxtech.com.</p>`};
-T.de={h1:'Wrapped hat dir einen <em>Audio-Zwilling</em> gegeben. Finde ihn.',lead:'Gib ein, was auf deiner Zwillingskarte steht, und deine eigenen Daten. Wenn dein Zwilling dasselbe tut, bringen wir euch zusammen.',
+T.de={poweredBy:'Bereitgestellt von <b>pikko.com.mx</b>',h1:'Wrapped hat dir einen <em>Audio-Zwilling</em> gegeben. Finde ihn.',lead:'Gib ein, was auf deiner Zwillingskarte steht, und deine eigenen Daten. Wenn dein Zwilling dasselbe tut, bringen wir euch zusammen.',
   s1:'Öffne deine Zwillingskarte',s2:'Seine Daten + deine eingeben',s3:'Passt alles, ist es ein Match!',
   count:n=>`<b>${n.toLocaleString('de-DE')}</b> Leute suchen ihren Zwilling`,
   tagTwin:'1',twinTitle:'Dein Zwilling',shotBtn:'Screenshot deiner Zwillingskarte hochladen',shotSub:'Wir lesen ihn und füllen das für dich aus (optional)',shotReading:'Screenshot wird gelesen…',shotOk:n=>`Wir haben ${n} Feld${n>1?'er':''} ausgefüllt. Prüfe alles und ergänze den Rest.`,shotBad:'Der Screenshot ließ sich nicht lesen. Füll es von Hand aus – geht schnell.',twinHint:'Übernimm, was deine Wrapped-Zwillingskarte zeigt.',
@@ -296,7 +296,7 @@ T.de={h1:'Wrapped hat dir einen <em>Audio-Zwilling</em> gegeben. Finde ihn.',lea
   pikkoTitle:'Gemacht von Pikko',by:'von',madeBy:`Mit 💜 gemacht von ${PIKKO_LINK()} — Live-Shopping in Mexiko`,shareCard:'Mein Match teilen 📸',dlCard:'Bild herunterladen',cardTop:'ICH HABE MEINEN',cardTop2:'AUDIO-ZWILLING',cardCta:'Finde deinen',pikkoText:'Live-Shopping in Mexiko. Bald →',again:'Weitere Karte ausfüllen',
   notAff:'Nicht mit Spotify verbunden. Ein unabhängiges Projekt von HNDRX Tech.',privacy:'Datenschutzhinweis',
   priv:`<h3>Datenschutzhinweis</h3><p><b>Verantwortlich:</b> HNDRX Tech (info@hndrxtech.com).</p><p><b>Daten:</b> Alter, Sternzeichen, Stadt, Land, Spotify-Beitrittsdatum und Hörzeit (deine und die deiner Zwillingskarte), dein Instagram-, TikTok- oder X-Name und deine E-Mail.</p><p><b>Zweck:</b> die Person finden, deren Karte zu deiner passt, und ihr allein diesen Namen zeigen. Deine E-Mail nutzen wir, um dir zu sagen, wenn dein Zwilling auftaucht. Nur wenn du das Pikko-Kästchen ankreuzt, auch für Pikko-Neuigkeiten; Abmeldung jederzeit.</p><p>Wir <b>verkaufen</b> deine Daten <b>nicht</b>. Zum Löschen schreib an info@hndrxtech.com.</p>`};
-T.it={h1:'Wrapped ti ha dato un <em>gemello musicale</em>. Trovalo.',lead:'Inserisci cosa dice la tua scheda del gemello e i tuoi dati. Se il tuo gemello fa lo stesso, vi mettiamo in contatto.',
+T.it={poweredBy:'Offerto da <b>pikko.com.mx</b>',h1:'Wrapped ti ha dato un <em>gemello musicale</em>. Trovalo.',lead:'Inserisci cosa dice la tua scheda del gemello e i tuoi dati. Se il tuo gemello fa lo stesso, vi mettiamo in contatto.',
   s1:'Apri la scheda del gemello',s2:'Inserisci i suoi dati e i tuoi',s3:'Se combaciano, è match!',
   count:n=>`<b>${n.toLocaleString('it-IT')}</b> persone cercano il loro gemello`,
   tagTwin:'1',twinTitle:'Il tuo gemello',shotBtn:'Carica lo screenshot della scheda del gemello',shotSub:'Lo leggiamo e compiliamo tutto per te (facoltativo)',shotReading:'Sto leggendo lo screenshot…',shotOk:n=>`Abbiamo compilato ${n} camp${n>1?'i':'o'}. Controlla e completa il resto.`,shotBad:'Non siamo riusciti a leggere lo screenshot. Compila a mano, è veloce.',twinHint:'Copia ciò che mostra la scheda del gemello di Wrapped.',
