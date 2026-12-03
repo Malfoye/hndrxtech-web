@@ -5,23 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>HNDRX · Stats</title>
-<meta name="theme-color" content="#120626">
+<meta name="theme-color" content="#0c0607">
 <link rel="icon" href="/img/favicon-32.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0e0620;--card:#1a0b38;--card2:#24104c;--line:#33195f;--violet:#8b5cf6;--lime:#C6F432;--txt:#f4efff;--mute:#a99bd0;--err:#ff6b8a;--yem:#FFD66B;--teal:#1F8A8F}
+:root{--bg:#0c0607;--card:#150a0c;--card2:#1e0e11;--line:#2c171a;--violet:#d4202f;--lime:#ff4a57;--txt:#f5eeee;--mute:#a8969a;--err:#ff6b74;--yem:#ff4a57;--teal:#d4202f;--red:linear-gradient(135deg,#ff5a63,#c0192a)}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+html,body{margin:0;background:radial-gradient(900px 520px at 50% -120px,#4a0d14 0,rgba(74,13,20,.35) 45%,transparent 75%) no-repeat,var(--bg);min-height:100%;color:var(--txt);font:15px/1.45 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .wrap{max-width:980px;margin:0 auto;padding:18px 16px 60px}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
-.brand{display:flex;align-items:center;gap:10px;font:700 18px "Chakra Petch"}
+.brand{display:flex;align-items:center;gap:12px;font:700 13px "Chakra Petch";letter-spacing:.32em;color:var(--mute);text-transform:uppercase}
+.brand i{width:1px;height:18px;background:var(--line);display:block}
 .brand img{height:28px}
-.btn{border:0;border-radius:12px;padding:12px 16px;font:700 15px Inter;cursor:pointer;background:var(--lime);color:#120626}
-.btn.ghost{background:transparent;color:var(--mute);border:1px solid var(--line);padding:8px 12px;font-size:13px}
+.btn{border:0;border-radius:99px;padding:13px 20px;font:700 14px "Chakra Petch";letter-spacing:.06em;text-transform:uppercase;cursor:pointer;background:var(--red);color:#fff;box-shadow:0 8px 28px rgba(225,29,46,.35)}
+.btn.ghost{background:rgba(255,255,255,.03);color:var(--mute);border:1px solid var(--line);padding:8px 14px;font-size:12px;box-shadow:none}
 .login{max-width:380px;margin:12vh auto 0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
-.login h1{font:700 24px "Chakra Petch";margin:0 0 6px}
+.login h1{font:800 28px Inter;letter-spacing:-.02em;margin:0 0 6px}
 .login p{color:var(--mute);margin:0 0 16px;font-size:14px}
 .login input{width:100%;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:13px;font:16px Inter;margin-bottom:10px}
 .login .btn{width:100%}
@@ -29,40 +30,39 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;ma
 .tabs{display:flex;gap:6px;overflow-x:auto;margin:6px 0 16px;scrollbar-width:none}
 .tab{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--mute);border-radius:99px;padding:9px 14px;font:600 14px Inter;cursor:pointer;display:flex;align-items:center;gap:8px}
 .tab img{width:18px;height:18px;border-radius:5px}
-.tab.on{background:var(--txt);color:#120626;border-color:var(--txt)}
+.tab.on{background:var(--red);color:#fff;border-color:transparent}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
 .k{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
-.k h3{margin:0 0 4px;font:500 12px Inter;color:var(--mute)}
-.k .n{font:700 28px "Chakra Petch";font-variant-numeric:tabular-nums;line-height:1.1}
+.k h3{margin:0 0 6px;font:600 11px "Chakra Petch";letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.k .n{font:800 28px Inter;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}
 .k small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
-.k.hi .n{color:var(--lime)}
+.k.hi .n{background:var(--red);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
-.sec h2{margin:0 0 2px;font:600 16px Inter}
+.sec h2{margin:0 0 2px;font:700 16px Inter;letter-spacing:-.01em}
 .sec .sub{margin:0 0 12px;color:var(--mute);font-size:12px}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
 .two .sec{margin-bottom:0}
 .bars{display:flex;align-items:flex-end;gap:3px;height:150px;border-bottom:1px solid var(--line);position:relative}
 .bars div{flex:1;min-width:3px;max-width:48px;background:var(--violet);border-radius:4px 4px 0 0;position:relative}
-.bars div:hover{background:var(--lime)}
+.bars div{background:var(--red)}.bars div:hover{background:#ff7a82}
 .bars div span{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:11px;color:var(--mute);white-space:nowrap;margin-bottom:2px}
 .axis{display:flex;justify-content:space-between;color:var(--mute);font-size:11px;margin-top:6px}
 .list{list-style:none;margin:0;padding:0}
 .list li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
 .list li:last-child{border-bottom:0}
-.list .bar{height:6px;border-radius:3px;background:var(--violet);margin-top:5px}
+.list .bar{height:6px;border-radius:3px;background:var(--red);margin-top:5px}
 .list .lbl{flex:1;min-width:0}
 .list .lbl b{font-weight:500}
 .muted{color:var(--mute);font-size:13px}
 .upd{color:var(--mute);font-size:12px;margin:-4px 0 12px}
 .hidden{display:none!important}
-.yem .k.hi .n{color:var(--yem)}
-.yem .bars div{background:var(--teal)}
+
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><img src="/img/hndrx-logo.webp" alt="HNDRX"> Stats</div>
+    <div class="brand"><img src="/img/hndrx-logo.webp" alt="HNDRX"><i></i>Stats</div>
     <button class="btn ghost hidden" id="out">Salir</button>
   </header>
 
