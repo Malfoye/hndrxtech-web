@@ -8,6 +8,12 @@
 <meta property="og:title" content="Find Your Twin 👯 Encuentra a tu gemelo musical">
 <meta property="og:description" content="Wrapped te dio un gemelo pero no cómo saludarlo. Aquí sí.">
 <meta property="og:url" content="https://hndrxtech.com/findyourtwin/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://hndrxtech.com/findyourtwin/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Find Your Twin: encuentra a tu gemelo musical">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://hndrxtech.com/findyourtwin/og.jpg">
 <meta name="theme-color" content="#1b0b3a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231b0b3a'/%3E%3Ccircle cx='24' cy='32' r='11' fill='%23c6ff3d'/%3E%3Ccircle cx='40' cy='32' r='11' fill='%238b5cf6' fill-opacity='.9'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -69,6 +75,12 @@ input:focus,select:focus{outline:2px solid var(--violet);border-color:transparen
 .sugg button:active,.sugg button.on{background:var(--violet)}
 .sugg .none{padding:12px 14px;color:var(--mute);font-size:14px}
 input.picked{border-color:var(--lime)}
+.shot{display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,#2f1863,#24104c);border:1.5px dashed var(--lime);border-radius:16px;padding:14px;margin:0 0 14px;cursor:pointer}
+.shot-i{font-size:26px}.shot b{display:block;font-size:15px}.shot small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.shot.busy{opacity:.7;pointer-events:none}
+.shotmsg{font-size:14px;border-radius:12px;padding:10px 12px;margin:-4px 0 14px;background:#2a1458;color:var(--txt)}
+.shotmsg.ok{border:1px solid var(--lime)}.shotmsg.bad{border:1px solid var(--err)}
+.filled{box-shadow:0 0 0 2px var(--lime)}
 .err{color:var(--err);font-size:14px;min-height:20px;margin:8px 0}
 .pikko{text-decoration:none;color:inherit;display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,#2a1458,#1e0d40);border:1px solid var(--violet);border-radius:18px;padding:14px;margin-top:14px}
 .pikko .logo{width:46px;height:46px;border-radius:12px;flex:0 0 46px;display:block}
@@ -115,6 +127,8 @@ dialog::backdrop{background:#000a}
       <div class="panel">
         <h2><span class="tag" data-i="tagTwin"></span><span data-i="twinTitle"></span></h2>
         <p class="hint" data-i="twinHint"></p>
+        <label class="shot" id="shotLbl"><input type="file" accept="image/*" id="shot" hidden><span class="shot-i">📸</span><span><b data-i="shotBtn"></b><small data-i="shotSub"></small></span></label>
+        <div id="shotMsg" class="shotmsg hidden"></div>
         <div class="grid" data-side="tw"></div>
       </div>
 
@@ -186,7 +200,7 @@ const T = {
  es:{h1:'Wrapped te dio un <em>gemelo musical</em>. Encuéntralo.',lead:'Pon lo que dice tu tarjeta de gemelo y tus propios datos. Si tu gemelo hace lo mismo, los conectamos.',
   s1:'Abre tu tarjeta de gemelo',s2:'Llena su info y la tuya',s3:'Si coinciden, ¡match!',
   count:n=>`<b>${n.toLocaleString('es-MX')}</b> personas buscando a su gemelo`,
-  tagTwin:'1',twinTitle:'Tu gemelo',twinHint:'Copia lo que muestra tu tarjeta de gemelo en Wrapped.',
+  tagTwin:'1',twinTitle:'Tu gemelo',shotBtn:'Sube la captura de tu tarjeta de gemelo',shotSub:'La leemos y llenamos esto por ti (opcional)',shotReading:'Leyendo tu captura…',shotOk:n=>`Llenamos ${n} dato${n>1?'s':''}. Revisa que esté bien y completa lo que falte.`,shotBad:'No pudimos leer la captura. Llénalo a mano, es rápido.',twinHint:'Copia lo que muestra tu tarjeta de gemelo en Wrapped.',
   tagYou:'2',youTitle:'Tú',youHint:'Tus datos reales. La edad es tu edad de verdad (no tu “edad musical” de Wrapped). Si no sabes desde cuándo usas Spotify o a qué hora escuchas más, elige “No sé”.',ageMe:'Tu edad real',cityPhMe:'Escribe tu ciudad…',cityPhTw:'Escribe su ciudad…',dunno:'No sé',pickCity:'Elige la ciudad de la lista.',noCity:'No encontramos esa ciudad. Prueba con la ciudad grande más cercana.',
   age:'Edad',sign:'Signo',country:'País',city:'Ciudad',since:'En Spotify desde',time:'Hora en que más escucha',timeMe:'Hora en que más escuchas',opt:'(opcional)',
   times:['Mañana','Tarde','Noche','Madrugada'],choose:'Elige…',
@@ -205,7 +219,7 @@ const T = {
  en:{h1:'Wrapped gave you an <em>audio twin</em>. Go find them.',lead:'Enter what your twin card says plus your own stats. If your twin does the same, we connect you.',
   s1:'Open your twin card',s2:'Enter theirs + yours',s3:'If both match, it’s a match!',
   count:n=>`<b>${n.toLocaleString('en-US')}</b> people looking for their twin`,
-  tagTwin:'1',twinTitle:'Your twin',twinHint:'Copy what your Wrapped twin card shows.',
+  tagTwin:'1',twinTitle:'Your twin',shotBtn:'Upload a screenshot of your twin card',shotSub:'We’ll read it and fill this in for you (optional)',shotReading:'Reading your screenshot…',shotOk:n=>`We filled in ${n} field${n>1?'s':''}. Check it’s right and finish the rest.`,shotBad:'We couldn’t read that screenshot. Fill it in by hand — it’s quick.',twinHint:'Copy what your Wrapped twin card shows.',
   tagYou:'2',youTitle:'You',youHint:'Your real info. Age is your actual age (not your Wrapped “listening age”). If you don’t know when you joined Spotify or when you listen most, pick “Don’t know”.',ageMe:'Your real age',cityPhMe:'Type your city…',cityPhTw:'Type their city…',dunno:'Don’t know',pickCity:'Pick the city from the list.',noCity:'We couldn’t find that city. Try the nearest big city.',
   age:'Age',sign:'Star sign',country:'Country',city:'City',since:'On Spotify since',time:'Usual listening time',timeMe:'Your usual listening time',opt:'(optional)',
   times:['Morning','Afternoon','Evening','Late night'],choose:'Choose…',
@@ -357,7 +371,6 @@ function loadCities(){if(!CITY_P)CITY_P=fetch('cities.json').then(r=>r.json()).t
 const DN=()=>{try{return new Intl.DisplayNames([L],{type:'region'})}catch(e){return{of:c=>c}}};
 function searchCities(q){q=norm(q);if(q.length<2||!CITIES)return[];const out=[];for(const c of CITIES){if(c.keys.includes(' '+q)){out.push(c);if(out.length>=6)break}}return out}
 function bindCities(){
-  loadCities();
   document.querySelectorAll('[data-city]').forEach(inp=>{
     const s=inp.dataset.city,box=inp.parentNode.querySelector('.sugg'),idEl=inp.parentNode.querySelector(`[name=${s}_city_id]`),ccEl=inp.parentNode.querySelector(`[name=${s}_country]`);
     if(idEl.value)inp.classList.add('picked');
@@ -376,6 +389,55 @@ function bindCities(){
     inp.onblur=()=>setTimeout(close,150);
   });
 }
+
+/* ---------- screenshot auto-fill (on-device OCR, loads only when used) ---------- */
+let TESS_P=null;
+const loadTess=()=>TESS_P||(TESS_P=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';sc.onload=ok;sc.onerror=()=>{TESS_P=null;no()};document.head.appendChild(sc)}));
+function prepImage(file){return new Promise((ok,no)=>{const img=new Image();img.onload=()=>{
+  const sc=Math.min(2,1400/img.width),c=document.createElement('canvas');c.width=img.width*sc;c.height=img.height*sc;
+  const g=c.getContext('2d');g.drawImage(img,0,0,c.width,c.height);const d=g.getImageData(0,0,c.width,c.height),px=d.data;let sum=0;
+  for(let i=0;i<px.length;i+=4){const y=.299*px[i]+.587*px[i+1]+.114*px[i+2];px[i]=px[i+1]=px[i+2]=y;sum+=y}
+  const inv=sum/(px.length/4)<128;for(let i=0;i<px.length;i+=4){let y=px[i];if(inv)y=255-y;y=Math.max(0,Math.min(255,(y-128)*1.6+128));px[i]=px[i+1]=px[i+2]=y}
+  g.putImageData(d,0,0);URL.revokeObjectURL(img.src);ok(c)};img.onerror=no;img.src=URL.createObjectURL(file)})}
+let CITY_KEY=null;
+function cityKeyMap(){if(CITY_KEY)return CITY_KEY;CITY_KEY=new Map();for(const c of CITIES)for(const k of c.keys.trim().split(' '))if(k.length>=4&&!CITY_KEY.has(k))CITY_KEY.set(k,c);return CITY_KEY}
+const SIGN_WORDS=[['aries','Aries'],['tauro','Taurus'],['taurus','Taurus'],['geminis','Gemini'],['gemini','Gemini'],['cancer','Cancer'],['leo','Leo'],['virgo','Virgo'],['libra','Libra'],['escorpio','Scorpio'],['escorpion','Scorpio'],['scorpio','Scorpio'],['sagitario','Sagittarius'],['sagittarius','Sagittarius'],['capricornio','Capricorn'],['capricorn','Capricorn'],['acuario','Aquarius'],['aquarius','Aquarius'],['piscis','Pisces'],['pisces','Pisces']];
+function parseCard(raw){
+  const txt=raw.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),out={};
+  const words=txt.split(/[^a-z0-9]+/).filter(Boolean);
+  for(const [w,v] of SIGN_WORDS)if(words.includes(w)){out.sign=v;break}
+  let m=txt.match(/\b(1[89]|[2-9]\d)\s*(anos|ano|years|yrs|y\/o)\b/)||txt.match(/\b(edad|age)\D{0,8}(1[89]|[2-9]\d)\b/);
+  if(m)out.age=m[2]&&/\d/.test(m[2])?m[2]:m[1];
+  else{const n=(txt.match(/(?<!\d)(1[89]|[2-9]\d)(?!\d)/g)||[]);if(n.length)out.age=n[0]}
+  const y=(txt.match(/\b20(0[6-9]|1\d|2[0-6])\b/)||[])[0];if(y)out.since=y;
+  if(/madrugada|late night|after midnight/.test(txt))out.time='night';
+  else if(/\bnoche\b|\bnight\b|\bevening\b/.test(txt))out.time='evening';
+  else if(/\btarde\b|afternoon/.test(txt))out.time='afternoon';
+  else if(/\bmanana\b|morning/.test(txt))out.time='morning';
+  if(CITIES){const map=cityKeyMap(),skip=new Set(SIGN_WORDS.map(x=>x[0]).concat(['spotify','wrapped','twin','gemelo','audio','desde','since','anos','years']));let best=null;
+    for(let i=0;i<words.length;i++)for(let n=3;n>=1;n--){if(i+n>words.length)continue;const k=words.slice(i,i+n).join('');if(k.length<4||(n===1&&skip.has(k)))continue;const c=map.get(k);
+      if(c&&(!best||k.length>best.len))best={c,len:k.length}}
+    if(best)out.city=best.c}
+  return out}
+function fillTwin(f){
+  let n=0;const set=(name,v)=>{const el=document.querySelector(`[name=${name}]`);if(el&&v){el.value=v;el.classList.add('filled');el.classList.remove('miss');n++}};
+  set('tw_age',f.age);set('tw_sign',f.sign);set('tw_since',f.since);set('tw_time',f.time);
+  if(f.city){const inp=document.querySelector('[name=tw_city]');inp.value=f.city.name+', '+DN().of(f.city.cc);
+    document.querySelector('[name=tw_city_id]').value=f.city.id;document.querySelector('[name=tw_country]').value=f.city.cc;inp.classList.add('picked','filled');inp.classList.remove('miss');n++}
+  return n}
+$('#shot').onchange=async e=>{
+  const file=e.target.files&&e.target.files[0];if(!file)return;const t=T[L],msg=$('#shotMsg'),lbl=$('#shotLbl'),btn=lbl.querySelector('b');
+  lbl.classList.add('busy');btn.textContent=t.shotReading;msg.classList.add('hidden');
+  try{
+    const [canvas]=await Promise.all([prepImage(file),loadTess(),loadCities()]);
+    const lang=L==='es'?'spa':'eng';
+    const w=await Tesseract.createWorker(lang,1,{langPath:`https://cdn.jsdelivr.net/npm/@tesseract.js-data/${lang}/4.0.0_best_int`,logger:m=>{if(m.status==='recognizing text')btn.textContent=t.shotReading+' '+Math.round(m.progress*100)+'%'}});
+    const {data}=await w.recognize(canvas);await w.terminate();
+    const n=fillTwin(parseCard(data.text||''));
+    msg.className='shotmsg '+(n?'ok':'bad');msg.textContent=n?t.shotOk(n):t.shotBad;
+  }catch(x){console.error(x);msg.className='shotmsg bad';msg.textContent=t.shotBad}
+  finally{lbl.classList.remove('busy');btn.textContent=t.shotBtn;e.target.value=''}
+};
 
 render();
 /* returning with a private link */
