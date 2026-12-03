@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>HNDRX · Stats</title>
+<meta name="theme-color" content="#120626">
+<link rel="icon" href="/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e0620;--card:#1a0b38;--card2:#24104c;--line:#33195f;--violet:#8b5cf6;--lime:#C6F432;--txt:#f4efff;--mute:#a99bd0;--err:#ff6b8a;--yem:#FFD66B;--teal:#1F8A8F}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:980px;margin:0 auto;padding:18px 16px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.brand{display:flex;align-items:center;gap:10px;font:700 18px "Chakra Petch"}
+.brand img{height:28px}
+.btn{border:0;border-radius:12px;padding:12px 16px;font:700 15px Inter;cursor:pointer;background:var(--lime);color:#120626}
+.btn.ghost{background:transparent;color:var(--mute);border:1px solid var(--line);padding:8px 12px;font-size:13px}
+.login{max-width:380px;margin:12vh auto 0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.login h1{font:700 24px "Chakra Petch";margin:0 0 6px}
+.login p{color:var(--mute);margin:0 0 16px;font-size:14px}
+.login input{width:100%;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:13px;font:16px Inter;margin-bottom:10px}
+.login .btn{width:100%}
+.msg{min-height:20px;font-size:14px;color:var(--err);margin-top:10px}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:6px 0 16px;scrollbar-width:none}
+.tab{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--mute);border-radius:99px;padding:9px 14px;font:600 14px Inter;cursor:pointer;display:flex;align-items:center;gap:8px}
+.tab img{width:18px;height:18px;border-radius:5px}
+.tab.on{background:var(--txt);color:#120626;border-color:var(--txt)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.k{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.k h3{margin:0 0 4px;font:500 12px Inter;color:var(--mute)}
+.k .n{font:700 28px "Chakra Petch";font-variant-numeric:tabular-nums;line-height:1.1}
+.k small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+.k.hi .n{color:var(--lime)}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.sec h2{margin:0 0 2px;font:600 16px Inter}
+.sec .sub{margin:0 0 12px;color:var(--mute);font-size:12px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.two .sec{margin-bottom:0}
+.bars{display:flex;align-items:flex-end;gap:3px;height:150px;border-bottom:1px solid var(--line);position:relative}
+.bars div{flex:1;min-width:3px;max-width:48px;background:var(--violet);border-radius:4px 4px 0 0;position:relative}
+.bars div:hover{background:var(--lime)}
+.bars div span{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:11px;color:var(--mute);white-space:nowrap;margin-bottom:2px}
+.axis{display:flex;justify-content:space-between;color:var(--mute);font-size:11px;margin-top:6px}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.list li:last-child{border-bottom:0}
+.list .bar{height:6px;border-radius:3px;background:var(--violet);margin-top:5px}
+.list .lbl{flex:1;min-width:0}
+.list .lbl b{font-weight:500}
+.muted{color:var(--mute);font-size:13px}
+.upd{color:var(--mute);font-size:12px;margin:-4px 0 12px}
+.hidden{display:none!important}
+.yem .k.hi .n{color:var(--yem)}
+.yem .bars div{background:var(--teal)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><img src="/img/hndrx-logo.webp" alt="HNDRX"> Stats</div>
+    <button class="btn ghost hidden" id="out">Salir</button>
+  </header>
+
+  <!-- LOGIN -->
+  <section id="login" class="login hidden">
+    <h1>Entrar</h1>
+    <p>Usa tu cuenta de administrador de Pikko. Te mandamos un código por correo.</p>
+    <div id="step1">
+      <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="tu@email.com">
+      <button class="btn" id="send">Enviar código</button>
+    </div>
+    <div id="step2" class="hidden">
+      <input id="code" inputmode="numeric" autocomplete="one-time-code" placeholder="Código del correo" maxlength="10">
+      <button class="btn" id="verify">Entrar</button>
+      <p style="margin:12px 0 0"><a href="#" id="back" style="color:var(--mute);font-size:13px">Usar otro correo</a></p>
+    </div>
+    <div class="msg" id="lmsg"></div>
+  </section>
+
+  <!-- APP -->
+  <section id="app" class="hidden">
+    <nav class="tabs">
+      <button class="tab on" data-t="fyt"><span>👯</span> Find Your Twin</button>
+      <button class="tab" data-t="pikko"><img src="/findyourtwin/pikko-logo.svg" alt=""> Pikko</button>
+      <button class="tab" data-t="yem"><img src="/findyourtwin/yaenmexico-logo.svg" alt=""> Ya en México</button>
+      <button class="btn ghost" id="reload" style="margin-left:auto">↻ Actualizar</button>
+    </nav>
+    <p class="upd" id="upd"></p>
+
+    <div id="t-fyt">
+      <div class="grid">
+        <div class="k hi"><h3>Registros</h3><div class="n" id="f-signups">—</div><small>Total</small></div>
+        <div class="k"><h3>Nuevos</h3><div class="n" id="f-24h">—</div><small>Últimas 24 h</small></div>
+        <div class="k"><h3>Matches</h3><div class="n" id="f-matches">—</div><small>Parejas de gemelos</small></div>
+        <div class="k"><h3>Lista Pikko</h3><div class="n" id="f-waitlist">—</div><small>Marcaron la casilla</small></div>
+        <div class="k"><h3>Clics a Pikko</h3><div class="n" id="f-pikko">—</div><small>Banner, tarjeta, footer</small></div>
+        <div class="k"><h3>Compartidos</h3><div class="n" id="f-shares">—</div><small>Link, tarjeta, descargas</small></div>
+      </div>
+      <div class="sec"><h2>Registros por hora</h2><p class="sub">Últimos 7 días · hora de CDMX</p><div class="bars" id="f-chart"></div><div class="axis" id="f-axis"></div></div>
+      <div class="two">
+        <div class="sec"><h2>Países</h2><p class="sub">Dónde vive la gente que se registra</p><ul class="list" id="f-countries"></ul></div>
+        <div class="sec"><h2>Idiomas</h2><p class="sub">Idioma del sitio al registrarse</p><ul class="list" id="f-langs"></ul></div>
+      </div>
+    </div>
+
+    <div id="t-pikko" class="hidden">
+      <div class="grid">
+        <div class="k hi"><h3>Usuarios</h3><div class="n" id="p-users">—</div><small>Total</small></div>
+        <div class="k"><h3>Nuevos</h3><div class="n" id="p-24h">—</div><small>Últimas 24 h</small></div>
+        <div class="k"><h3>Nuevos</h3><div class="n" id="p-7d">—</div><small>Últimos 7 días</small></div>
+        <div class="k"><h3>Vendedores</h3><div class="n" id="p-sellers">—</div><small id="p-founders">—</small></div>
+        <div class="k"><h3>Solicitudes</h3><div class="n" id="p-apps">—</div><small>De vendedor, sin revisar</small></div>
+        <div class="k"><h3>Aceptan marketing</h3><div class="n" id="p-mkt">—</div><small>Usuarios</small></div>
+        <div class="k"><h3>Shows</h3><div class="n" id="p-shows">—</div><small id="p-shows2">—</small></div>
+        <div class="k"><h3>Productos</h3><div class="n" id="p-lots">—</div><small id="p-bids">—</small></div>
+        <div class="k hi"><h3>Ventas (GMV)</h3><div class="n" id="p-gmv">—</div><small id="p-orders">—</small></div>
+        <div class="k"><h3>Seguidores</h3><div class="n" id="p-follows">—</div><small>Follows a vendedores</small></div>
+      </div>
+      <div class="sec"><h2>Usuarios nuevos por día</h2><p class="sub">Últimos 30 días · hora de CDMX</p><div class="bars" id="p-chart"></div><div class="axis" id="p-axis"></div></div>
+    </div>
+
+    <div id="t-yem" class="hidden yem">
+      <div class="grid">
+        <div class="k hi"><h3>Marcas</h3><div class="n" id="y-brands">—</div><small>En el catálogo</small></div>
+        <div class="k"><h3>Ubicaciones</h3><div class="n" id="y-locs">—</div><small id="y-located">—</small></div>
+        <div class="k"><h3>Estados</h3><div class="n" id="y-states">—</div><small>Con cobertura</small></div>
+        <div class="k"><h3>Sin ubicación</h3><div class="n" id="y-noloc">—</div><small>Marcas por mapear</small></div>
+      </div>
+      <div class="two">
+        <div class="sec"><h2>Por estatus</h2><p class="sub">Abiertas, anunciadas, rumores…</p><ul class="list" id="y-status"></ul></div>
+        <div class="sec"><h2>Por categoría</h2><p class="sub">Tipo de marca</p><ul class="list" id="y-cat"></ul></div>
+      </div>
+      <div class="sec" style="margin-top:12px"><h2>Noticias más recientes</h2><p class="sub">Marcas con fecha de noticia o llegada más nueva</p><ul class="list" id="y-recent"></ul></div>
+      <p class="muted">Las visitas a Ya en México todavía no se miden. Se puede agregar un contador al sitio.</p>
+    </div>
+    <div class="msg" id="amsg"></div>
+  </section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const PIKKO_URL='https://uhvrqejxhyvartgasxqi.supabase.co', PIKKO_KEY='sb_publishable_EKfRUYvFdWm95g0TP9jdtw_pWMeHFag';
+const STATS_FN='https://jirtoczyzbxhgtdejbci.supabase.co/functions/v1/admin-stats', FYT_KEY='sb_publishable_xzuHAzb0b_qbZQfS6d9Qog_IwpsZFKK';
+const sb=supabase.createClient(PIKKO_URL,PIKKO_KEY,{auth:{storageKey:'hndrx-stats-auth',persistSession:true,autoRefreshToken:true}});
+const $=id=>document.getElementById(id), nf=new Intl.NumberFormat('es-MX'), money=new Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN',maximumFractionDigits:0});
+const set=(id,v)=>{const el=$(id);if(el)el.textContent=v};
+const show=(id,on)=>$(id).classList.toggle('hidden',!on);
+let EMAIL='';
+
+/* ---------- login ---------- */
+$('send').onclick=async()=>{
+  EMAIL=$('email').value.trim().toLowerCase();$('lmsg').textContent='';
+  if(!/^\S+@\S+\.\S+$/.test(EMAIL))return $('lmsg').textContent='Escribe un correo válido.';
+  $('send').disabled=true;
+  const {error}=await sb.auth.signInWithOtp({email:EMAIL,options:{shouldCreateUser:false,emailRedirectTo:location.origin+'/stats/'}});
+  $('send').disabled=false;
+  if(error)return $('lmsg').textContent=error.message.includes('Signups not allowed')?'Ese correo no tiene cuenta en Pikko.':error.message;
+  show('step1',false);show('step2',true);$('code').focus();
+};
+$('verify').onclick=async()=>{
+  const token=$('code').value.replace(/\D/g,'');$('lmsg').textContent='';
+  if(token.length<6)return $('lmsg').textContent='Escribe el código del correo.';
+  $('verify').disabled=true;
+  const {error}=await sb.auth.verifyOtp({email:EMAIL,token,type:'email'});
+  $('verify').disabled=false;
+  if(error)return $('lmsg').textContent='Código incorrecto o vencido.';
+  start();
+};
+$('code').addEventListener('keydown',e=>{if(e.key==='Enter')$('verify').click()});
+$('email').addEventListener('keydown',e=>{if(e.key==='Enter')$('send').click()});
+$('back').onclick=e=>{e.preventDefault();show('step2',false);show('step1',true)};
+$('out').onclick=async()=>{await sb.auth.signOut();location.reload()};
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));
+  ['fyt','pikko','yem'].forEach(t=>show('t-'+t,t===b.dataset.t));
+  history.replaceState(null,'','#'+b.dataset.t);
+});
+const hash=location.hash.slice(1);if(['fyt','pikko','yem'].includes(hash))document.querySelector(`.tab[data-t=${hash}]`).click();
+$('reload').onclick=()=>load();
+
+/* ---------- drawing ---------- */
+function bars(id,axisId,rows,label){
+  const el=$(id);el.replaceChildren();const ax=$(axisId);ax.replaceChildren();
+  if(!rows.length){el.innerHTML='<p class="muted" style="margin:auto">Sin datos todavía</p>';return}
+  const max=Math.max(1,...rows.map(r=>r.n));
+  for(const r of rows){const d=document.createElement('div');d.style.height=Math.max(2,r.n/max*100)+'%';d.title=`${label(r.k)} · ${nf.format(r.n)}`;
+    if(rows.length<=14){const s=document.createElement('span');s.textContent=r.n;d.append(s)}el.append(d)}
+  const a=document.createElement('span');a.textContent=label(rows[0].k);const b=document.createElement('span');b.textContent=label(rows[rows.length-1].k);ax.append(a,b);
+}
+function list(id,rows,name){
+  const ul=$(id);ul.replaceChildren();const max=Math.max(1,...rows.map(r=>r.n));
+  if(!rows.length){const li=document.createElement('li');li.className='muted';li.textContent='Nada todavía';ul.append(li);return}
+  for(const r of rows){const li=document.createElement('li');const l=document.createElement('div');l.className='lbl';const b=document.createElement('b');b.textContent=name(r.k);
+    const bar=document.createElement('div');bar.className='bar';bar.style.width=(r.n/max*100)+'%';l.append(b,bar);const n=document.createElement('span');n.textContent=nf.format(r.n);li.append(l,n);ul.append(li)}
+}
+const region=(()=>{try{const dn=new Intl.DisplayNames(['es'],{type:'region'});return c=>{try{return c&&c.length===2?dn.of(c):c}catch(e){return c}}}catch(e){return c=>c}})();
+const langN=(()=>{try{const dn=new Intl.DisplayNames(['es'],{type:'language'});return c=>{try{const s=dn.of(c);return s[0].toUpperCase()+s.slice(1)}catch(e){return c}}}catch(e){return c=>c}})();
+const hourLbl=k=>{const d=new Date(k+':00');return d.toLocaleString('es-MX',{day:'numeric',month:'short',hour:'2-digit'})};
+const dayLbl=k=>new Date(k+'T12:00').toLocaleDateString('es-MX',{day:'numeric',month:'short'});
+const STATUS={open:'Abiertas',announced:'Anunciadas',rumor:'Rumores',closed:'Cerradas',coming:'Próximamente'};
+const CAT={shopping:'Tiendas',food:'Comida'};
+
+function drawFyt(f){
+  set('f-signups',nf.format(f.signups));set('f-24h',nf.format(f.signups_24h));set('f-matches',nf.format(f.matches));
+  set('f-waitlist',nf.format(f.pikko_waitlist));set('f-pikko',nf.format(f.pikko_clicks));set('f-shares',nf.format(f.shares));
+  bars('f-chart','f-axis',(f.by_hour||[]).map(r=>({k:r.t,n:r.n})),hourLbl);
+  list('f-countries',f.countries||[],region);list('f-langs',f.langs||[],langN);
+}
+function drawPikko(p){
+  set('p-users',nf.format(p.users));set('p-24h',nf.format(p.users_24h));set('p-7d',nf.format(p.users_7d));
+  set('p-sellers',nf.format(p.sellers));set('p-founders',`${nf.format(p.founders)} socios fundadores`);
+  set('p-apps',nf.format(p.seller_apps_pending));set('p-mkt',nf.format(p.marketing_opt_in));
+  set('p-shows',nf.format(p.shows_scheduled+p.shows_live+p.shows_ended));set('p-shows2',`${p.shows_live} en vivo · ${p.shows_scheduled} programados`);
+  set('p-lots',nf.format(p.lots));set('p-bids',`${nf.format(p.bids)} pujas`);
+  set('p-gmv',money.format(p.gmv_mxn));set('p-orders',`${nf.format(p.orders_paid)} pedidos pagados · ${nf.format(p.orders_pending)} por pagar`);
+  set('p-follows',nf.format(p.follows));
+  bars('p-chart','p-axis',(p.signups_by_day||[]).map(r=>({k:r.day,n:r.n})),dayLbl);
+}
+function drawYem(y){
+  if(!y||y.error){set('y-brands','—');return}
+  set('y-brands',nf.format(y.brands));set('y-locs',y.locations!=null?nf.format(y.locations):'—');set('y-located',y.located!=null?`${nf.format(y.located)} marcas con mapa`:'');
+  set('y-states',y.states??'—');set('y-noloc',y.without_locations??'—');
+  list('y-status',y.by_status||[],k=>STATUS[k]||k);list('y-cat',y.by_category||[],k=>CAT[k]||k);
+  const ul=$('y-recent');ul.replaceChildren();
+  for(const r of y.recent||[]){const li=document.createElement('li');const a=document.createElement('span');a.textContent=r.name;const b=document.createElement('span');b.className='muted';b.textContent=`${STATUS[r.status]||r.status} · ${r.date}`;li.append(a,b);ul.append(li)}
+}
+
+/* ---------- data ---------- */
+async function load(){
+  $('amsg').textContent='';$('reload').disabled=true;
+  try{
+    const {data:{session}}=await sb.auth.getSession();if(!session)return gate();
+    const [pk,fn]=await Promise.all([
+      sb.rpc('hndrx_stats'),
+      fetch(STATS_FN,{method:'POST',headers:{apikey:FYT_KEY,'x-pikko-token':session.access_token,'Content-Type':'application/json'},body:'{}'}).then(async r=>({ok:r.ok,status:r.status,j:await r.json().catch(()=>({}))}))
+    ]);
+    if(pk.error&&/not_admin/.test(pk.error.message)||fn.status===403){$('amsg').textContent='Esta cuenta no es administradora de Pikko.';return}
+    if(pk.error)$('amsg').textContent='Pikko: '+pk.error.message;else drawPikko(pk.data);
+    if(!fn.ok)$('amsg').textContent+=' Find Your Twin: '+(fn.j.error||fn.status);else{drawFyt(fn.j.fyt);drawYem(fn.j.yem)}
+    set('upd','Actualizado '+new Date().toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'}));
+  }catch(e){$('amsg').textContent='No se pudo cargar. Revisa tu conexión.'}
+  finally{$('reload').disabled=false}
+}
+function gate(){show('app',false);show('out',false);show('login',true)}
+function start(){show('login',false);show('app',true);show('out',true);load()}
+sb.auth.getSession().then(({data:{session}})=>session?start():gate());
+</script>
+</body>
+</html>
