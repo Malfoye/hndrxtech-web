@@ -27,7 +27,7 @@ body{background:radial-gradient(900px 500px at 15% -10%,#3b1a7a 0,transparent 60
 header{display:flex;justify-content:space-between;align-items:center}
 .brand{font-family:"Chakra Petch";font-weight:700;letter-spacing:.5px;display:flex;align-items:center;gap:8px}
 .dots{display:inline-flex}.dots i{width:16px;height:16px;border-radius:50%;background:var(--lime);display:block}.dots i+i{background:var(--violet);margin-left:-6px;opacity:.9}
-.lang{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:99px;padding:6px 12px;font:600 13px Inter;cursor:pointer}
+.lang{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:99px;padding:6px 12px;font:600 13px Inter;cursor:pointer;width:auto;appearance:none;-webkit-appearance:none}
 h1{font-family:"Chakra Petch";font-size:40px;line-height:1.02;margin:34px 0 12px;letter-spacing:-.5px}
 h1 em{font-style:normal;color:var(--lime)}
 .lead{color:var(--mute);font-size:17px;margin:0 0 18px}
@@ -109,7 +109,7 @@ dialog::backdrop{background:#000a}
   <div id="demo" class="demo hidden">DEMO MODE — data stays in this browser only (add Supabase keys to go live)</div>
   <header>
     <div class="brand"><span class="dots"><i></i><i></i></span> FIND YOUR TWIN</div>
-    <button class="lang" id="langBtn">EN</button>
+    <select class="lang" id="langSel" aria-label="Language"></select>
   </header>
 
   <!-- FORM -->
@@ -237,11 +237,95 @@ const T = {
   priv:`<h3>Privacy notice</h3><p><b>Controller:</b> HNDRX Tech (info@hndrxtech.com).</p><p><b>Data:</b> age, star sign, city, country, Spotify join year and listening time (yours and your twin card’s), your Instagram, TikTok or X handle and your email.</p><p><b>Purpose:</b> to find the person whose card matches yours and show that handle to them only. Your email is used to tell you when your twin shows up. Only if you tick the Pikko box do we also use it for Pikko news; unsubscribe any time.</p><p>We <b>don’t</b> sell your data. To delete it, email info@hndrxtech.com.</p>`}
 };
 const SIGNS={es:['Aries','Tauro','Géminis','Cáncer','Leo','Virgo','Libra','Escorpio','Sagitario','Capricornio','Acuario','Piscis'],en:['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces']};
+/* ---------- more languages ---------- */
+const PIKKO_LINK=t=>`<a href="https://pikko.com.mx/?utm_source=findyourtwin" target="_blank" rel="noopener">Pikko</a>`;
+T.pt={h1:'O Wrapped te deu um <em>gêmeo musical</em>. Ache ele.',lead:'Coloque o que diz o seu cartão de gêmeo e os seus próprios dados. Se o seu gêmeo fizer o mesmo, conectamos vocês.',
+  s1:'Abra seu cartão de gêmeo',s2:'Preencha os dados dele e os seus',s3:'Se combinarem, é match!',
+  count:n=>`<b>${n.toLocaleString('pt-BR')}</b> pessoas procurando seu gêmeo`,
+  tagTwin:'1',twinTitle:'Seu gêmeo',shotBtn:'Envie o print do seu cartão de gêmeo',shotSub:'A gente lê e preenche isto pra você (opcional)',shotReading:'Lendo seu print…',shotOk:n=>`Preenchemos ${n} campo${n>1?'s':''}. Confira e complete o que faltar.`,shotBad:'Não conseguimos ler o print. Preencha à mão, é rápido.',twinHint:'Copie o que mostra o seu cartão de gêmeo do Wrapped.',
+  tagYou:'2',youTitle:'Você',youHint:'Seus dados reais. A idade é a sua idade de verdade (não a “idade musical” do Wrapped). Se não souber quando entrou no Spotify ou quando mais escuta, escolha “Não sei”.',ageMe:'Sua idade real',cityPhMe:'Digite sua cidade…',cityPhTw:'Digite a cidade dele…',dunno:'Não sei',pickCity:'Escolha a cidade da lista.',noCity:'Não encontramos essa cidade. Tente a cidade grande mais próxima.',
+  age:'Idade',sign:'Signo',country:'País',city:'Cidade',since:'No Spotify desde',time:'Costuma ouvir',timeMe:'Você costuma ouvir',opt:'(opcional)',
+  times:['Madrugada cedo','Manhã','Tarde','Início da noite','Noite','Madrugada'],months:['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'],month:'Mês',year:'Ano',joined:'Entrou no Spotify',joinedMe:'Você entrou no Spotify',cityTw:'Cidade (“perto de…”)',cityMe:'Sua cidade (ou a grande mais próxima)',choose:'Escolha…',
+  contactTitle:'Como ele te encontra?',contactHint:'Escolha onde ele pode te chamar. Só o seu gêmeo vê, e só se os cartões combinarem.',
+  adult:'Tenho 18 anos ou mais e aceito o <a href="#" class="pl">aviso de privacidade</a>.',
+  pikkoOpt:'Também quero acesso antecipado ao <b>Pikko</b>, o novo app de compras ao vivo do México (opcional)',emailLbl:'Seu e-mail — avisamos quando seu gêmeo chegar',
+  go:'Encontrar meu gêmeo 👯',safe:'Sem nomes, sem login do Spotify, sem senhas.',
+  errReq:'Preencha todos os campos, seus e do seu gêmeo.',errAge:'Só maiores de 18.',errIg:'Coloque um usuário válido.',errAdult:'Confirme que tem 18+ e aceita o aviso.',errEmail:'Coloque um e-mail válido para avisarmos do match.',errNet:'Algo deu errado. Tente de novo.',
+  foundTitle:'Encontramos seu gêmeo!',foundHint:'Mande um oi — ele também está te procurando:',from:'De',
+  waitTitle:'Seu gêmeo ainda não chegou',waitHint:'Enviamos um e-mail de confirmação. Quando seu gêmeo preencher o cartão dele, avisamos por lá. Compartilhe para ele achar a página.',
+  copy:'Copiar',copied:'Copiado!',share:'Compartilhar para achá-lo 📲',check:'Ver de novo',checking:'Verificando…',stillNo:'Ainda não… compartilhe mais!',
+  shareText:'O Spotify me deu um gêmeo musical e estou procurando por ele 👯 Tem um também? Coloque seu cartão aqui:',
+  pikkoTitle:'Feito pela Pikko',by:'por',madeBy:`Feito com 💜 pela ${PIKKO_LINK()} — compras ao vivo no México`,shareCard:'Compartilhar meu match 📸',dlCard:'Baixar imagem',cardTop:'ENCONTREI MEU',cardTop2:'GÊMEO MUSICAL',cardCta:'Encontre o seu',pikkoText:'Compras ao vivo no México. Em breve →',again:'Preencher outro cartão',
+  notAff:'Não afiliado ao Spotify. Projeto independente da HNDRX Tech.',privacy:'Aviso de privacidade',
+  priv:`<h3>Aviso de privacidade</h3><p><b>Responsável:</b> HNDRX Tech (info@hndrxtech.com).</p><p><b>Dados:</b> idade, signo, cidade, país, data de entrada no Spotify e horário de escuta (seus e do cartão do seu gêmeo), seu usuário de Instagram, TikTok ou X e seu e-mail.</p><p><b>Para quê:</b> encontrar a pessoa cujo cartão combina com o seu e mostrar esse usuário só para ela. Seu e-mail é usado para avisar quando seu gêmeo aparecer. Só se você marcar a opção da Pikko usamos também para novidades da Pikko; cancele quando quiser.</p><p><b>Não</b> vendemos seus dados. Para apagá-los, escreva para info@hndrxtech.com.</p>`};
+T.fr={h1:'Wrapped t’a donné un <em>jumeau musical</em>. Retrouve-le.',lead:'Entre ce que dit ta carte de jumeau et tes propres infos. Si ton jumeau fait pareil, on vous met en contact.',
+  s1:'Ouvre ta carte de jumeau',s2:'Remplis ses infos et les tiennes',s3:'Si ça colle, c’est un match !',
+  count:n=>`<b>${n.toLocaleString('fr-FR')}</b> personnes cherchent leur jumeau`,
+  tagTwin:'1',twinTitle:'Ton jumeau',shotBtn:'Envoie la capture de ta carte de jumeau',shotSub:'On la lit et on remplit ça pour toi (facultatif)',shotReading:'Lecture de ta capture…',shotOk:n=>`On a rempli ${n} champ${n>1?'s':''}. Vérifie et complète le reste.`,shotBad:'Impossible de lire la capture. Remplis à la main, c’est rapide.',twinHint:'Recopie ce qu’affiche ta carte de jumeau Wrapped.',
+  tagYou:'2',youTitle:'Toi',youHint:'Tes vraies infos. L’âge est ton âge réel (pas ton « âge musical » Wrapped). Si tu ne sais pas quand tu as rejoint Spotify ou quand tu écoutes le plus, choisis « Je ne sais pas ».',ageMe:'Ton âge réel',cityPhMe:'Tape ta ville…',cityPhTw:'Tape sa ville…',dunno:'Je ne sais pas',pickCity:'Choisis la ville dans la liste.',noCity:'Ville introuvable. Essaie la grande ville la plus proche.',
+  age:'Âge',sign:'Signe',country:'Pays',city:'Ville',since:'Sur Spotify depuis',time:'Écoute surtout',timeMe:'Tu écoutes surtout',opt:'(facultatif)',
+  times:['Tôt le matin','Matin','Après-midi','Début de soirée','Soir','Tard le soir'],months:['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'],month:'Mois',year:'Année',joined:'A rejoint Spotify',joinedMe:'Tu as rejoint Spotify',cityTw:'Ville (« près de… »)',cityMe:'Ta ville (ou la grande ville la plus proche)',choose:'Choisir…',
+  contactTitle:'Comment il te trouve ?',contactHint:'Choisis où il peut t’écrire. Seul ton jumeau le voit, et seulement si vos cartes correspondent.',
+  adult:'J’ai 18 ans ou plus et j’accepte l’<a href="#" class="pl">avis de confidentialité</a>.',
+  pikkoOpt:'Je veux aussi un accès anticipé à <b>Pikko</b>, la nouvelle app de shopping en direct au Mexique (facultatif)',emailLbl:'Ton e-mail — on te prévient quand ton jumeau arrive',
+  go:'Trouver mon jumeau 👯',safe:'Pas de noms, pas de connexion Spotify, pas de mots de passe.',
+  errReq:'Remplis tous les champs, pour toi et ton jumeau.',errAge:'18 ans et plus uniquement.',errIg:'Ajoute un nom d’utilisateur valide.',errAdult:'Confirme que tu as 18+ et acceptes l’avis.',errEmail:'Ajoute un e-mail valide pour qu’on te prévienne du match.',errNet:'Un problème est survenu. Réessaie.',
+  foundTitle:'On a trouvé ton jumeau !',foundHint:'Dis-lui bonjour — il te cherche aussi :',from:'De',
+  waitTitle:'Ton jumeau n’est pas encore là',waitHint:'On vient de t’envoyer un e-mail de confirmation. Quand ton jumeau remplira sa carte, on te préviendra par e-mail. Partage pour qu’il trouve la page.',
+  copy:'Copier',copied:'Copié !',share:'Partager pour le trouver 📲',check:'Vérifier à nouveau',checking:'Vérification…',stillNo:'Pas encore… partage encore !',
+  shareText:'Spotify m’a donné un jumeau musical et je le cherche 👯 Tu en as un aussi ? Mets ta carte ici :',
+  pikkoTitle:'Créé par Pikko',by:'par',madeBy:`Fait avec 💜 par ${PIKKO_LINK()} — shopping en direct au Mexique`,shareCard:'Partager mon match 📸',dlCard:'Télécharger l’image',cardTop:'J’AI TROUVÉ MON',cardTop2:'JUMEAU MUSICAL',cardCta:'Trouve le tien',pikkoText:'Shopping en direct au Mexique. Bientôt →',again:'Remplir une autre carte',
+  notAff:'Non affilié à Spotify. Projet indépendant de HNDRX Tech.',privacy:'Avis de confidentialité',
+  priv:`<h3>Avis de confidentialité</h3><p><b>Responsable :</b> HNDRX Tech (info@hndrxtech.com).</p><p><b>Données :</b> âge, signe, ville, pays, date d’arrivée sur Spotify et moment d’écoute (les tiens et ceux de ta carte de jumeau), ton pseudo Instagram, TikTok ou X et ton e-mail.</p><p><b>Finalité :</b> trouver la personne dont la carte correspond à la tienne et lui montrer ce pseudo à elle seule. Ton e-mail sert à te prévenir quand ton jumeau arrive. Seulement si tu coches la case Pikko, on l’utilise aussi pour les nouvelles de Pikko ; désinscription à tout moment.</p><p>Nous <b>ne vendons pas</b> tes données. Pour les supprimer, écris à info@hndrxtech.com.</p>`};
+T.de={h1:'Wrapped hat dir einen <em>Audio-Zwilling</em> gegeben. Finde ihn.',lead:'Gib ein, was auf deiner Zwillingskarte steht, und deine eigenen Daten. Wenn dein Zwilling dasselbe tut, bringen wir euch zusammen.',
+  s1:'Öffne deine Zwillingskarte',s2:'Seine Daten + deine eingeben',s3:'Passt alles, ist es ein Match!',
+  count:n=>`<b>${n.toLocaleString('de-DE')}</b> Leute suchen ihren Zwilling`,
+  tagTwin:'1',twinTitle:'Dein Zwilling',shotBtn:'Screenshot deiner Zwillingskarte hochladen',shotSub:'Wir lesen ihn und füllen das für dich aus (optional)',shotReading:'Screenshot wird gelesen…',shotOk:n=>`Wir haben ${n} Feld${n>1?'er':''} ausgefüllt. Prüfe alles und ergänze den Rest.`,shotBad:'Der Screenshot ließ sich nicht lesen. Füll es von Hand aus – geht schnell.',twinHint:'Übernimm, was deine Wrapped-Zwillingskarte zeigt.',
+  tagYou:'2',youTitle:'Du',youHint:'Deine echten Daten. Das Alter ist dein echtes Alter (nicht dein Wrapped-„Hör-Alter“). Wenn du nicht weißt, wann du Spotify beigetreten bist oder wann du am meisten hörst, wähle „Weiß nicht“.',ageMe:'Dein echtes Alter',cityPhMe:'Deine Stadt eingeben…',cityPhTw:'Seine Stadt eingeben…',dunno:'Weiß nicht',pickCity:'Wähle die Stadt aus der Liste.',noCity:'Stadt nicht gefunden. Versuch die nächste große Stadt.',
+  age:'Alter',sign:'Sternzeichen',country:'Land',city:'Stadt',since:'Bei Spotify seit',time:'Hört meistens',timeMe:'Du hörst meistens',opt:'(optional)',
+  times:['Früh morgens','Morgens','Nachmittags','Am frühen Abend','Abends','Spät nachts'],months:['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'],month:'Monat',year:'Jahr',joined:'Spotify beigetreten',joinedMe:'Du bist Spotify beigetreten',cityTw:'Stadt („in der Nähe von…“)',cityMe:'Deine Stadt (oder nächste große Stadt)',choose:'Auswählen…',
+  contactTitle:'Wie erreicht er dich?',contactHint:'Wähle, wo er dir schreiben kann. Nur dein Zwilling sieht es, und nur wenn eure Karten passen.',
+  adult:'Ich bin 18 oder älter und akzeptiere den <a href="#" class="pl">Datenschutzhinweis</a>.',
+  pikkoOpt:'Ich möchte auch frühen Zugang zu <b>Pikko</b>, der neuen Live-Shopping-App aus Mexiko (optional)',emailLbl:'Deine E-Mail — wir melden uns, wenn dein Zwilling auftaucht',
+  go:'Meinen Zwilling finden 👯',safe:'Keine Namen, kein Spotify-Login, keine Passwörter.',
+  errReq:'Füll alle Felder aus, für dich und deinen Zwilling.',errAge:'Nur ab 18.',errIg:'Gib einen gültigen Nutzernamen ein.',errAdult:'Bestätige, dass du 18+ bist und den Hinweis akzeptierst.',errEmail:'Gib eine gültige E-Mail ein, damit wir dir das Match melden können.',errNet:'Etwas ist schiefgelaufen. Versuch es nochmal.',
+  foundTitle:'Wir haben deinen Zwilling gefunden!',foundHint:'Sag hallo — er sucht dich auch:',from:'Aus',
+  waitTitle:'Dein Zwilling ist noch nicht da',waitHint:'Wir haben dir gerade eine Bestätigung geschickt. Sobald dein Zwilling seine Karte ausfüllt, schreiben wir dir. Teile die Seite, damit er sie findet.',
+  copy:'Kopieren',copied:'Kopiert!',share:'Teilen, um ihn zu finden 📲',check:'Nochmal prüfen',checking:'Wird geprüft…',stillNo:'Noch nicht… teil es weiter!',
+  shareText:'Spotify hat mir einen Audio-Zwilling gegeben und ich suche ihn 👯 Hast du auch einen? Trag deine Karte hier ein:',
+  pikkoTitle:'Gemacht von Pikko',by:'von',madeBy:`Mit 💜 gemacht von ${PIKKO_LINK()} — Live-Shopping in Mexiko`,shareCard:'Mein Match teilen 📸',dlCard:'Bild herunterladen',cardTop:'ICH HABE MEINEN',cardTop2:'AUDIO-ZWILLING',cardCta:'Finde deinen',pikkoText:'Live-Shopping in Mexiko. Bald →',again:'Weitere Karte ausfüllen',
+  notAff:'Nicht mit Spotify verbunden. Ein unabhängiges Projekt von HNDRX Tech.',privacy:'Datenschutzhinweis',
+  priv:`<h3>Datenschutzhinweis</h3><p><b>Verantwortlich:</b> HNDRX Tech (info@hndrxtech.com).</p><p><b>Daten:</b> Alter, Sternzeichen, Stadt, Land, Spotify-Beitrittsdatum und Hörzeit (deine und die deiner Zwillingskarte), dein Instagram-, TikTok- oder X-Name und deine E-Mail.</p><p><b>Zweck:</b> die Person finden, deren Karte zu deiner passt, und ihr allein diesen Namen zeigen. Deine E-Mail nutzen wir, um dir zu sagen, wenn dein Zwilling auftaucht. Nur wenn du das Pikko-Kästchen ankreuzt, auch für Pikko-Neuigkeiten; Abmeldung jederzeit.</p><p>Wir <b>verkaufen</b> deine Daten <b>nicht</b>. Zum Löschen schreib an info@hndrxtech.com.</p>`};
+T.it={h1:'Wrapped ti ha dato un <em>gemello musicale</em>. Trovalo.',lead:'Inserisci cosa dice la tua scheda del gemello e i tuoi dati. Se il tuo gemello fa lo stesso, vi mettiamo in contatto.',
+  s1:'Apri la scheda del gemello',s2:'Inserisci i suoi dati e i tuoi',s3:'Se combaciano, è match!',
+  count:n=>`<b>${n.toLocaleString('it-IT')}</b> persone cercano il loro gemello`,
+  tagTwin:'1',twinTitle:'Il tuo gemello',shotBtn:'Carica lo screenshot della scheda del gemello',shotSub:'Lo leggiamo e compiliamo tutto per te (facoltativo)',shotReading:'Sto leggendo lo screenshot…',shotOk:n=>`Abbiamo compilato ${n} camp${n>1?'i':'o'}. Controlla e completa il resto.`,shotBad:'Non siamo riusciti a leggere lo screenshot. Compila a mano, è veloce.',twinHint:'Copia ciò che mostra la scheda del gemello di Wrapped.',
+  tagYou:'2',youTitle:'Tu',youHint:'I tuoi dati reali. L’età è la tua età vera (non la “età musicale” di Wrapped). Se non sai quando ti sei iscritto a Spotify o quando ascolti di più, scegli “Non lo so”.',ageMe:'La tua età reale',cityPhMe:'Scrivi la tua città…',cityPhTw:'Scrivi la sua città…',dunno:'Non lo so',pickCity:'Scegli la città dalla lista.',noCity:'Città non trovata. Prova la grande città più vicina.',
+  age:'Età',sign:'Segno',country:'Paese',city:'Città',since:'Su Spotify dal',time:'Ascolta di solito',timeMe:'Di solito ascolti',opt:'(facoltativo)',
+  times:['Mattina presto','Mattina','Pomeriggio','Prima serata','Sera','Notte fonda'],months:['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'],month:'Mese',year:'Anno',joined:'Iscritto a Spotify',joinedMe:'Ti sei iscritto a Spotify',cityTw:'Città (“vicino a…”)',cityMe:'La tua città (o la grande città più vicina)',choose:'Scegli…',
+  contactTitle:'Come ti trova?',contactHint:'Scegli dove può scriverti. Lo vede solo il tuo gemello, e solo se le schede combaciano.',
+  adult:'Ho 18 anni o più e accetto l’<a href="#" class="pl">informativa privacy</a>.',
+  pikkoOpt:'Voglio anche l’accesso anticipato a <b>Pikko</b>, la nuova app di shopping dal vivo in Messico (facoltativo)',emailLbl:'La tua email — ti avvisiamo quando arriva il tuo gemello',
+  go:'Trova il mio gemello 👯',safe:'Niente nomi, niente login Spotify, niente password.',
+  errReq:'Compila tutti i campi, per te e per il tuo gemello.',errAge:'Solo maggiorenni.',errIg:'Inserisci un nome utente valido.',errAdult:'Conferma di avere 18+ e di accettare l’informativa.',errEmail:'Inserisci un’email valida per avvisarti del match.',errNet:'Qualcosa è andato storto. Riprova.',
+  foundTitle:'Abbiamo trovato il tuo gemello!',foundHint:'Salutalo — ti sta cercando anche lui:',from:'Da',
+  waitTitle:'Il tuo gemello non è ancora arrivato',waitHint:'Ti abbiamo appena inviato un’email di conferma. Quando il tuo gemello compilerà la sua scheda, ti scriveremo. Condividi la pagina perché la trovi.',
+  copy:'Copia',copied:'Copiato!',share:'Condividi per trovarlo 📲',check:'Controlla di nuovo',checking:'Controllo…',stillNo:'Non ancora… condividi ancora!',
+  shareText:'Spotify mi ha dato un gemello musicale e lo sto cercando 👯 Ne hai uno anche tu? Inserisci la tua scheda qui:',
+  pikkoTitle:'Creato da Pikko',by:'da',madeBy:`Fatto con 💜 da ${PIKKO_LINK()} — shopping dal vivo in Messico`,shareCard:'Condividi il mio match 📸',dlCard:'Scarica immagine',cardTop:'HO TROVATO IL MIO',cardTop2:'GEMELLO MUSICALE',cardCta:'Trova il tuo',pikkoText:'Shopping dal vivo in Messico. Presto →',again:'Compila un’altra scheda',
+  notAff:'Non affiliato a Spotify. Progetto indipendente di HNDRX Tech.',privacy:'Informativa privacy',
+  priv:`<h3>Informativa privacy</h3><p><b>Titolare:</b> HNDRX Tech (info@hndrxtech.com).</p><p><b>Dati:</b> età, segno, città, paese, data di iscrizione a Spotify e fascia d’ascolto (tuoi e della scheda del tuo gemello), il tuo nome utente Instagram, TikTok o X e la tua email.</p><p><b>Finalità:</b> trovare la persona la cui scheda combacia con la tua e mostrare quel nome utente solo a lei. La tua email serve ad avvisarti quando arriva il tuo gemello. Solo se spunti la casella Pikko la usiamo anche per le novità di Pikko; puoi disiscriverti quando vuoi.</p><p><b>Non vendiamo</b> i tuoi dati. Per cancellarli scrivi a info@hndrxtech.com.</p>`};
+SIGNS.pt=['Áries','Touro','Gêmeos','Câncer','Leão','Virgem','Libra','Escorpião','Sagitário','Capricórnio','Aquário','Peixes'];
+SIGNS.fr=['Bélier','Taureau','Gémeaux','Cancer','Lion','Vierge','Balance','Scorpion','Sagittaire','Capricorne','Verseau','Poissons'];
+SIGNS.de=['Widder','Stier','Zwillinge','Krebs','Löwe','Jungfrau','Waage','Skorpion','Schütze','Steinbock','Wassermann','Fische'];
+SIGNS.it=['Ariete','Toro','Gemelli','Cancro','Leone','Vergine','Bilancia','Scorpione','Sagittario','Capricorno','Acquario','Pesci'];
+const LANGS=[['es','Español'],['en','English'],['pt','Português'],['fr','Français'],['de','Deutsch'],['it','Italiano']];
+const OCR_LANG={es:'spa',en:'eng',pt:'por',fr:'fra',de:'deu',it:'ita'};
 const TIMES=['early_morning','morning','afternoon','early_evening','evening','late_night'];
 const $=s=>document.querySelector(s);
 // Language follows the device: first preferred language that is Spanish or English wins; anything else -> English.
 function deviceLang(){const ls=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en']);
-  for(const l of ls){const c=(l||'').toLowerCase().slice(0,2);if(c==='es'||c==='en')return c}return 'en'}
+  for(const l of ls){const c=(l||'').toLowerCase().slice(0,2);if(T[c])return c}return 'en'}
 let L=deviceLang();
 
 function buildFields(){
@@ -262,12 +346,12 @@ function buildFields(){
   bindCities();
 }
 function render(){
-  const t=T[L];document.documentElement.lang=L;$('#langBtn').textContent=L==='es'?'EN':'ES';
+  const t=T[L];document.documentElement.lang=L;$('#langSel').innerHTML=LANGS.map(([c,n])=>`<option value="${c}"${c===L?' selected':''}>🌐 ${n}</option>`).join('');
   document.querySelectorAll('[data-i]').forEach(el=>{const v=t[el.dataset.i];if(typeof v==='string')el.innerHTML=v});
   $('#privText').innerHTML=t.priv;buildFields();showCount();
   document.querySelectorAll('.pl').forEach(a=>a.onclick=e=>{e.preventDefault();$('#priv').showModal()});
 }
-$('#langBtn').onclick=()=>{L=L==='es'?'en':'es';render()};
+$('#langSel').onchange=e=>{L=e.target.value;render()};
 $('#privLink').onclick=e=>{e.preventDefault();$('#priv').showModal()};
 
 /* ---------- backend: Supabase, or a local demo ---------- */
@@ -403,24 +487,28 @@ function prepImage(file){return new Promise((ok,no)=>{const img=new Image();img.
   g.putImageData(d,0,0);URL.revokeObjectURL(img.src);ok(c)};img.onerror=no;img.src=URL.createObjectURL(file)})}
 let CITY_KEY=null;
 function cityKeyMap(){if(CITY_KEY)return CITY_KEY;CITY_KEY=new Map();for(const c of CITIES)for(const k of c.keys.trim().split(' '))if(k.length>=4&&!CITY_KEY.has(k))CITY_KEY.set(k,c);return CITY_KEY}
-const SIGN_WORDS=[['aries','Aries'],['tauro','Taurus'],['taurus','Taurus'],['geminis','Gemini'],['gemini','Gemini'],['cancer','Cancer'],['leo','Leo'],['virgo','Virgo'],['libra','Libra'],['escorpio','Scorpio'],['escorpion','Scorpio'],['scorpio','Scorpio'],['sagitario','Sagittarius'],['sagittarius','Sagittarius'],['capricornio','Capricorn'],['capricorn','Capricorn'],['acuario','Aquarius'],['aquarius','Aquarius'],['piscis','Pisces'],['pisces','Pisces']];
+const SIGN_WORDS=[['aries','Aries'],['tauro','Taurus'],['taurus','Taurus'],['geminis','Gemini'],['gemini','Gemini'],['cancer','Cancer'],['leo','Leo'],['virgo','Virgo'],['libra','Libra'],['escorpio','Scorpio'],['escorpion','Scorpio'],['scorpio','Scorpio'],['sagitario','Sagittarius'],['sagittarius','Sagittarius'],['capricornio','Capricorn'],['capricorn','Capricorn'],['acuario','Aquarius'],['aquarius','Aquarius'],['piscis','Pisces'],['pisces','Pisces'],
+ ['touro','Taurus'],['gemeos','Gemini'],['cancer','Cancer'],['leao','Leo'],['virgem','Virgo'],['escorpiao','Scorpio'],['aquario','Aquarius'],['peixes','Pisces'],['capricornio','Capricorn'],['sagitario','Sagittarius'],['aries','Aries'],
+ ['belier','Aries'],['taureau','Taurus'],['gemeaux','Gemini'],['lion','Leo'],['vierge','Virgo'],['balance','Libra'],['scorpion','Scorpio'],['sagittaire','Sagittarius'],['capricorne','Capricorn'],['verseau','Aquarius'],['poissons','Pisces'],
+ ['widder','Aries'],['stier','Taurus'],['zwillinge','Gemini'],['krebs','Cancer'],['lowe','Leo'],['jungfrau','Virgo'],['waage','Libra'],['skorpion','Scorpio'],['schutze','Sagittarius'],['steinbock','Capricorn'],['wassermann','Aquarius'],['fische','Pisces'],
+ ['ariete','Aries'],['toro','Taurus'],['gemelli','Gemini'],['cancro','Cancer'],['leone','Leo'],['vergine','Virgo'],['bilancia','Libra'],['scorpione','Scorpio'],['capricorno','Capricorn'],['acquario','Aquarius'],['pesci','Pisces']];
 function parseCard(raw){
   const txt=raw.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),out={};
   const words=txt.split(/[^a-z0-9]+/).filter(Boolean);
   for(const [w,v] of SIGN_WORDS)if(words.includes(w)){out.sign=v;break}
-  let m=txt.match(/\b(1[89]|[2-9]\d)\s*(anos|ano|years|yrs|y\/o)\b/)||txt.match(/\b(edad|age)\D{0,30}(1[89]|[2-9]\d)\b/);
+  let m=txt.match(/\b(1[89]|[2-9]\d)\s*(anos|ano|years|yrs|y\/o|ans|jahre|anni)\b/)||txt.match(/\b(edad|age|idade|alter|eta)\D{0,30}(1[89]|[2-9]\d)\b/);
   if(m)out.age=m[2]&&/\d/.test(m[2])?m[2]:m[1];
   else{const n=(txt.match(/(?<!\d)(1[89]|[2-9]\d)(?!\d)/g)||[]);if(n.length)out.age=n[0]}
   const y=(txt.match(/\b20(0[6-9]|1\d|2[0-6])\b/)||[])[0];if(y)out.since=y;
-  if(/early evening|al anochecer|atardecer|primeras horas de la noche/.test(txt))out.time='early_evening';
-  else if(/early morning|muy temprano|temprano en la manana|primeras horas de la manana/.test(txt))out.time='early_morning';
-  else if(/madrugada|late night|late at night|after midnight/.test(txt))out.time='late_night';
-  else if(/\bnoche\b|\bnight\b|\bevening\b/.test(txt))out.time='evening';
-  else if(/\btarde\b|afternoon|midday|mediodia/.test(txt))out.time='afternoon';
-  else if(/\bmanana\b|morning/.test(txt))out.time='morning';
-  const MON=[['jan','ene'],['feb','feb'],['mar','mar'],['apr','abr'],['may','may'],['jun','jun'],['jul','jul'],['aug','ago'],['sep','sep'],['oct','oct'],['nov','nov'],['dec','dic']];
-  const mm=txt.match(/\b(january|february|march|april|may|june|july|august|september|october|november|december|enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre)\b(?:\s+de)?\s*(?:20\d\d)?/);
-  if(mm){const w=mm[1].slice(0,3);const i=MON.findIndex(x=>x.includes(w)||(w==='set'&&x[0]==='sep'));if(i>=0)out.month=String(i+1)}
+  if(/early evening|al anochecer|atardecer|primeras horas de la noche|inicio da noite|comeco da noite|debut de soiree|fruhen abend|fruher abend|prima serata|inizio serata/.test(txt))out.time='early_evening';
+  else if(/early morning|muy temprano|temprano en la manana|primeras horas de la manana|madrugada cedo|cedo de manha|inicio da manha|tot le matin|fruh morgens|fruhmorgens|mattina presto|primo mattino/.test(txt))out.time='early_morning';
+  else if(/madrugada|late night|late at night|after midnight|tard le soir|tard dans la nuit|spat nachts|spatnachts|notte fonda|tarda notte/.test(txt))out.time='late_night';
+  else if(/\bnoche\b|\bnight\b|\bevening\b|\bnoite\b|\bsoir\b|\bsoiree\b|\babends?\b|\bsera\b/.test(txt))out.time='evening';
+  else if(/\btarde\b|afternoon|midday|mediodia|apres-midi|apres midi|nachmittags?|pomeriggio/.test(txt))out.time='afternoon';
+  else if(/\bmanana\b|morning|\bmanha\b|\bmatin\b|morgens|\bmattina\b/.test(txt))out.time='morning';
+  const MON=[['janu','ener','jane','janv','genn'],['febr','febb','feve','fevr'],['marc','marz','mars','marz'],['apri','abri','avri'],['may','mayo','maio','mai','magg'],['june','juni','junh','juin','giug'],['july','juli','julh','juil','lugl'],['augu','agos','aout','augu'],['sept','sete','sett','seti'],['octo','octu','outu','okto','otto'],['nove','nove','nove'],['dece','dici','deze','deze','dece','dice']];
+  const mm=txt.match(/\b(january|february|march|april|may|june|july|august|september|october|november|december|enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre|janeiro|fevereiro|marco|maio|junho|julho|setembro|outubro|novembro|dezembro|janvier|fevrier|mars|avril|mai|juin|juillet|aout|septembre|octobre|novembre|decembre|januar|februar|marz|juni|juli|oktober|dezember|gennaio|febbraio|aprile|maggio|giugno|luglio|settembre|ottobre|dicembre)\b/);
+  if(mm){const w=mm[1];const i=MON.findIndex(x=>x.some(k=>w.startsWith(k)));if(i>=0)out.month=String(i+1)}
   if(CITIES){const map=cityKeyMap(),skip=new Set(SIGN_WORDS.map(x=>x[0]).concat(['spotify','wrapped','twin','gemelo','audio','desde','since','anos','years','close','cerca','brazil','brasil','mexico','usually','listens','joined','evening','early','october','share','story','next','your','sign','star']));let best=null;
     for(let i=0;i<words.length;i++)for(let n=3;n>=1;n--){if(i+n>words.length)continue;const k=words.slice(i,i+n).join('');if(k.length<4||(n===1&&skip.has(k)))continue;const c=map.get(k);
       if(c&&(!best||k.length>best.len))best={c,len:k.length}}
@@ -437,7 +525,7 @@ $('#shot').onchange=async e=>{
   lbl.classList.add('busy');btn.textContent=t.shotReading;msg.classList.add('hidden');
   try{
     const [canvas]=await Promise.all([prepImage(file),loadTess(),loadCities()]);
-    const lang=L==='es'?'spa':'eng';
+    const lang=OCR_LANG[L]||'eng';
     const w=await Tesseract.createWorker(lang,1,{langPath:`https://cdn.jsdelivr.net/npm/@tesseract.js-data/${lang}/4.0.0_best_int`,logger:m=>{if(m.status==='recognizing text')btn.textContent=t.shotReading+' '+Math.round(m.progress*100)+'%'}});
     const {data}=await w.recognize(canvas);await w.terminate();
     const n=fillTwin(parseCard(data.text||''));
