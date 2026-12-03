@@ -47,6 +47,20 @@ input:focus,select:focus{outline:2px solid var(--violet);border-color:transparen
 .btn{display:block;width:100%;border:0;border-radius:16px;padding:16px;font:700 18px "Chakra Petch";letter-spacing:.3px;background:var(--lime);color:#1b0b3a;cursor:pointer;text-align:center;text-decoration:none}
 .btn:disabled{opacity:.5}
 .btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line);font-size:16px}
+.plats{display:flex;gap:8px;margin-bottom:10px}
+.plat{flex:1;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:10px 6px;font:600 14px Inter;cursor:pointer}
+.plat.on{background:var(--lime);color:#1b0b3a;border-color:var(--lime)}
+.topbar{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#0006}
+.tb{display:flex;align-items:center;justify-content:center;gap:8px;padding:9px 8px;text-decoration:none;font:500 13px Inter;white-space:nowrap}
+.tb i{font-style:normal;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font:700 14px "Chakra Petch"}
+.tb b{font-weight:700}
+.pk{background:#8b5cf6;color:#fff}.pk i{background:#1b0b3a;color:#c6ff3d}.pk b{color:#c6ff3d}
+.ym{background:#FFD66B;color:#202322}.ym i{background:#fff8ee;font-size:13px}
+@media(max-width:360px){.tb{font-size:11.5px}}
+.by{display:inline-flex;align-items:center;gap:6px;font:600 12px Inter;color:var(--mute);text-decoration:none;margin-top:2px}
+.by i{width:18px;height:18px;border-radius:6px;background:var(--violet);color:var(--lime);display:grid;place-items:center;font:700 12px "Chakra Petch";font-style:normal}
+.by b{color:var(--lime)}
+#cardPrev{width:100%;max-width:300px;border-radius:18px;display:block;margin:6px auto 12px;box-shadow:0 20px 60px #0008}
 .err{color:var(--err);font-size:14px;min-height:20px;margin:8px 0}
 .pikko{text-decoration:none;color:inherit;display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,#2a1458,#1e0d40);border:1px solid var(--violet);border-radius:18px;padding:14px;margin-top:14px}
 .pikko .logo{width:46px;height:46px;border-radius:14px;background:var(--violet);display:grid;place-items:center;flex:0 0 46px;font:700 26px "Chakra Petch";color:var(--lime)}
@@ -68,6 +82,10 @@ dialog::backdrop{background:#000a}
 </style>
 </head>
 <body>
+<div class="topbar">
+  <a class="tb pk" href="https://pikko.com.mx/?utm_source=findyourtwin" target="_blank" rel="noopener"><i>p</i><span>Powered by <b>pikko.com.mx</b></span></a>
+  <a class="tb ym" href="https://yaenmexico.hndrxtech.com/?utm_source=findyourtwin" target="_blank" rel="noopener"><i>🇲🇽</i><span><b>Ya en México</b></span></a>
+</div>
 <div class="wrap">
   <div id="demo" class="demo hidden">DEMO MODE — data stays in this browser only (add Supabase keys to go live)</div>
   <header>
@@ -102,8 +120,8 @@ dialog::backdrop{background:#000a}
       <div class="panel">
         <h2 data-i="contactTitle"></h2>
         <p class="hint" data-i="contactHint"></p>
-        <label for="instagram">Instagram</label>
-        <input id="instagram" name="instagram" placeholder="@tu.usuario" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+        <div class="plats" id="plats"><button type="button" class="plat on" data-p="instagram">Instagram</button><button type="button" class="plat" data-p="tiktok">TikTok</button><button type="button" class="plat" data-p="x">X</button></div>
+        <input id="handle" placeholder="@tu.usuario" autocomplete="off" autocapitalize="off" spellcheck="false" required>
         <label class="chk"><input type="checkbox" id="adult" required><span data-i="adult"></span></label>
         <label class="chk"><input type="checkbox" id="pikko"><span data-i="pikkoOpt"></span></label>
         <div id="emailWrap" class="hidden"><label for="email">Email</label><input id="email" type="email" placeholder="tu@email.com" autocomplete="email"></div>
@@ -122,6 +140,8 @@ dialog::backdrop{background:#000a}
       <p class="hint" data-i="foundHint"></p>
       <a class="ig" id="igLink" target="_blank" rel="noopener"></a>
       <p class="hint" id="foundWhere"></p>
+      <img id="cardPrev" alt="">
+      <div class="row"><button class="btn" id="shareCard" data-i="shareCard"></button><button class="btn ghost" id="dlCard" data-i="dlCard"></button></div>
     </div>
     <div class="panel result" id="waiting">
       <div class="big">⏳</div>
@@ -141,7 +161,7 @@ dialog::backdrop{background:#000a}
   </section>
 
   <footer>
-    <span data-i="notAff"></span><br>
+    <span data-i="madeBy"></span><br><span data-i="notAff"></span><br>
     <a href="#" id="privLink" data-i="privacy"></a> · <a href="https://yaenmexico.hndrxtech.com/?utm_source=findyourtwin" target="_blank" rel="noopener">Ya en México</a> · <a href="https://hndrxtech.com/">HNDRX Tech</a>
   </footer>
 </div>
@@ -163,18 +183,18 @@ const T = {
   tagYou:'2',youTitle:'Tú',youHint:'Tus datos reales, tal como le aparecen a tu gemelo.',
   age:'Edad',sign:'Signo',country:'País',city:'Ciudad',since:'En Spotify desde',time:'Hora en que más escucha',timeMe:'Hora en que más escuchas',opt:'(opcional)',
   times:['Mañana','Tarde','Noche','Madrugada'],choose:'Elige…',
-  contactTitle:'¿Cómo te encuentra?',contactHint:'Solo tu gemelo verá tu Instagram, y solo si sus tarjetas coinciden.',
+  contactTitle:'¿Cómo te encuentra?',contactHint:'Elige dónde te escribe. Solo tu gemelo lo verá, y solo si sus tarjetas coinciden.',
   adult:'Tengo 18 años o más y acepto el <a href="#" class="pl">aviso de privacidad</a>.',
   pikkoOpt:'Quiero acceso anticipado a <b>Pikko</b>, la nueva app de compras en vivo de México 🇲🇽 (opcional)',
   go:'Buscar a mi gemelo 👯',safe:'Sin nombres ni datos de Spotify. No pedimos contraseñas.',
-  errReq:'Llena edad, signo y ciudad de los dos.',errAge:'Solo mayores de 18.',errIg:'Pon tu Instagram.',errAdult:'Confirma que tienes 18+ y aceptas el aviso.',errEmail:'Pon tu email para la lista de Pikko.',errNet:'Algo falló. Intenta de nuevo.',
+  errReq:'Llena edad, signo y ciudad de los dos.',errAge:'Solo mayores de 18.',errIg:'Pon un usuario válido.',errAdult:'Confirma que tienes 18+ y aceptas el aviso.',errEmail:'Pon tu email para la lista de Pikko.',errNet:'Algo falló. Intenta de nuevo.',
   foundTitle:'¡Encontramos a tu gemelo!',foundHint:'Escríbele, ya sabe que lo estás buscando:',from:'Desde',
   waitTitle:'Tu gemelo aún no llega',waitHint:'Guarda este link para revisar después. Compártelo para que tu gemelo encuentre la página.',
   copy:'Copiar',copied:'¡Listo!',share:'Compartir para encontrarlo 📲',check:'Revisar otra vez',checking:'Revisando…',stillNo:'Aún no… ¡compártelo más!',
   shareText:'Spotify me dio un gemelo musical y lo estoy buscando 👯 Si tú también tienes uno, pon tu tarjeta aquí:',
-  pikkoTitle:'Hecho por Pikko',pikkoText:'Compra y vende en vivo en México. Muy pronto →',again:'Llenar otra tarjeta',
+  pikkoTitle:'Hecho por Pikko',by:'por',madeBy:'Hecho con 💜 por <a href="https://pikko.com.mx/?utm_source=findyourtwin" target="_blank" rel="noopener">Pikko</a> — compras en vivo en México',shareCard:'Compartir mi match 📸',dlCard:'Descargar imagen',cardTop:'ENCONTRÉ A MI',cardTop2:'GEMELO MUSICAL',cardCta:'Encuentra al tuyo',pikkoText:'Compra y vende en vivo en México. Muy pronto →',again:'Llenar otra tarjeta',
   notAff:'No afiliado con Spotify. Proyecto independiente de HNDRX Tech.',privacy:'Aviso de privacidad',
-  priv:`<h3>Aviso de privacidad</h3><p><b>Responsable:</b> HNDRX Tech (info@hndrxtech.com).</p><p><b>Datos:</b> edad, signo, ciudad, país, año en Spotify y hora de escucha (tuyos y los que muestra tu tarjeta de gemelo), tu usuario de Instagram y, si lo eliges, tu email.</p><p><b>Para qué:</b> encontrar a la persona cuya tarjeta coincide con la tuya y mostrarle tu Instagram solo a ella. El email (opcional y por separado) solo se usa para avisarte de Pikko; puedes darte de baja cuando quieras.</p><p><b>No</b> vendemos tus datos. Para borrar tus datos o ejercer tus derechos ARCO escribe a info@hndrxtech.com.</p>`},
+  priv:`<h3>Aviso de privacidad</h3><p><b>Responsable:</b> HNDRX Tech (info@hndrxtech.com).</p><p><b>Datos:</b> edad, signo, ciudad, país, año en Spotify y hora de escucha (tuyos y los que muestra tu tarjeta de gemelo), tu usuario de Instagram, TikTok o X y, si lo eliges, tu email.</p><p><b>Para qué:</b> encontrar a la persona cuya tarjeta coincide con la tuya y mostrarle ese usuario solo a ella. El email (opcional y por separado) solo se usa para avisarte de Pikko; puedes darte de baja cuando quieras.</p><p><b>No</b> vendemos tus datos. Para borrar tus datos o ejercer tus derechos ARCO escribe a info@hndrxtech.com.</p>`},
  en:{h1:'Wrapped gave you an <em>audio twin</em>. Go find them.',lead:'Enter what your twin card says plus your own stats. If your twin does the same, we connect you.',
   s1:'Open your twin card',s2:'Enter theirs + yours',s3:'If both match, it’s a match!',
   count:n=>`<b>${n.toLocaleString('en-US')}</b> people looking for their twin`,
@@ -182,23 +202,26 @@ const T = {
   tagYou:'2',youTitle:'You',youHint:'Your real stats — what your twin’s card shows about you.',
   age:'Age',sign:'Star sign',country:'Country',city:'City',since:'On Spotify since',time:'Usual listening time',timeMe:'Your usual listening time',opt:'(optional)',
   times:['Morning','Afternoon','Evening','Late night'],choose:'Choose…',
-  contactTitle:'How do they reach you?',contactHint:'Only your twin sees your Instagram, and only if both cards match.',
+  contactTitle:'How do they reach you?',contactHint:'Pick where they can message you. Only your twin sees it, and only if both cards match.',
   adult:'I’m 18 or older and accept the <a href="#" class="pl">privacy notice</a>.',
   pikkoOpt:'Give me early access to <b>Pikko</b>, Mexico’s new live shopping app 🇲🇽 (optional)',
   go:'Find my twin 👯',safe:'No names, no Spotify login, no passwords.',
-  errReq:'Fill in age, sign and city for both.',errAge:'18+ only.',errIg:'Add your Instagram.',errAdult:'Confirm you’re 18+ and accept the notice.',errEmail:'Add your email for the Pikko list.',errNet:'Something went wrong. Try again.',
+  errReq:'Fill in age, sign and city for both.',errAge:'18+ only.',errIg:'Add a valid username.',errAdult:'Confirm you’re 18+ and accept the notice.',errEmail:'Add your email for the Pikko list.',errNet:'Something went wrong. Try again.',
   foundTitle:'We found your twin!',foundHint:'Say hi — they’re looking for you too:',from:'From',
   waitTitle:'Your twin isn’t here yet',waitHint:'Save this link to check back. Share it so your twin finds this page.',
   copy:'Copy',copied:'Copied!',share:'Share to find them 📲',check:'Check again',checking:'Checking…',stillNo:'Not yet… share it more!',
   shareText:'Spotify gave me an audio twin and I’m trying to find them 👯 Got one too? Drop your card here:',
-  pikkoTitle:'Made by Pikko',pikkoText:'Live shopping for Mexico. Coming soon →',again:'Enter another card',
+  pikkoTitle:'Made by Pikko',by:'by',madeBy:'Made with 💜 by <a href="https://pikko.com.mx/?utm_source=findyourtwin" target="_blank" rel="noopener">Pikko</a> — live shopping in Mexico',shareCard:'Share my match 📸',dlCard:'Download image',cardTop:'I FOUND MY',cardTop2:'AUDIO TWIN',cardCta:'Find yours',pikkoText:'Live shopping for Mexico. Coming soon →',again:'Enter another card',
   notAff:'Not affiliated with Spotify. An independent project by HNDRX Tech.',privacy:'Privacy notice',
-  priv:`<h3>Privacy notice</h3><p><b>Controller:</b> HNDRX Tech (info@hndrxtech.com).</p><p><b>Data:</b> age, star sign, city, country, Spotify join year and listening time (yours and your twin card’s), your Instagram handle and, if you choose, your email.</p><p><b>Purpose:</b> to find the person whose card matches yours and show your Instagram to them only. Email (optional, separate) is only used for Pikko news; unsubscribe any time.</p><p>We <b>don’t</b> sell your data. To delete it, email info@hndrxtech.com.</p>`}
+  priv:`<h3>Privacy notice</h3><p><b>Controller:</b> HNDRX Tech (info@hndrxtech.com).</p><p><b>Data:</b> age, star sign, city, country, Spotify join year and listening time (yours and your twin card’s), your Instagram, TikTok or X handle and, if you choose, your email.</p><p><b>Purpose:</b> to find the person whose card matches yours and show that handle to them only. Email (optional, separate) is only used for Pikko news; unsubscribe any time.</p><p>We <b>don’t</b> sell your data. To delete it, email info@hndrxtech.com.</p>`}
 };
 const SIGNS={es:['Aries','Tauro','Géminis','Cáncer','Leo','Virgo','Libra','Escorpio','Sagitario','Capricornio','Acuario','Piscis'],en:['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces']};
 const TIMES=['morning','afternoon','evening','night'];
 const $=s=>document.querySelector(s);
-let L=(new URLSearchParams(location.search).get('lang'))||((navigator.language||'es').toLowerCase().startsWith('es')?'es':'en');
+// Language follows the device: first preferred language that is Spanish or English wins; anything else -> English.
+function deviceLang(){const ls=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en']);
+  for(const l of ls){const c=(l||'').toLowerCase().slice(0,2);if(c==='es'||c==='en')return c}return 'en'}
+let L=deviceLang();
 
 function buildFields(){
   const t=T[L];
@@ -240,12 +263,12 @@ const api={
     if(LIVE){const{data,error}=await sb.rpc('submit_card',{p});if(error)throw error;return data}
     const all=demoDB.get();const c={...p,id:crypto.randomUUID(),token:crypto.randomUUID()};
     const m=all.find(o=>fits(c,o)&&fits(o,c));all.push(c);demoDB.set(all);
-    return{token:c.token,match:m?{instagram:m.instagram,city:m.me_city,country:m.me_country}:null}},
+    const me={handle:c.handle,platform:c.contact_platform,city:c.me_city,country:c.me_country};return{token:c.token,me,match:m?{handle:m.handle,platform:m.contact_platform,city:m.me_city,country:m.me_country}:null}},
   async check(token){
     if(LIVE){const{data,error}=await sb.rpc('check_card',{p_token:token});if(error)throw error;return data}
     const all=demoDB.get();const c=all.find(o=>o.token===token);if(!c)return{error:'not_found'};
     const m=all.find(o=>o.id!==c.id&&fits(c,o)&&fits(o,c));
-    return{match:m?{instagram:m.instagram,city:m.me_city,country:m.me_country}:null}}
+    return{me:{handle:c.handle,platform:c.contact_platform,city:c.me_city,country:c.me_country},match:m?{handle:m.handle,platform:m.contact_platform,city:m.me_city,country:m.me_country}:null}}
 };
 async function showCount(){try{const n=await api.count();$('#count').innerHTML=n>=25?T[L].count(n):''}catch(e){}}
 
@@ -254,34 +277,71 @@ $('#f').onsubmit=async e=>{
   e.preventDefault();const t=T[L],err=$('#err');err.textContent='';
   const fd=Object.fromEntries(new FormData(e.target));
   const p={lang:L};['me','tw'].forEach(s=>['age','sign','country','city','since','time'].forEach(k=>p[`${s}_${k}`]=(fd[`${s}_${k}`]||'').trim()));
-  p.instagram=$('#instagram').value.trim().replace(/^@/,'');p.pikko_optin=$('#pikko').checked;p.email=$('#email').value.trim();
+  p.handle=$('#handle').value.trim().replace(/^@/,'');p.contact_platform=PLAT;p.pikko_optin=$('#pikko').checked;p.email=$('#email').value.trim();
   if(!p.me_age||!p.tw_age||!p.me_sign||!p.tw_sign||!p.me_city||!p.tw_city)return err.textContent=t.errReq;
   if(+p.me_age<18||+p.tw_age<18||+p.me_age>99||+p.tw_age>99)return err.textContent=t.errAge;
-  if(!/^[A-Za-z0-9._]{1,30}$/.test(p.instagram))return err.textContent=t.errIg;
+  if(!HANDLE_RE[PLAT].test(p.handle))return err.textContent=t.errIg;
   if(!$('#adult').checked)return err.textContent=t.errAdult;
   if(p.pikko_optin&&!/^\S+@\S+\.\S+$/.test(p.email))return err.textContent=t.errEmail;
   const b=$('#go');b.disabled=true;
-  try{const r=await api.submit(p);try{localStorage.fyt_token=r.token}catch(_){ }show(r.token,r.match)}
+  try{const r=await api.submit(p);try{localStorage.fyt_token=r.token}catch(_){ }show(r.token,r.match,r.me)}
   catch(x){console.error(x);err.textContent=t.errNet}finally{b.disabled=false}
 };
-function show(token,match){
+function show(token,match,me){ME=me||ME;MATCH=match;
   const t=T[L];$('#formView').classList.add('hidden');$('#resultView').classList.remove('hidden');scrollTo(0,0);
   $('#found').classList.toggle('hidden',!match);$('#waiting').classList.toggle('hidden',!!match);
-  if(match){$('#igLink').textContent='@'+match.instagram;$('#igLink').href='https://instagram.com/'+encodeURIComponent(match.instagram);
+  if(match){const h=match.handle||match.instagram,pl=match.platform||'instagram';$('#igLink').textContent=PLAT_NAME[pl]+' · @'+h;$('#igLink').href=PLAT_URL[pl](h);makeCard();
     $('#foundWhere').textContent=`${t.from} ${match.city}${match.country?', '+match.country:''}`;}
-  else{$('#myLink').value=location.origin+location.pathname+'?t='+token+'&lang='+L;$('#myLink').dataset.token=token}
+  else{$('#myLink').value=location.origin+location.pathname+'?t='+token;$('#myLink').dataset.token=token}
 }
 $('#copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText($('#myLink').value);$('#copyBtn').textContent=T[L].copied}catch(e){$('#myLink').select()}};
-$('#shareBtn').onclick=async()=>{const url=location.origin+location.pathname+'?lang='+L+'&utm_source=share';const text=T[L].shareText;
+$('#shareBtn').onclick=async()=>{const url=location.origin+location.pathname+'?utm_source=share';const text=T[L].shareText;
   if(navigator.share){try{await navigator.share({title:'Find Your Twin',text,url})}catch(e){}}else{try{await navigator.clipboard.writeText(text+' '+url);$('#shareBtn').textContent=T[L].copied}catch(e){}}};
 $('#checkBtn').onclick=async()=>{const b=$('#checkBtn'),t=T[L];b.textContent=t.checking;
-  try{const r=await api.check($('#myLink').dataset.token);if(r.match)show(null,r.match);else b.textContent=t.stillNo}catch(e){b.textContent=t.errNet}};
+  try{const r=await api.check($('#myLink').dataset.token);if(r.match)show(null,r.match,r.me);else b.textContent=t.stillNo}catch(e){b.textContent=t.errNet}};
 $('#againBtn').onclick=()=>{history.replaceState(null,'',location.pathname);$('#resultView').classList.add('hidden');$('#formView').classList.remove('hidden');$('#f').reset();$('#emailWrap').classList.add('hidden')};
+
+/* ---------- contact platforms ---------- */
+let PLAT='instagram',ME=null,MATCH=null;
+const PLAT_NAME={instagram:'Instagram',tiktok:'TikTok',x:'X'};
+const PLAT_URL={instagram:h=>'https://instagram.com/'+encodeURIComponent(h),tiktok:h=>'https://www.tiktok.com/@'+encodeURIComponent(h),x:h=>'https://x.com/'+encodeURIComponent(h)};
+const HANDLE_RE={instagram:/^[A-Za-z0-9._]{1,30}$/,tiktok:/^[A-Za-z0-9._]{2,24}$/,x:/^[A-Za-z0-9_]{1,15}$/};
+document.querySelectorAll('.plat').forEach(b=>b.onclick=()=>{PLAT=b.dataset.p;document.querySelectorAll('.plat').forEach(x=>x.classList.toggle('on',x===b))});
+
+/* ---------- shareable match card (1080x1920 story) ---------- */
+let CARD_BLOB=null;
+function makeCard(){
+  const t=T[L],c=document.createElement('canvas');c.width=1080;c.height=1920;const g=c.getContext('2d');
+  const bg=g.createLinearGradient(0,0,1080,1920);bg.addColorStop(0,'#3b1a7a');bg.addColorStop(.55,'#120626');bg.addColorStop(1,'#1f3a08');g.fillStyle=bg;g.fillRect(0,0,1080,1920);
+  const glow=(x,y,r,col)=>{const rg=g.createRadialGradient(x,y,0,x,y,r);rg.addColorStop(0,col);rg.addColorStop(1,'transparent');g.fillStyle=rg;g.fillRect(0,0,1080,1920)};
+  glow(200,300,700,'#8b5cf655');glow(950,1500,700,'#c6ff3d33');
+  g.textAlign='center';g.fillStyle='#f4efff';
+  const F=(w,sz)=>`${w} ${sz}px "Chakra Petch", Inter, sans-serif`;
+  g.font=F(700,78);g.fillText(t.cardTop,540,330);g.fillStyle='#c6ff3d';g.font=F(700,116);g.fillText(t.cardTop2,540,460);
+  // two overlapping circles
+  g.globalAlpha=.95;g.fillStyle='#c6ff3d';g.beginPath();g.arc(430,760,170,0,7);g.fill();g.fillStyle='#8b5cf6';g.beginPath();g.arc(650,760,170,0,7);g.fill();g.globalAlpha=1;
+  g.font='150px sans-serif';g.fillText('👯',540,815);
+  const h=(o)=>o?'@'+(o.handle||o.instagram):'@???';
+  const fit=(txt,max,size)=>{let s=size;g.font=F(700,s);while(g.measureText(txt).width>max&&s>40){s-=4;g.font=F(700,s)}};
+  g.fillStyle='#f4efff';fit(h(ME),920,92);g.fillText(h(ME),540,1080);
+  g.fillStyle='#c6ff3d';g.font=F(700,90);g.fillText('×',540,1185);
+  g.fillStyle='#f4efff';fit(h(MATCH),920,92);g.fillText(h(MATCH),540,1290);
+  g.font='600 48px Inter, sans-serif';g.fillStyle='#b6a6dc';
+  const cities=[ME&&ME.city,MATCH&&MATCH.city].filter(Boolean).join('  ✈  ');if(cities)g.fillText(cities,540,1380);
+  // CTA pill
+  g.fillStyle='#c6ff3d';const rr=(x,y,w,hh,r)=>{g.beginPath();g.roundRect?g.roundRect(x,y,w,hh,r):g.rect(x,y,w,hh);g.fill()};rr(140,1500,800,170,85);
+  g.fillStyle='#1b0b3a';g.font=F(700,44);g.fillText(t.cardCta+' 👇',540,1565);g.font=F(700,50);g.fillText('hndrxtech.com/findyourtwin',540,1630);
+  g.fillStyle='#b6a6dc';g.font='600 40px Inter, sans-serif';g.fillText(t.pikkoTitle+' 💜💚',540,1790);
+  c.toBlob(b=>{CARD_BLOB=b;$('#cardPrev').src=URL.createObjectURL(b)},'image/png');
+}
+$('#shareCard').onclick=async()=>{if(!CARD_BLOB)return;const f=new File([CARD_BLOB],'mi-gemelo-musical.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:T[L].shareText+' '+location.origin+location.pathname})}catch(e){}}else $('#dlCard').click()};
+$('#dlCard').onclick=()=>{if(!CARD_BLOB)return;const a=document.createElement('a');a.href=URL.createObjectURL(CARD_BLOB);a.download='mi-gemelo-musical.png';a.click()};
 
 render();
 /* returning with a private link */
 const tok=new URLSearchParams(location.search).get('t');
-if(tok){api.check(tok).then(r=>{if(!r.error)show(tok,r.match)}).catch(()=>{})}
+if(tok){api.check(tok).then(r=>{if(!r.error)show(tok,r.match,r.me)}).catch(()=>{})}
 </script>
 </body>
 </html>
