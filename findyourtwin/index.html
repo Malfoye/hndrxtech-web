@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Find Your Twin · Encuentra a tu gemelo musical</title>
+<meta name="description" content="¿Wrapped te dio un gemelo musical? Pon tu tarjeta y la suya. Si tu gemelo hace lo mismo, se encuentran. / Got an audio twin in Wrapped? Enter both cards — if your twin does too, you meet.">
+<meta property="og:title" content="Find Your Twin 👯 Encuentra a tu gemelo musical">
+<meta property="og:description" content="Wrapped te dio un gemelo pero no cómo saludarlo. Aquí sí.">
+<meta property="og:url" content="https://hndrxtech.com/findyourtwin/">
+<meta name="theme-color" content="#1b0b3a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231b0b3a'/%3E%3Ccircle cx='24' cy='32' r='11' fill='%23c6ff3d'/%3E%3Ccircle cx='40' cy='32' r='11' fill='%238b5cf6' fill-opacity='.9'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120626;--card:#1e0d40;--card2:#2a1458;--line:#3d2275;--violet:#8b5cf6;--lime:#c6ff3d;--txt:#f4efff;--mute:#b6a6dc;--err:#ff6b8a}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.45 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{background:radial-gradient(900px 500px at 15% -10%,#3b1a7a 0,transparent 60%),radial-gradient(700px 500px at 110% 10%,#26420a 0,transparent 55%),var(--bg);min-height:100vh}
+.wrap{max-width:560px;margin:0 auto;padding:20px 18px 60px}
+header{display:flex;justify-content:space-between;align-items:center}
+.brand{font-family:"Chakra Petch";font-weight:700;letter-spacing:.5px;display:flex;align-items:center;gap:8px}
+.dots{display:inline-flex}.dots i{width:16px;height:16px;border-radius:50%;background:var(--lime);display:block}.dots i+i{background:var(--violet);margin-left:-6px;opacity:.9}
+.lang{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:99px;padding:6px 12px;font:600 13px Inter;cursor:pointer}
+h1{font-family:"Chakra Petch";font-size:40px;line-height:1.02;margin:34px 0 12px;letter-spacing:-.5px}
+h1 em{font-style:normal;color:var(--lime)}
+.lead{color:var(--mute);font-size:17px;margin:0 0 18px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0 26px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 10px;text-align:center;font-size:13px;color:var(--mute)}
+.step b{display:block;font-size:22px;margin-bottom:4px}
+.count{font-size:14px;color:var(--mute);margin-bottom:20px}.count b{color:var(--lime)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px}
+.panel h2{font-family:"Chakra Petch";font-size:20px;margin:0 0 2px;display:flex;align-items:center;gap:8px}
+.panel p.hint{margin:0 0 14px;color:var(--mute);font-size:14px}
+.tag{font:700 11px Inter;letter-spacing:.6px;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:var(--lime);color:#1b0b3a}
+.tag.v{background:var(--violet);color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.full{grid-column:1/-1}
+label{display:block;font-size:13px;color:var(--mute);margin-bottom:5px;font-weight:500}
+label small{opacity:.7}
+input,select{width:100%;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:12px;font:16px Inter;appearance:none;-webkit-appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);background-position:calc(100% - 18px) 52%,calc(100% - 13px) 52%;background-size:5px 5px;background-repeat:no-repeat;padding-right:30px}
+input:focus,select:focus{outline:2px solid var(--violet);border-color:transparent}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--txt);margin:10px 0;cursor:pointer}
+.chk a{color:var(--lime)}
+.chk input{width:20px;height:20px;flex:0 0 20px;margin-top:1px;accent-color:var(--lime);appearance:auto;-webkit-appearance:checkbox;padding:0}
+.btn{display:block;width:100%;border:0;border-radius:16px;padding:16px;font:700 18px "Chakra Petch";letter-spacing:.3px;background:var(--lime);color:#1b0b3a;cursor:pointer;text-align:center;text-decoration:none}
+.btn:disabled{opacity:.5}
+.btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line);font-size:16px}
+.err{color:var(--err);font-size:14px;min-height:20px;margin:8px 0}
+.pikko{text-decoration:none;color:inherit;display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,#2a1458,#1e0d40);border:1px solid var(--violet);border-radius:18px;padding:14px;margin-top:14px}
+.pikko .logo{width:46px;height:46px;border-radius:14px;background:var(--violet);display:grid;place-items:center;flex:0 0 46px;font:700 26px "Chakra Petch";color:var(--lime)}
+.pikko p{margin:0;font-size:14px;color:var(--mute)}.pikko b{color:var(--txt)}
+.result{text-align:center;padding:26px 18px}
+.big{font-size:64px;line-height:1;margin:6px 0 10px}
+.result h2{justify-content:center;font-size:26px}
+.ig{display:inline-block;margin:14px 0;font:700 24px "Chakra Petch";color:var(--lime);text-decoration:none}
+.linkbox{display:flex;gap:8px;margin:14px 0}
+.linkbox input{font-size:13px}
+.linkbox button{flex:0 0 auto;width:auto;padding:0 16px;font-size:14px}
+.row{display:grid;gap:10px;margin-top:10px}
+footer{margin-top:28px;color:var(--mute);font-size:12px;text-align:center;line-height:1.7}
+footer a{color:var(--mute)}
+.demo{background:#5a3b00;color:#ffd78a;font-size:12px;text-align:center;padding:6px;border-radius:10px;margin-bottom:12px}
+.hidden{display:none!important}
+dialog{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:18px;max-width:520px;padding:20px;font-size:14px}
+dialog::backdrop{background:#000a}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="demo" class="demo hidden">DEMO MODE — data stays in this browser only (add Supabase keys to go live)</div>
+  <header>
+    <div class="brand"><span class="dots"><i></i><i></i></span> FIND YOUR TWIN</div>
+    <button class="lang" id="langBtn">EN</button>
+  </header>
+
+  <!-- FORM -->
+  <section id="formView">
+    <h1 data-i="h1"></h1>
+    <p class="lead" data-i="lead"></p>
+    <div class="steps">
+      <div class="step"><b>📸</b><span data-i="s1"></span></div>
+      <div class="step"><b>✍️</b><span data-i="s2"></span></div>
+      <div class="step"><b>👯</b><span data-i="s3"></span></div>
+    </div>
+    <div class="count" id="count"></div>
+
+    <form id="f" novalidate>
+      <div class="panel">
+        <h2><span class="tag" data-i="tagTwin"></span><span data-i="twinTitle"></span></h2>
+        <p class="hint" data-i="twinHint"></p>
+        <div class="grid" data-side="tw"></div>
+      </div>
+
+      <div class="panel">
+        <h2><span class="tag v" data-i="tagYou"></span><span data-i="youTitle"></span></h2>
+        <p class="hint" data-i="youHint"></p>
+        <div class="grid" data-side="me"></div>
+      </div>
+
+      <div class="panel">
+        <h2 data-i="contactTitle"></h2>
+        <p class="hint" data-i="contactHint"></p>
+        <label for="instagram">Instagram</label>
+        <input id="instagram" name="instagram" placeholder="@tu.usuario" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+        <label class="chk"><input type="checkbox" id="adult" required><span data-i="adult"></span></label>
+        <label class="chk"><input type="checkbox" id="pikko"><span data-i="pikkoOpt"></span></label>
+        <div id="emailWrap" class="hidden"><label for="email">Email</label><input id="email" type="email" placeholder="tu@email.com" autocomplete="email"></div>
+        <div class="err" id="err"></div>
+        <button class="btn" id="go" data-i="go"></button>
+        <p class="hint" style="margin-top:10px;font-size:12px;color:var(--mute)" data-i="safe"></p>
+      </div>
+    </form>
+  </section>
+
+  <!-- RESULT -->
+  <section id="resultView" class="hidden">
+    <div class="panel result" id="found">
+      <div class="big">👯‍♀️</div>
+      <h2 data-i="foundTitle"></h2>
+      <p class="hint" data-i="foundHint"></p>
+      <a class="ig" id="igLink" target="_blank" rel="noopener"></a>
+      <p class="hint" id="foundWhere"></p>
+    </div>
+    <div class="panel result" id="waiting">
+      <div class="big">⏳</div>
+      <h2 data-i="waitTitle"></h2>
+      <p class="hint" data-i="waitHint"></p>
+      <div class="linkbox"><input id="myLink" readonly><button class="btn" id="copyBtn" data-i="copy"></button></div>
+      <div class="row">
+        <button class="btn" id="shareBtn" data-i="share"></button>
+        <button class="btn ghost" id="checkBtn" data-i="check"></button>
+      </div>
+    </div>
+    <a class="pikko" href="https://pikko.com.mx/?utm_source=findyourtwin" target="_blank" rel="noopener">
+      <div class="logo">p</div>
+      <div><p><b data-i="pikkoTitle"></b></p><p data-i="pikkoText"></p></div>
+    </a>
+    <button class="btn ghost" style="margin-top:14px" id="againBtn" data-i="again"></button>
+  </section>
+
+  <footer>
+    <span data-i="notAff"></span><br>
+    <a href="#" id="privLink" data-i="privacy"></a> · <a href="https://yaenmexico.hndrxtech.com/?utm_source=findyourtwin" target="_blank" rel="noopener">Ya en México</a> · <a href="https://hndrxtech.com/">HNDRX Tech</a>
+  </footer>
+</div>
+
+<dialog id="priv"><div id="privText"></div><button class="btn" style="margin-top:14px" onclick="this.closest('dialog').close()">OK</button></dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* ====== CONFIG: paste your Supabase project values here ====== */
+const SUPABASE_URL = "";
+const SUPABASE_ANON_KEY = "";
+/* ============================================================== */
+
+const T = {
+ es:{h1:'Wrapped te dio un <em>gemelo musical</em>. Encuéntralo.',lead:'Pon lo que dice tu tarjeta de gemelo y tus propios datos. Si tu gemelo hace lo mismo, los conectamos.',
+  s1:'Abre tu tarjeta de gemelo',s2:'Llena su info y la tuya',s3:'Si coinciden, ¡match!',
+  count:n=>`<b>${n.toLocaleString('es-MX')}</b> personas buscando a su gemelo`,
+  tagTwin:'1',twinTitle:'Tu gemelo',twinHint:'Copia lo que muestra tu tarjeta de gemelo en Wrapped.',
+  tagYou:'2',youTitle:'Tú',youHint:'Tus datos reales, tal como le aparecen a tu gemelo.',
+  age:'Edad',sign:'Signo',country:'País',city:'Ciudad',since:'En Spotify desde',time:'Hora en que más escucha',timeMe:'Hora en que más escuchas',opt:'(opcional)',
+  times:['Mañana','Tarde','Noche','Madrugada'],choose:'Elige…',
+  contactTitle:'¿Cómo te encuentra?',contactHint:'Solo tu gemelo verá tu Instagram, y solo si sus tarjetas coinciden.',
+  adult:'Tengo 18 años o más y acepto el <a href="#" class="pl">aviso de privacidad</a>.',
+  pikkoOpt:'Quiero acceso anticipado a <b>Pikko</b>, la nueva app de compras en vivo de México 🇲🇽 (opcional)',
+  go:'Buscar a mi gemelo 👯',safe:'Sin nombres ni datos de Spotify. No pedimos contraseñas.',
+  errReq:'Llena edad, signo y ciudad de los dos.',errAge:'Solo mayores de 18.',errIg:'Pon tu Instagram.',errAdult:'Confirma que tienes 18+ y aceptas el aviso.',errEmail:'Pon tu email para la lista de Pikko.',errNet:'Algo falló. Intenta de nuevo.',
+  foundTitle:'¡Encontramos a tu gemelo!',foundHint:'Escríbele, ya sabe que lo estás buscando:',from:'Desde',
+  waitTitle:'Tu gemelo aún no llega',waitHint:'Guarda este link para revisar después. Compártelo para que tu gemelo encuentre la página.',
+  copy:'Copiar',copied:'¡Listo!',share:'Compartir para encontrarlo 📲',check:'Revisar otra vez',checking:'Revisando…',stillNo:'Aún no… ¡compártelo más!',
+  shareText:'Spotify me dio un gemelo musical y lo estoy buscando 👯 Si tú también tienes uno, pon tu tarjeta aquí:',
+  pikkoTitle:'Hecho por Pikko',pikkoText:'Compra y vende en vivo en México. Muy pronto →',again:'Llenar otra tarjeta',
+  notAff:'No afiliado con Spotify. Proyecto independiente de HNDRX Tech.',privacy:'Aviso de privacidad',
+  priv:`<h3>Aviso de privacidad</h3><p><b>Responsable:</b> HNDRX Tech (info@hndrxtech.com).</p><p><b>Datos:</b> edad, signo, ciudad, país, año en Spotify y hora de escucha (tuyos y los que muestra tu tarjeta de gemelo), tu usuario de Instagram y, si lo eliges, tu email.</p><p><b>Para qué:</b> encontrar a la persona cuya tarjeta coincide con la tuya y mostrarle tu Instagram solo a ella. El email (opcional y por separado) solo se usa para avisarte de Pikko; puedes darte de baja cuando quieras.</p><p><b>No</b> vendemos tus datos. Para borrar tus datos o ejercer tus derechos ARCO escribe a info@hndrxtech.com.</p>`},
+ en:{h1:'Wrapped gave you an <em>audio twin</em>. Go find them.',lead:'Enter what your twin card says plus your own stats. If your twin does the same, we connect you.',
+  s1:'Open your twin card',s2:'Enter theirs + yours',s3:'If both match, it’s a match!',
+  count:n=>`<b>${n.toLocaleString('en-US')}</b> people looking for their twin`,
+  tagTwin:'1',twinTitle:'Your twin',twinHint:'Copy what your Wrapped twin card shows.',
+  tagYou:'2',youTitle:'You',youHint:'Your real stats — what your twin’s card shows about you.',
+  age:'Age',sign:'Star sign',country:'Country',city:'City',since:'On Spotify since',time:'Usual listening time',timeMe:'Your usual listening time',opt:'(optional)',
+  times:['Morning','Afternoon','Evening','Late night'],choose:'Choose…',
+  contactTitle:'How do they reach you?',contactHint:'Only your twin sees your Instagram, and only if both cards match.',
+  adult:'I’m 18 or older and accept the <a href="#" class="pl">privacy notice</a>.',
+  pikkoOpt:'Give me early access to <b>Pikko</b>, Mexico’s new live shopping app 🇲🇽 (optional)',
+  go:'Find my twin 👯',safe:'No names, no Spotify login, no passwords.',
+  errReq:'Fill in age, sign and city for both.',errAge:'18+ only.',errIg:'Add your Instagram.',errAdult:'Confirm you’re 18+ and accept the notice.',errEmail:'Add your email for the Pikko list.',errNet:'Something went wrong. Try again.',
+  foundTitle:'We found your twin!',foundHint:'Say hi — they’re looking for you too:',from:'From',
+  waitTitle:'Your twin isn’t here yet',waitHint:'Save this link to check back. Share it so your twin finds this page.',
+  copy:'Copy',copied:'Copied!',share:'Share to find them 📲',check:'Check again',checking:'Checking…',stillNo:'Not yet… share it more!',
+  shareText:'Spotify gave me an audio twin and I’m trying to find them 👯 Got one too? Drop your card here:',
+  pikkoTitle:'Made by Pikko',pikkoText:'Live shopping for Mexico. Coming soon →',again:'Enter another card',
+  notAff:'Not affiliated with Spotify. An independent project by HNDRX Tech.',privacy:'Privacy notice',
+  priv:`<h3>Privacy notice</h3><p><b>Controller:</b> HNDRX Tech (info@hndrxtech.com).</p><p><b>Data:</b> age, star sign, city, country, Spotify join year and listening time (yours and your twin card’s), your Instagram handle and, if you choose, your email.</p><p><b>Purpose:</b> to find the person whose card matches yours and show your Instagram to them only. Email (optional, separate) is only used for Pikko news; unsubscribe any time.</p><p>We <b>don’t</b> sell your data. To delete it, email info@hndrxtech.com.</p>`}
+};
+const SIGNS={es:['Aries','Tauro','Géminis','Cáncer','Leo','Virgo','Libra','Escorpio','Sagitario','Capricornio','Acuario','Piscis'],en:['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces']};
+const TIMES=['morning','afternoon','evening','night'];
+const $=s=>document.querySelector(s);
+let L=(new URLSearchParams(location.search).get('lang'))||((navigator.language||'es').toLowerCase().startsWith('es')?'es':'en');
+
+function buildFields(){
+  const t=T[L];
+  document.querySelectorAll('[data-side]').forEach(g=>{
+    const s=g.dataset.side, keep={};
+    g.querySelectorAll('input,select').forEach(el=>keep[el.name]=el.value);
+    const yrs=[];for(let y=2026;y>=2008;y--)yrs.push(y);
+    g.innerHTML=`
+      <div><label>${t.age}</label><input name="${s}_age" type="number" inputmode="numeric" min="18" max="99" placeholder="25"></div>
+      <div><label>${t.sign}</label><select name="${s}_sign"><option value="">${t.choose}</option>${SIGNS[L].map((n,i)=>`<option value="${SIGNS.en[i]}">${n}</option>`).join('')}</select></div>
+      <div><label>${t.city}</label><input name="${s}_city" placeholder="${s==='me'?'Monterrey':'Buenos Aires'}" autocomplete="off"></div>
+      <div><label>${t.country} <small>${t.opt}</small></label><input name="${s}_country" placeholder="${s==='me'?'México':'Argentina'}" autocomplete="off"></div>
+      <div><label>${t.since} <small>${t.opt}</small></label><select name="${s}_since"><option value="">—</option>${yrs.map(y=>`<option>${y}</option>`).join('')}</select></div>
+      <div><label>${s==='me'?t.timeMe:t.time} <small>${t.opt}</small></label><select name="${s}_time"><option value="">—</option>${TIMES.map((v,i)=>`<option value="${v}">${t.times[i]}</option>`).join('')}</select></div>`;
+    g.querySelectorAll('input,select').forEach(el=>{if(keep[el.name])el.value=keep[el.name]});
+  });
+}
+function render(){
+  const t=T[L];document.documentElement.lang=L;$('#langBtn').textContent=L==='es'?'EN':'ES';
+  document.querySelectorAll('[data-i]').forEach(el=>{const v=t[el.dataset.i];if(typeof v==='string')el.innerHTML=v});
+  $('#privText').innerHTML=t.priv;buildFields();showCount();
+  document.querySelectorAll('.pl').forEach(a=>a.onclick=e=>{e.preventDefault();$('#priv').showModal()});
+}
+$('#langBtn').onclick=()=>{L=L==='es'?'en':'es';render()};
+$('#privLink').onclick=e=>{e.preventDefault();$('#priv').showModal()};
+$('#pikko').onchange=e=>$('#emailWrap').classList.toggle('hidden',!e.target.checked);
+
+/* ---------- backend: Supabase, or a local demo ---------- */
+const LIVE=!!(SUPABASE_URL&&SUPABASE_ANON_KEY);
+const sb=LIVE?supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
+if(!LIVE)$('#demo').classList.remove('hidden');
+const norm=s=>(s||'').toString().normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+const soft=(a,b)=>!norm(a)||!norm(b)||norm(a)===norm(b);
+const fits=(x,y)=>+x.tw_age===+y.me_age&&norm(x.tw_sign)===norm(y.me_sign)&&norm(x.tw_city)===norm(y.me_city)&&soft(x.tw_country,y.me_country)&&soft(x.tw_since,y.me_since)&&soft(x.tw_time,y.me_time);
+const demoDB={get(){try{return JSON.parse(localStorage.fyt||'[]')}catch(e){return window._fyt||[]}},set(a){try{localStorage.fyt=JSON.stringify(a)}catch(e){window._fyt=a}}};
+const api={
+  async count(){if(LIVE){const{data}=await sb.rpc('card_count');return data||0}return demoDB.get().length},
+  async submit(p){
+    if(LIVE){const{data,error}=await sb.rpc('submit_card',{p});if(error)throw error;return data}
+    const all=demoDB.get();const c={...p,id:crypto.randomUUID(),token:crypto.randomUUID()};
+    const m=all.find(o=>fits(c,o)&&fits(o,c));all.push(c);demoDB.set(all);
+    return{token:c.token,match:m?{instagram:m.instagram,city:m.me_city,country:m.me_country}:null}},
+  async check(token){
+    if(LIVE){const{data,error}=await sb.rpc('check_card',{p_token:token});if(error)throw error;return data}
+    const all=demoDB.get();const c=all.find(o=>o.token===token);if(!c)return{error:'not_found'};
+    const m=all.find(o=>o.id!==c.id&&fits(c,o)&&fits(o,c));
+    return{match:m?{instagram:m.instagram,city:m.me_city,country:m.me_country}:null}}
+};
+async function showCount(){try{const n=await api.count();$('#count').innerHTML=n>=25?T[L].count(n):''}catch(e){}}
+
+/* ---------- submit ---------- */
+$('#f').onsubmit=async e=>{
+  e.preventDefault();const t=T[L],err=$('#err');err.textContent='';
+  const fd=Object.fromEntries(new FormData(e.target));
+  const p={lang:L};['me','tw'].forEach(s=>['age','sign','country','city','since','time'].forEach(k=>p[`${s}_${k}`]=(fd[`${s}_${k}`]||'').trim()));
+  p.instagram=$('#instagram').value.trim().replace(/^@/,'');p.pikko_optin=$('#pikko').checked;p.email=$('#email').value.trim();
+  if(!p.me_age||!p.tw_age||!p.me_sign||!p.tw_sign||!p.me_city||!p.tw_city)return err.textContent=t.errReq;
+  if(+p.me_age<18||+p.tw_age<18||+p.me_age>99||+p.tw_age>99)return err.textContent=t.errAge;
+  if(!/^[A-Za-z0-9._]{1,30}$/.test(p.instagram))return err.textContent=t.errIg;
+  if(!$('#adult').checked)return err.textContent=t.errAdult;
+  if(p.pikko_optin&&!/^\S+@\S+\.\S+$/.test(p.email))return err.textContent=t.errEmail;
+  const b=$('#go');b.disabled=true;
+  try{const r=await api.submit(p);try{localStorage.fyt_token=r.token}catch(_){ }show(r.token,r.match)}
+  catch(x){console.error(x);err.textContent=t.errNet}finally{b.disabled=false}
+};
+function show(token,match){
+  const t=T[L];$('#formView').classList.add('hidden');$('#resultView').classList.remove('hidden');scrollTo(0,0);
+  $('#found').classList.toggle('hidden',!match);$('#waiting').classList.toggle('hidden',!!match);
+  if(match){$('#igLink').textContent='@'+match.instagram;$('#igLink').href='https://instagram.com/'+encodeURIComponent(match.instagram);
+    $('#foundWhere').textContent=`${t.from} ${match.city}${match.country?', '+match.country:''}`;}
+  else{$('#myLink').value=location.origin+location.pathname+'?t='+token+'&lang='+L;$('#myLink').dataset.token=token}
+}
+$('#copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText($('#myLink').value);$('#copyBtn').textContent=T[L].copied}catch(e){$('#myLink').select()}};
+$('#shareBtn').onclick=async()=>{const url=location.origin+location.pathname+'?lang='+L+'&utm_source=share';const text=T[L].shareText;
+  if(navigator.share){try{await navigator.share({title:'Find Your Twin',text,url})}catch(e){}}else{try{await navigator.clipboard.writeText(text+' '+url);$('#shareBtn').textContent=T[L].copied}catch(e){}}};
+$('#checkBtn').onclick=async()=>{const b=$('#checkBtn'),t=T[L];b.textContent=t.checking;
+  try{const r=await api.check($('#myLink').dataset.token);if(r.match)show(null,r.match);else b.textContent=t.stillNo}catch(e){b.textContent=t.errNet}};
+$('#againBtn').onclick=()=>{history.replaceState(null,'',location.pathname);$('#resultView').classList.add('hidden');$('#formView').classList.remove('hidden');$('#f').reset();$('#emailWrap').classList.add('hidden')};
+
+render();
+/* returning with a private link */
+const tok=new URLSearchParams(location.search).get('t');
+if(tok){api.check(tok).then(r=>{if(!r.error)show(tok,r.match)}).catch(()=>{})}
+</script>
+</body>
+</html>
