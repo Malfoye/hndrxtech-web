@@ -103,7 +103,7 @@ dialog::backdrop{background:#000a}
 </head>
 <body>
 <div class="topbar">
-  <a class="tb pk" href="https://pikko.com.mx/?utm_source=findyourtwin" target="_blank" rel="noopener"><img src="pikko-logo.svg" alt="Pikko"><span>Powered by <b>pikko.com.mx</b></span></a>
+  <a class="tb pk" data-track="pikko" data-place="top" href="https://pikko.com.mx/?utm_source=findyourtwin&amp;utm_content=top" target="_blank" rel="noopener"><img src="pikko-logo.svg" alt="Pikko"><span>Powered by <b>pikko.com.mx</b></span></a>
 </div>
 <div class="wrap">
   <div id="demo" class="demo hidden">DEMO MODE — data stays in this browser only (add Supabase keys to go live)</div>
@@ -174,7 +174,7 @@ dialog::backdrop{background:#000a}
         <button class="btn ghost" id="checkBtn" data-i="check"></button>
       </div>
     </div>
-    <a class="pikko" href="https://pikko.com.mx/?utm_source=findyourtwin" target="_blank" rel="noopener">
+    <a class="pikko" data-track="pikko" data-place="result" href="https://pikko.com.mx/?utm_source=findyourtwin&amp;utm_content=result" target="_blank" rel="noopener">
       <img class="logo" src="pikko-logo.svg" alt="Pikko">
       <div><p><b data-i="pikkoTitle"></b></p><p data-i="pikkoText"></p></div>
     </a>
@@ -202,8 +202,8 @@ const T = {
   count:n=>`<b>${n.toLocaleString('es-MX')}</b> personas buscando a su gemelo`,
   tagTwin:'1',twinTitle:'Tu gemelo',shotBtn:'Sube la captura de tu tarjeta de gemelo',shotSub:'La leemos y llenamos esto por ti (opcional)',shotReading:'Leyendo tu captura…',shotOk:n=>`Llenamos ${n} dato${n>1?'s':''}. Revisa que esté bien y completa lo que falte.`,shotBad:'No pudimos leer la captura. Llénalo a mano, es rápido.',twinHint:'Copia lo que muestra tu tarjeta de gemelo en Wrapped.',
   tagYou:'2',youTitle:'Tú',youHint:'Tus datos reales. La edad es tu edad de verdad (no tu “edad musical” de Wrapped). Si no sabes desde cuándo usas Spotify o a qué hora escuchas más, elige “No sé”.',ageMe:'Tu edad real',cityPhMe:'Escribe tu ciudad…',cityPhTw:'Escribe su ciudad…',dunno:'No sé',pickCity:'Elige la ciudad de la lista.',noCity:'No encontramos esa ciudad. Prueba con la ciudad grande más cercana.',
-  age:'Edad',sign:'Signo',country:'País',city:'Ciudad',since:'En Spotify desde',time:'Hora en que más escucha',timeMe:'Hora en que más escuchas',opt:'(opcional)',
-  times:['Mañana','Tarde','Noche','Madrugada'],choose:'Elige…',
+  age:'Edad',sign:'Signo',country:'País',city:'Ciudad',since:'En Spotify desde',time:'Suele escuchar',timeMe:'Sueles escuchar',opt:'(opcional)',
+  times:['Muy temprano','Mañana','Tarde','Al anochecer','Noche','Madrugada'],months:['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'],month:'Mes',year:'Año',joined:'Se unió a Spotify',joinedMe:'Te uniste a Spotify',cityTw:'Ciudad (“cerca de…”)',cityMe:'Tu ciudad (o la grande más cercana)',choose:'Elige…',
   contactTitle:'¿Cómo te encuentra?',contactHint:'Elige dónde te escribe. Solo tu gemelo lo verá, y solo si sus tarjetas coinciden.',
   adult:'Tengo 18 años o más y acepto el <a href="#" class="pl">aviso de privacidad</a>.',
   pikkoOpt:'También quiero acceso anticipado a <b>Pikko</b>, la nueva app de compras en vivo de México (opcional)',emailLbl:'Tu email — te avisamos cuando llegue tu gemelo',
@@ -221,8 +221,8 @@ const T = {
   count:n=>`<b>${n.toLocaleString('en-US')}</b> people looking for their twin`,
   tagTwin:'1',twinTitle:'Your twin',shotBtn:'Upload a screenshot of your twin card',shotSub:'We’ll read it and fill this in for you (optional)',shotReading:'Reading your screenshot…',shotOk:n=>`We filled in ${n} field${n>1?'s':''}. Check it’s right and finish the rest.`,shotBad:'We couldn’t read that screenshot. Fill it in by hand — it’s quick.',twinHint:'Copy what your Wrapped twin card shows.',
   tagYou:'2',youTitle:'You',youHint:'Your real info. Age is your actual age (not your Wrapped “listening age”). If you don’t know when you joined Spotify or when you listen most, pick “Don’t know”.',ageMe:'Your real age',cityPhMe:'Type your city…',cityPhTw:'Type their city…',dunno:'Don’t know',pickCity:'Pick the city from the list.',noCity:'We couldn’t find that city. Try the nearest big city.',
-  age:'Age',sign:'Star sign',country:'Country',city:'City',since:'On Spotify since',time:'Usual listening time',timeMe:'Your usual listening time',opt:'(optional)',
-  times:['Morning','Afternoon','Evening','Late night'],choose:'Choose…',
+  age:'Age',sign:'Star sign',country:'Country',city:'City',since:'On Spotify since',time:'Usually listens',timeMe:'You usually listen',opt:'(optional)',
+  times:['Early morning','Morning','Afternoon','Early evening','Evening','Late night'],months:['January','February','March','April','May','June','July','August','September','October','November','December'],month:'Month',year:'Year',joined:'Joined Spotify',joinedMe:'You joined Spotify',cityTw:'City (“close to…”)',cityMe:'Your city (or nearest big city)',choose:'Choose…',
   contactTitle:'How do they reach you?',contactHint:'Pick where they can message you. Only your twin sees it, and only if both cards match.',
   adult:'I’m 18 or older and accept the <a href="#" class="pl">privacy notice</a>.',
   pikkoOpt:'Also give me early access to <b>Pikko</b>, Mexico’s new live shopping app (optional)',emailLbl:'Your email — we’ll tell you when your twin shows up',
@@ -237,7 +237,7 @@ const T = {
   priv:`<h3>Privacy notice</h3><p><b>Controller:</b> HNDRX Tech (info@hndrxtech.com).</p><p><b>Data:</b> age, star sign, city, country, Spotify join year and listening time (yours and your twin card’s), your Instagram, TikTok or X handle and your email.</p><p><b>Purpose:</b> to find the person whose card matches yours and show that handle to them only. Your email is used to tell you when your twin shows up. Only if you tick the Pikko box do we also use it for Pikko news; unsubscribe any time.</p><p>We <b>don’t</b> sell your data. To delete it, email info@hndrxtech.com.</p>`}
 };
 const SIGNS={es:['Aries','Tauro','Géminis','Cáncer','Leo','Virgo','Libra','Escorpio','Sagitario','Capricornio','Acuario','Piscis'],en:['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces']};
-const TIMES=['morning','afternoon','evening','night'];
+const TIMES=['early_morning','morning','afternoon','early_evening','evening','late_night'];
 const $=s=>document.querySelector(s);
 // Language follows the device: first preferred language that is Spanish or English wins; anything else -> English.
 function deviceLang(){const ls=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en']);
@@ -253,9 +253,10 @@ function buildFields(){
     g.innerHTML=`
       <div><label>${s==='me'?t.ageMe:t.age}</label><input name="${s}_age" type="number" inputmode="numeric" min="18" max="99" placeholder="25"></div>
       <div><label>${t.sign}</label><select name="${s}_sign"><option value="">${t.choose}</option>${SIGNS[L].map((n,i)=>`<option value="${SIGNS.en[i]}">${n}</option>`).join('')}</select></div>
-      <div class="full cityw"><label>${t.city}</label><input name="${s}_city" data-city="${s}" placeholder="${s==='me'?t.cityPhMe:t.cityPhTw}" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"><input type="hidden" name="${s}_city_id"><input type="hidden" name="${s}_country"><div class="sugg hidden"></div></div>
-      <div><label>${t.since}</label><select name="${s}_since"><option value="">${t.choose}</option>${s==='me'?`<option value="unknown">${t.dunno}</option>`:''}${yrs.map(y=>`<option>${y}</option>`).join('')}</select></div>
-      <div><label>${s==='me'?t.timeMe:t.time}</label><select name="${s}_time"><option value="">${t.choose}</option>${s==='me'?`<option value="unknown">${t.dunno}</option>`:''}${TIMES.map((v,i)=>`<option value="${v}">${t.times[i]}</option>`).join('')}</select></div>`;
+      <div class="full cityw"><label>${s==='me'?t.cityMe:t.cityTw}</label><input name="${s}_city" data-city="${s}" placeholder="${s==='me'?t.cityPhMe:t.cityPhTw}" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"><input type="hidden" name="${s}_city_id"><input type="hidden" name="${s}_country"><input type="hidden" name="${s}_lat"><input type="hidden" name="${s}_lon"><div class="sugg hidden"></div></div>
+      <div class="full"><label>${s==='me'?t.timeMe:t.time}</label><select name="${s}_time"><option value="">${t.choose}</option>${s==='me'?`<option value="unknown">${t.dunno}</option>`:''}${TIMES.map((v,i)=>`<option value="${v}">${t.times[i]}</option>`).join('')}</select></div>
+      <div><label>${s==='me'?t.joinedMe:t.joined} · ${t.month}</label><select name="${s}_month"><option value="">${t.choose}</option>${s==='me'?`<option value="unknown">${t.dunno}</option>`:''}${t.months.map((m,i)=>`<option value="${i+1}">${m}</option>`).join('')}</select></div>
+      <div><label>${t.year}</label><select name="${s}_since"><option value="">${t.choose}</option>${s==='me'?`<option value="unknown">${t.dunno}</option>`:''}${yrs.map(y=>`<option>${y}</option>`).join('')}</select></div>`;
     g.querySelectorAll('input,select').forEach(el=>{if(keep[el.name])el.value=keep[el.name]});
   });
   bindCities();
@@ -275,8 +276,9 @@ const sb=LIVE?supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
 if(!LIVE)$('#demo').classList.remove('hidden');
 const norm=s=>(s||'').toString().normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
 const soft=(a,b)=>!norm(a)||!norm(b)||norm(a)===norm(b);
-const fits=(x,y)=>+x.tw_age===+y.me_age&&norm(x.tw_sign)===norm(y.me_sign)&&(x.tw_city_id&&y.me_city_id?+x.tw_city_id===+y.me_city_id:norm(x.tw_city)===norm(y.me_city))&&soft(x.tw_country,y.me_country)&&soft(x.tw_since,y.me_since)&&soft(x.tw_time,y.me_time);
+const fits=(x,y)=>+x.tw_age===+y.me_age&&norm(x.tw_sign)===norm(y.me_sign)&&(x.tw_city_id&&y.me_city_id?+x.tw_city_id===+y.me_city_id:norm(x.tw_city)===norm(y.me_city))&&soft(x.tw_country,y.me_country)&&soft(x.tw_since,y.me_since)&&soft(x.tw_month,y.me_month)&&soft(x.tw_time,y.me_time);
 const demoDB={get(){try{return JSON.parse(localStorage.fyt||'[]')}catch(e){return window._fyt||[]}},set(a){try{localStorage.fyt=JSON.stringify(a)}catch(e){window._fyt=a}}};
+const track=(target,place)=>{try{if(LIVE)fetch(SUPABASE_URL+'/rest/v1/rpc/log_click',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:SUPABASE_ANON_KEY},body:JSON.stringify({p_target:target,p_place:place||null,p_lang:L})})}catch(e){}};
 const notify=(token,kind)=>{if(LIVE&&token)fetch(SUPABASE_URL+'/functions/v1/notify-match',{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPABASE_ANON_KEY},body:JSON.stringify({token,kind})}).catch(()=>{})};
 const api={
   async count(){if(LIVE){const{data}=await sb.rpc('card_count');return data||0}return demoDB.get().length},
@@ -297,13 +299,13 @@ async function showCount(){try{const n=await api.count();$('#count').innerHTML=n
 $('#f').onsubmit=async e=>{
   e.preventDefault();const t=T[L],err=$('#err');err.textContent='';
   const fd=Object.fromEntries(new FormData(e.target));
-  const p={lang:L};['me','tw'].forEach(s=>['age','sign','country','city','city_id','since','time'].forEach(k=>p[`${s}_${k}`]=(fd[`${s}_${k}`]||'').trim()));
+  const p={lang:L};['me','tw'].forEach(s=>['age','sign','country','city','city_id','lat','lon','since','month','time'].forEach(k=>p[`${s}_${k}`]=(fd[`${s}_${k}`]||'').trim()));
   p.handle=$('#handle').value.trim().replace(/^@/,'');p.contact_platform=PLAT;p.pikko_optin=$('#pikko').checked;p.email=$('#email').value.trim();
   ['me','tw'].forEach(x=>{const ci=document.querySelector(`[name=${x}_city]`);if(ci.value.trim()&&!p[`${x}_city_id`])ci.classList.add('miss')});
   document.querySelectorAll('[data-side] input:not([type=hidden]),[data-side] select').forEach(el=>{if(!el.value.trim())el.classList.add('miss')});
   if(['me','tw'].some(x=>document.querySelector(`[name=${x}_city]`).value.trim()&&!p[`${x}_city_id`])){const m=document.querySelector('.miss');m&&m.scrollIntoView({behavior:'smooth',block:'center'});return err.textContent=t.pickCity;}
-  if(['me','tw'].some(x=>['age','sign','city','since','time'].some(k=>!p[`${x}_${k}`]))){const m=document.querySelector('.miss');m&&m.scrollIntoView({behavior:'smooth',block:'center'});return err.textContent=t.errReq;}
-  ['me_since','me_time'].forEach(k=>{if(p[k]==='unknown')p[k]=''});
+  if(['me','tw'].some(x=>['age','sign','city','since','month','time'].some(k=>!p[`${x}_${k}`]))){const m=document.querySelector('.miss');m&&m.scrollIntoView({behavior:'smooth',block:'center'});return err.textContent=t.errReq;}
+  ['me_since','me_month','me_time'].forEach(k=>{if(p[k]==='unknown')p[k]=''});
   ['me','tw'].forEach(x=>{p[`${x}_city`]=p[`${x}_city`].replace(/,[^,]*$/,'').trim()});
   if(+p.me_age<18||+p.tw_age<18||+p.me_age>99||+p.tw_age>99)return err.textContent=t.errAge;
   if(!HANDLE_RE[PLAT].test(p.handle))return err.textContent=t.errIg;
@@ -367,7 +369,7 @@ $('#dlCard').onclick=()=>{if(!CARD_BLOB)return;const a=document.createElement('a
 
 /* ---------- city picker (GeoNames, every city 15k+ people, all spellings) ---------- */
 let CITIES=null,CITY_P=null;
-function loadCities(){if(!CITY_P)CITY_P=fetch('cities.json').then(r=>r.json()).then(d=>CITIES=d.map(c=>({id:c[0],name:c[1],cc:c[2],adm:c[3],keys:' '+c[4]}))).catch(()=>{CITY_P=null});return CITY_P}
+function loadCities(){if(!CITY_P)CITY_P=fetch('cities.json').then(r=>r.json()).then(d=>CITIES=d.map(c=>({id:c[0],name:c[1],cc:c[2],adm:c[3],keys:' '+c[4],lat:c[5],lon:c[6]}))).catch(()=>{CITY_P=null});return CITY_P}
 const DN=()=>{try{return new Intl.DisplayNames([L],{type:'region'})}catch(e){return{of:c=>c}}};
 function searchCities(q){q=norm(q);if(q.length<2||!CITIES)return[];const out=[];for(const c of CITIES){if(c.keys.includes(' '+q)){out.push(c);if(out.length>=6)break}}return out}
 function bindCities(){
@@ -376,14 +378,14 @@ function bindCities(){
     if(idEl.value)inp.classList.add('picked');
     const close=()=>box.classList.add('hidden');
     const show=async()=>{
-      idEl.value='';ccEl.value='';inp.classList.remove('picked');
+      idEl.value='';ccEl.value='';inp.parentNode.querySelector(`[name=${s}_lat]`).value='';inp.parentNode.querySelector(`[name=${s}_lon]`).value='';inp.classList.remove('picked');
       const q=inp.value;if(norm(q).length<2)return close();
       if(!CITIES)await loadCities();
       const res=searchCities(q),dn=DN();
       box.innerHTML=res.length?res.map(c=>`<button type="button" data-id="${c.id}">${c.name}<small>${[c.adm,dn.of(c.cc)].filter(Boolean).join(', ')}</small></button>`).join(''):`<div class="none">${T[L].noCity}</div>`;
       box.classList.remove('hidden');
       box.querySelectorAll('button').forEach(b=>b.onpointerdown=e=>{e.preventDefault();const c=res.find(x=>x.id==b.dataset.id);
-        inp.value=c.name+', '+dn.of(c.cc);idEl.value=c.id;ccEl.value=c.cc;inp.classList.add('picked');inp.classList.remove('miss');close();inp.blur()});
+        inp.value=c.name+', '+dn.of(c.cc);idEl.value=c.id;ccEl.value=c.cc;inp.parentNode.querySelector(`[name=${s}_lat]`).value=c.lat;inp.parentNode.querySelector(`[name=${s}_lon]`).value=c.lon;inp.classList.add('picked');inp.classList.remove('miss');close();inp.blur()});
     };
     inp.oninput=show;inp.onfocus=()=>{loadCities();if(inp.value&&!idEl.value)show()};
     inp.onblur=()=>setTimeout(close,150);
@@ -406,24 +408,29 @@ function parseCard(raw){
   const txt=raw.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),out={};
   const words=txt.split(/[^a-z0-9]+/).filter(Boolean);
   for(const [w,v] of SIGN_WORDS)if(words.includes(w)){out.sign=v;break}
-  let m=txt.match(/\b(1[89]|[2-9]\d)\s*(anos|ano|years|yrs|y\/o)\b/)||txt.match(/\b(edad|age)\D{0,8}(1[89]|[2-9]\d)\b/);
+  let m=txt.match(/\b(1[89]|[2-9]\d)\s*(anos|ano|years|yrs|y\/o)\b/)||txt.match(/\b(edad|age)\D{0,30}(1[89]|[2-9]\d)\b/);
   if(m)out.age=m[2]&&/\d/.test(m[2])?m[2]:m[1];
   else{const n=(txt.match(/(?<!\d)(1[89]|[2-9]\d)(?!\d)/g)||[]);if(n.length)out.age=n[0]}
   const y=(txt.match(/\b20(0[6-9]|1\d|2[0-6])\b/)||[])[0];if(y)out.since=y;
-  if(/madrugada|late night|after midnight/.test(txt))out.time='night';
+  if(/early evening|al anochecer|atardecer|primeras horas de la noche/.test(txt))out.time='early_evening';
+  else if(/early morning|muy temprano|temprano en la manana|primeras horas de la manana/.test(txt))out.time='early_morning';
+  else if(/madrugada|late night|late at night|after midnight/.test(txt))out.time='late_night';
   else if(/\bnoche\b|\bnight\b|\bevening\b/.test(txt))out.time='evening';
-  else if(/\btarde\b|afternoon/.test(txt))out.time='afternoon';
+  else if(/\btarde\b|afternoon|midday|mediodia/.test(txt))out.time='afternoon';
   else if(/\bmanana\b|morning/.test(txt))out.time='morning';
-  if(CITIES){const map=cityKeyMap(),skip=new Set(SIGN_WORDS.map(x=>x[0]).concat(['spotify','wrapped','twin','gemelo','audio','desde','since','anos','years']));let best=null;
+  const MON=[['jan','ene'],['feb','feb'],['mar','mar'],['apr','abr'],['may','may'],['jun','jun'],['jul','jul'],['aug','ago'],['sep','sep'],['oct','oct'],['nov','nov'],['dec','dic']];
+  const mm=txt.match(/\b(january|february|march|april|may|june|july|august|september|october|november|december|enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre)\b(?:\s+de)?\s*(?:20\d\d)?/);
+  if(mm){const w=mm[1].slice(0,3);const i=MON.findIndex(x=>x.includes(w)||(w==='set'&&x[0]==='sep'));if(i>=0)out.month=String(i+1)}
+  if(CITIES){const map=cityKeyMap(),skip=new Set(SIGN_WORDS.map(x=>x[0]).concat(['spotify','wrapped','twin','gemelo','audio','desde','since','anos','years','close','cerca','brazil','brasil','mexico','usually','listens','joined','evening','early','october','share','story','next','your','sign','star']));let best=null;
     for(let i=0;i<words.length;i++)for(let n=3;n>=1;n--){if(i+n>words.length)continue;const k=words.slice(i,i+n).join('');if(k.length<4||(n===1&&skip.has(k)))continue;const c=map.get(k);
       if(c&&(!best||k.length>best.len))best={c,len:k.length}}
     if(best)out.city=best.c}
   return out}
 function fillTwin(f){
   let n=0;const set=(name,v)=>{const el=document.querySelector(`[name=${name}]`);if(el&&v){el.value=v;el.classList.add('filled');el.classList.remove('miss');n++}};
-  set('tw_age',f.age);set('tw_sign',f.sign);set('tw_since',f.since);set('tw_time',f.time);
+  set('tw_age',f.age);set('tw_sign',f.sign);set('tw_since',f.since);set('tw_month',f.month);set('tw_time',f.time);
   if(f.city){const inp=document.querySelector('[name=tw_city]');inp.value=f.city.name+', '+DN().of(f.city.cc);
-    document.querySelector('[name=tw_city_id]').value=f.city.id;document.querySelector('[name=tw_country]').value=f.city.cc;inp.classList.add('picked','filled');inp.classList.remove('miss');n++}
+    document.querySelector('[name=tw_city_id]').value=f.city.id;document.querySelector('[name=tw_country]').value=f.city.cc;document.querySelector('[name=tw_lat]').value=f.city.lat;document.querySelector('[name=tw_lon]').value=f.city.lon;inp.classList.add('picked','filled');inp.classList.remove('miss');n++}
   return n}
 $('#shot').onchange=async e=>{
   const file=e.target.files&&e.target.files[0];if(!file)return;const t=T[L],msg=$('#shotMsg'),lbl=$('#shotLbl'),btn=lbl.querySelector('b');
@@ -438,6 +445,11 @@ $('#shot').onchange=async e=>{
   }catch(x){console.error(x);msg.className='shotmsg bad';msg.textContent=t.shotBad}
   finally{lbl.classList.remove('busy');btn.textContent=t.shotBtn;e.target.value=''}
 };
+
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href*="pikko.com.mx"],a[href*="yaenmexico"],[data-track]');if(!a)return;
+  const tgt=a.dataset.track||(a.href.includes('pikko')?'pikko':'yaenmexico');track(tgt,a.dataset.place||'footer')},true);
+['shareBtn','shareCard','dlCard'].forEach(id=>{const el=$('#'+id);el&&el.addEventListener('click',()=>track({shareBtn:'share',shareCard:'share_card',dlCard:'download_card'}[id]))});
+$('#igLink').addEventListener('click',()=>track((MATCH&&MATCH.platform)||'instagram','match'));
 
 render();
 /* returning with a private link */
