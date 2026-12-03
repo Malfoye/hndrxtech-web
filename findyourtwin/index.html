@@ -198,7 +198,10 @@ const T = {
 const SIGNS={es:['Aries','Tauro','Géminis','Cáncer','Leo','Virgo','Libra','Escorpio','Sagitario','Capricornio','Acuario','Piscis'],en:['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces']};
 const TIMES=['morning','afternoon','evening','night'];
 const $=s=>document.querySelector(s);
-let L=(new URLSearchParams(location.search).get('lang'))||((navigator.language||'es').toLowerCase().startsWith('es')?'es':'en');
+// Language follows the device: first preferred language that is Spanish or English wins; anything else -> English.
+function deviceLang(){const ls=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en']);
+  for(const l of ls){const c=(l||'').toLowerCase().slice(0,2);if(c==='es'||c==='en')return c}return 'en'}
+let L=deviceLang();
 
 function buildFields(){
   const t=T[L];
@@ -269,10 +272,10 @@ function show(token,match){
   $('#found').classList.toggle('hidden',!match);$('#waiting').classList.toggle('hidden',!!match);
   if(match){$('#igLink').textContent='@'+match.instagram;$('#igLink').href='https://instagram.com/'+encodeURIComponent(match.instagram);
     $('#foundWhere').textContent=`${t.from} ${match.city}${match.country?', '+match.country:''}`;}
-  else{$('#myLink').value=location.origin+location.pathname+'?t='+token+'&lang='+L;$('#myLink').dataset.token=token}
+  else{$('#myLink').value=location.origin+location.pathname+'?t='+token;$('#myLink').dataset.token=token}
 }
 $('#copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText($('#myLink').value);$('#copyBtn').textContent=T[L].copied}catch(e){$('#myLink').select()}};
-$('#shareBtn').onclick=async()=>{const url=location.origin+location.pathname+'?lang='+L+'&utm_source=share';const text=T[L].shareText;
+$('#shareBtn').onclick=async()=>{const url=location.origin+location.pathname+'?utm_source=share';const text=T[L].shareText;
   if(navigator.share){try{await navigator.share({title:'Find Your Twin',text,url})}catch(e){}}else{try{await navigator.clipboard.writeText(text+' '+url);$('#shareBtn').textContent=T[L].copied}catch(e){}}};
 $('#checkBtn').onclick=async()=>{const b=$('#checkBtn'),t=T[L];b.textContent=t.checking;
   try{const r=await api.check($('#myLink').dataset.token);if(r.match)show(null,r.match);else b.textContent=t.stillNo}catch(e){b.textContent=t.errNet}};
