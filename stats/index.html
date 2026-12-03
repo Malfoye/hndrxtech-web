@@ -94,6 +94,9 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;ma
 
     <div id="t-fyt">
       <div class="grid">
+        <div class="k hi"><h3>Visitantes</h3><div class="n" id="f-visitors">—</div><small id="f-visits">—</small></div>
+        <div class="k"><h3>Visitantes hoy</h3><div class="n" id="f-v24">—</div><small>Últimas 24 h</small></div>
+        <div class="k"><h3>Conversión</h3><div class="n" id="f-conv">—</div><small>Registros ÷ visitantes</small></div>
         <div class="k hi"><h3>Registros</h3><div class="n" id="f-signups">—</div><small>Total</small></div>
         <div class="k"><h3>Nuevos</h3><div class="n" id="f-24h">—</div><small>Últimas 24 h</small></div>
         <div class="k"><h3>Matches</h3><div class="n" id="f-matches">—</div><small>Parejas de gemelos</small></div>
@@ -101,6 +104,8 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;ma
         <div class="k"><h3>Clics a Pikko</h3><div class="n" id="f-pikko">—</div><small>Banner, tarjeta, footer</small></div>
         <div class="k"><h3>Compartidos</h3><div class="n" id="f-shares">—</div><small>Link, tarjeta, descargas</small></div>
       </div>
+      <div class="sec"><h2>Visitantes por hora</h2><p class="sub">Últimos 7 días · hora de CDMX</p><div class="bars" id="f-vchart"></div><div class="axis" id="f-vaxis"></div></div>
+      <div class="sec"><h2>De dónde llegan</h2><p class="sub">Visitantes únicos por origen (Instagram, TikTok, directo…)</p><ul class="list" id="f-sources"></ul></div>
       <div class="sec"><h2>Registros por hora</h2><p class="sub">Últimos 7 días · hora de CDMX</p><div class="bars" id="f-chart"></div><div class="axis" id="f-axis"></div></div>
       <div class="two">
         <div class="sec"><h2>Países</h2><p class="sub">Dónde vive la gente que se registra</p><ul class="list" id="f-countries"></ul></div>
@@ -207,9 +212,14 @@ const dayLbl=k=>new Date(k+'T12:00').toLocaleDateString('es-MX',{day:'numeric',m
 const STATUS={open:'Abiertas',announced:'Anunciadas',rumor:'Rumores',closed:'Cerradas',coming:'Próximamente'};
 const CAT={shopping:'Tiendas',food:'Comida'};
 
+const SRC={directo:'Directo / link copiado','instagram.com':'Instagram','tiktok.com':'TikTok','t.co':'X / Twitter','x.com':'X / Twitter','facebook.com':'Facebook','google.com':'Google','youtube.com':'YouTube','pikko.com.mx':'Pikko'};
+const srcN=k=>SRC[k]||k;
 function drawFyt(f){
   set('f-signups',nf.format(f.signups));set('f-24h',nf.format(f.signups_24h));set('f-matches',nf.format(f.matches));
   set('f-waitlist',nf.format(f.pikko_waitlist));set('f-pikko',nf.format(f.pikko_clicks));set('f-shares',nf.format(f.shares));
+  set('f-visitors',nf.format(f.visitors||0));set('f-visits',`${nf.format(f.visits||0)} visitas en total`);set('f-v24',nf.format(f.visitors_24h||0));
+  set('f-conv',f.visitors?Math.min(100,Math.round(f.signups/f.visitors*100))+'%':'—');
+  bars('f-vchart','f-vaxis',(f.visits_by_hour||[]).map(r=>({k:r.t,n:r.n})),hourLbl);list('f-sources',f.sources||[],srcN);
   bars('f-chart','f-axis',(f.by_hour||[]).map(r=>({k:r.t,n:r.n})),hourLbl);
   list('f-countries',f.countries||[],region);list('f-langs',f.langs||[],langN);
 }

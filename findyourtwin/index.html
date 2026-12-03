@@ -363,6 +363,9 @@ const soft=(a,b)=>!norm(a)||!norm(b)||norm(a)===norm(b);
 const fits=(x,y)=>+x.tw_age===+y.me_age&&norm(x.tw_sign)===norm(y.me_sign)&&(x.tw_city_id&&y.me_city_id?+x.tw_city_id===+y.me_city_id:norm(x.tw_city)===norm(y.me_city))&&soft(x.tw_country,y.me_country)&&soft(x.tw_since,y.me_since)&&soft(x.tw_month,y.me_month)&&soft(x.tw_time,y.me_time);
 const demoDB={get(){try{return JSON.parse(localStorage.fyt||'[]')}catch(e){return window._fyt||[]}},set(a){try{localStorage.fyt=JSON.stringify(a)}catch(e){window._fyt=a}}};
 const track=(target,place)=>{try{if(LIVE)fetch(SUPABASE_URL+'/rest/v1/rpc/log_click',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:SUPABASE_ANON_KEY},body:JSON.stringify({p_target:target,p_place:place||null,p_lang:L})})}catch(e){}};
+(()=>{try{if(!LIVE)return;let v;try{v=localStorage.getItem('fyt_v');if(!v){v=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));localStorage.setItem('fyt_v',v)}}catch(e){v='anon-'+Math.random().toString(36).slice(2)}
+const q=new URLSearchParams(location.search);let src=q.get('utm_source')||q.get('src')||'';if(!src&&document.referrer){try{const h=new URL(document.referrer).hostname.replace(/^www\.|^m\.|^l\.|^lm\./,'');if(h!==location.hostname)src=h}catch(e){}}
+fetch(SUPABASE_URL+'/rest/v1/rpc/log_visit',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:SUPABASE_ANON_KEY},body:JSON.stringify({p_visitor:v,p_lang:L,p_source:src||null,p_mobile:matchMedia('(pointer:coarse)').matches})}).catch(()=>{})}catch(e){}})();
 const notify=(token,kind)=>{if(LIVE&&token)fetch(SUPABASE_URL+'/functions/v1/notify-match',{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPABASE_ANON_KEY},body:JSON.stringify({token,kind})}).catch(()=>{})};
 const api={
   async count(){if(LIVE){const{data}=await sb.rpc('card_count');return data||0}return demoDB.get().length},
