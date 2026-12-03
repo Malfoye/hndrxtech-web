@@ -196,7 +196,7 @@ const T = {
   go:'Buscar a mi gemelo 👯',safe:'Sin nombres ni datos de Spotify. No pedimos contraseñas.',
   errReq:'Llena todos los datos, los tuyos y los de tu gemelo.',errAge:'Solo mayores de 18.',errIg:'Pon un usuario válido.',errAdult:'Confirma que tienes 18+ y aceptas el aviso.',errEmail:'Pon un email válido para avisarte del match.',errNet:'Algo falló. Intenta de nuevo.',
   foundTitle:'¡Encontramos a tu gemelo!',foundHint:'Escríbele, ya sabe que lo estás buscando:',from:'Desde',
-  waitTitle:'Tu gemelo aún no llega',waitHint:'Te mandamos un email en cuanto tu gemelo llene su tarjeta. Compártelo para que encuentre la página.',
+  waitTitle:'Tu gemelo aún no llega',waitHint:'Te mandamos un correo de confirmación. Cuando tu gemelo llene su tarjeta, te avisamos por ahí. Compártelo para que encuentre la página.',
   copy:'Copiar',copied:'¡Listo!',share:'Compartir para encontrarlo 📲',check:'Revisar otra vez',checking:'Revisando…',stillNo:'Aún no… ¡compártelo más!',
   shareText:'Spotify me dio un gemelo musical y lo estoy buscando 👯 Si tú también tienes uno, pon tu tarjeta aquí:',
   pikkoTitle:'Hecho por Pikko',by:'por',madeBy:'Hecho con 💜 por <a href="https://pikko.com.mx/?utm_source=findyourtwin" target="_blank" rel="noopener">Pikko</a> — compras en vivo en México',shareCard:'Compartir mi match 📸',dlCard:'Descargar imagen',cardTop:'ENCONTRÉ A MI',cardTop2:'GEMELO MUSICAL',cardCta:'Encuentra al tuyo',pikkoText:'Compra y vende en vivo en México. Muy pronto →',again:'Llenar otra tarjeta',
@@ -215,7 +215,7 @@ const T = {
   go:'Find my twin 👯',safe:'No names, no Spotify login, no passwords.',
   errReq:'Fill in every field, for you and your twin.',errAge:'18+ only.',errIg:'Add a valid username.',errAdult:'Confirm you’re 18+ and accept the notice.',errEmail:'Add a valid email so we can tell you about your match.',errNet:'Something went wrong. Try again.',
   foundTitle:'We found your twin!',foundHint:'Say hi — they’re looking for you too:',from:'From',
-  waitTitle:'Your twin isn’t here yet',waitHint:'We’ll email you as soon as your twin fills in their card. Share this so they find the page.',
+  waitTitle:'Your twin isn’t here yet',waitHint:'We just sent you a confirmation email. When your twin fills in their card, we’ll email you there. Share this so they find the page.',
   copy:'Copy',copied:'Copied!',share:'Share to find them 📲',check:'Check again',checking:'Checking…',stillNo:'Not yet… share it more!',
   shareText:'Spotify gave me an audio twin and I’m trying to find them 👯 Got one too? Drop your card here:',
   pikkoTitle:'Made by Pikko',by:'by',madeBy:'Made with 💜 by <a href="https://pikko.com.mx/?utm_source=findyourtwin" target="_blank" rel="noopener">Pikko</a> — live shopping in Mexico',shareCard:'Share my match 📸',dlCard:'Download image',cardTop:'I FOUND MY',cardTop2:'AUDIO TWIN',cardCta:'Find yours',pikkoText:'Live shopping for Mexico. Coming soon →',again:'Enter another card',
@@ -263,7 +263,7 @@ const norm=s=>(s||'').toString().normalize('NFD').replace(/[̀-ͯ]/g,'').toLower
 const soft=(a,b)=>!norm(a)||!norm(b)||norm(a)===norm(b);
 const fits=(x,y)=>+x.tw_age===+y.me_age&&norm(x.tw_sign)===norm(y.me_sign)&&(x.tw_city_id&&y.me_city_id?+x.tw_city_id===+y.me_city_id:norm(x.tw_city)===norm(y.me_city))&&soft(x.tw_country,y.me_country)&&soft(x.tw_since,y.me_since)&&soft(x.tw_time,y.me_time);
 const demoDB={get(){try{return JSON.parse(localStorage.fyt||'[]')}catch(e){return window._fyt||[]}},set(a){try{localStorage.fyt=JSON.stringify(a)}catch(e){window._fyt=a}}};
-const notify=token=>{if(LIVE&&token)fetch(SUPABASE_URL+'/functions/v1/notify-match',{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPABASE_ANON_KEY},body:JSON.stringify({token})}).catch(()=>{})};
+const notify=(token,kind)=>{if(LIVE&&token)fetch(SUPABASE_URL+'/functions/v1/notify-match',{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPABASE_ANON_KEY},body:JSON.stringify({token,kind})}).catch(()=>{})};
 const api={
   async count(){if(LIVE){const{data}=await sb.rpc('card_count');return data||0}return demoDB.get().length},
   async submit(p){
@@ -296,7 +296,7 @@ $('#f').onsubmit=async e=>{
   if(!$('#adult').checked)return err.textContent=t.errAdult;
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(p.email))return err.textContent=t.errEmail;
   const b=$('#go');b.disabled=true;
-  try{const r=await api.submit(p);try{localStorage.fyt_token=r.token}catch(_){ }show(r.token,r.match,r.me);if(r.match)notify(r.token)}
+  try{const r=await api.submit(p);try{localStorage.fyt_token=r.token}catch(_){ }show(r.token,r.match,r.me);notify(r.token,r.match?'match':'welcome')}
   catch(x){console.error(x);err.textContent=t.errNet}finally{b.disabled=false}
 };
 function show(token,match,me){ME=me||ME;MATCH=match;
