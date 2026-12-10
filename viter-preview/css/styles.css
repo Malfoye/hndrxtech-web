@@ -217,6 +217,7 @@ p{margin:0 0 1em}
 
 /* locations, contact */
 .locs{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.locs-1{grid-template-columns:1fr;max-width:640px;margin-inline:auto}
 .loc{display:flex;gap:16px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;text-decoration:none;color:var(--ink);transition:transform .25s,box-shadow .25s}
 .loc:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
 .loc p{margin:0 0 8px;color:var(--muted)}
