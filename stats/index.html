@@ -126,6 +126,13 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;ma
         <div class="k hi"><h3>Tu ganancia</h3><div class="n" id="p-profit">—</div><small id="p-orders">—</small></div>
         <div class="k"><h3>Seguidores</h3><div class="n" id="p-follows">—</div><small>Follows a vendedores</small></div>
       </div>
+      <div class="sec"><h2>Descargas</h2><p class="sub">Primeras descargas en App Store y Google Play (sin actualizaciones) · <span id="p-dlupd"></span></p>
+        <div class="grid" style="margin:0">
+          <div class="k hi"><h3>Total</h3><div class="n" id="p-dl">—</div><small id="p-dl7">—</small></div>
+          <div class="k"><h3>iPhone</h3><div class="n" id="p-ios">—</div><small id="p-ios2">—</small></div>
+          <div class="k"><h3>Android</h3><div class="n" id="p-and">—</div><small id="p-and2">—</small></div>
+        </div>
+      </div>
       <div class="sec"><h2>Usuarios nuevos por día</h2><p class="sub">Últimos 30 días · hora de CDMX</p><div class="bars" id="p-chart"></div><div class="axis" id="p-axis"></div></div>
     </div>
 
@@ -135,6 +142,13 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;ma
         <div class="k"><h3>Ubicaciones</h3><div class="n" id="y-locs">—</div><small id="y-located">—</small></div>
         <div class="k"><h3>Estados</h3><div class="n" id="y-states">—</div><small>Con cobertura</small></div>
         <div class="k"><h3>Sin ubicación</h3><div class="n" id="y-noloc">—</div><small>Marcas por mapear</small></div>
+      </div>
+      <div class="sec"><h2>Descargas</h2><p class="sub">Primeras descargas en App Store y Google Play (sin actualizaciones) · <span id="y-dlupd"></span></p>
+        <div class="grid" style="margin:0">
+          <div class="k hi"><h3>Total</h3><div class="n" id="y-dl">—</div><small id="y-dl7">—</small></div>
+          <div class="k"><h3>iPhone</h3><div class="n" id="y-ios">—</div><small id="y-ios2">—</small></div>
+          <div class="k"><h3>Android</h3><div class="n" id="y-and">—</div><small id="y-and2">—</small></div>
+        </div>
       </div>
       <div class="two">
         <div class="sec"><h2>Por estatus</h2><p class="sub">Abiertas, anunciadas, rumores…</p><ul class="list" id="y-status"></ul></div>
@@ -242,11 +256,38 @@ function drawYem(y){
   for(const r of y.recent||[]){const li=document.createElement('li');const a=document.createElement('span');a.textContent=r.name;const b=document.createElement('span');b.className='muted';b.textContent=`${STATUS[r.status]||r.status} · ${r.date}`;li.append(a,b);ul.append(li)}
 }
 
+/* ---------- downloads (App Store + Google Play) ---------- */
+const DL_FN='https://jirtoczyzbxhgtdejbci.supabase.co/functions/v1/app-downloads';
+const DL_MATCH={p:/pikko/i,y:/ya\s*en\s*m[eé]xico|yaenmexico/i};
+function drawDl(pre,d){
+  const pick=st=>{
+    if(!st)return{n:null,note:'Sin datos'};
+    if(st.error==='not_configured')return{n:null,note:'Falta conectar la tienda'};
+    if(st.error)return{n:null,note:'Error: '+st.error.slice(0,60)};
+    const a=(st.apps||[]).filter(x=>DL_MATCH[pre].test(x.title)||DL_MATCH[pre].test(String(x.id).replace(/[._]/g,'')));
+    if(!a.length)return{n:null,note:'Aún sin descargas en el reporte'};
+    const t=a.reduce((s,x)=>({total:s.total+x.total,d7:s.d7+x.d7}),{total:0,d7:0});
+    return{n:t.total,d7:t.d7,note:`${nf.format(t.d7)} en 7 días`+(st.stale?' · datos anteriores':'')};
+  };
+  const i=pick(d&&d.ios),g=pick(d&&d.android);
+  set(pre+'-ios',i.n==null?'—':nf.format(i.n));set(pre+'-ios2',i.note);
+  set(pre+'-and',g.n==null?'—':nf.format(g.n));set(pre+'-and2',g.note);
+  const any=i.n!=null||g.n!=null;
+  set(pre+'-dl',any?nf.format((i.n||0)+(g.n||0)):'—');set(pre+'-dl7',any?`${nf.format((i.d7||0)+(g.d7||0))} en 7 días`:'—');
+  set(pre+'-dlupd',d&&d.updated_at?'datos de '+new Date(d.updated_at).toLocaleString('es-MX',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'se actualiza cada 3 h');
+}
+function loadDl(token){
+  fetch(DL_FN,{method:'POST',headers:{apikey:FYT_KEY,'x-pikko-token':token,'Content-Type':'application/json'},body:'{}'})
+    .then(r=>r.json()).then(d=>{if(d.error&&!d.ios)throw 0;drawDl('p',d);drawDl('y',d)})
+    .catch(()=>{for(const p of['p','y']){set(p+'-ios2','No se pudo cargar');set(p+'-and2','No se pudo cargar')}});
+}
+
 /* ---------- data ---------- */
 async function load(){
   $('amsg').textContent='';$('reload').disabled=true;
   try{
     const {data:{session}}=await sb.auth.getSession();if(!session)return gate();
+    loadDl(session.access_token);
     const [pk,fn]=await Promise.all([
       sb.rpc('hndrx_stats'),
       fetch(STATS_FN,{method:'POST',headers:{apikey:FYT_KEY,'x-pikko-token':session.access_token,'Content-Type':'application/json'},body:'{}'}).then(async r=>({ok:r.ok,status:r.status,j:await r.json().catch(()=>({}))}))
