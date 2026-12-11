@@ -180,6 +180,50 @@ h2.sec{font-size:20px;margin:6px 0 12px}
 .send button{width:46px;height:46px;border-radius:14px;background:var(--lime);display:grid;place-items:center;flex:none}
 </style>
 
+<style>
+body{background:radial-gradient(120% 60% at 50% -10%,#3a1890 0%,#1a0838 45%,#0e041f 100%) fixed}
+header{background:rgba(14,4,31,.72);border-bottom:1px solid rgba(255,255,255,.06)}
+.logo{filter:drop-shadow(0 6px 10px rgba(108,59,255,.55))}
+.bal{background:linear-gradient(180deg,#341a6e,#22104a);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 6px 16px rgba(0,0,0,.35)}
+.coin{background:radial-gradient(circle at 35% 30%,#efffb0,#c6f432 45%,#8fb51f);box-shadow:inset 0 -2px 0 rgba(0,0,0,.25),0 2px 4px rgba(0,0,0,.4)}
+.gift{background:linear-gradient(180deg,#8a63ff,#5a2ee6);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 4px 0 #3d1aa8,0 8px 16px rgba(0,0,0,.4)}
+.ticker{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.06)}
+.hero{position:relative;overflow:hidden;background:linear-gradient(155deg,#8a5cff 0%,#6c3bff 40%,#3b1a9a 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 24px 48px -12px rgba(108,59,255,.6),0 8px 20px rgba(0,0,0,.4);transform:perspective(900px) rotateX(2deg)}
+.hero::before{content:"";position:absolute;inset:-40% -20% auto;height:80%;background:radial-gradient(closest-side,rgba(255,255,255,.28),transparent);pointer-events:none}
+.hero>*{position:relative}
+.hero .big{text-shadow:0 4px 0 rgba(27,11,58,.35),0 10px 24px rgba(198,244,50,.35)}
+.m,.stat,.pos,.pick,.pl,.rk{border:0;background:linear-gradient(180deg,#26114f 0%,#1b0b3c 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 10px 24px -8px rgba(0,0,0,.6);transition:transform .15s}
+.m:active,.pick:active{transform:scale(.985)}
+.m{padding:16px;border-radius:22px}
+.ic{background:linear-gradient(160deg,#4a24a8,#2a1260);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 4px 10px rgba(0,0,0,.4)}
+.ring{--v:50;width:56px;height:56px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(var(--lime) calc(var(--v)*1%),rgba(255,122,147,.85) 0);box-shadow:0 6px 14px rgba(0,0,0,.45)}
+.ring b{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 40% 30%,#2f1863,#170833);font:700 15px "Chakra Petch";box-shadow:inset 0 2px 6px rgba(0,0,0,.6)}
+.bar{display:none}
+.m .yn{margin-top:14px}
+.yn button,.side button,.go,.copy,.fol,.amts button,.send button{transition:transform .08s,box-shadow .08s}
+.yes{background:linear-gradient(180deg,#d6ff5a,#b5e321);color:#1b0b3a;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 4px 0 #7f9f16,0 8px 14px rgba(0,0,0,.35)}
+.no{background:linear-gradient(180deg,#ff8aa0,#ff5c7a);color:#2a0612;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 4px 0 #b83652,0 8px 14px rgba(0,0,0,.35)}
+.yn button:active,.side button:active,.go:active,.copy:active,.fol:active,.amts button:active,.send button:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.4)}
+.side button{opacity:.55}.side button.on{opacity:1;border-color:transparent}
+.side .yes.on{background:linear-gradient(180deg,#d6ff5a,#b5e321)}.side .no.on{background:linear-gradient(180deg,#ff8aa0,#ff5c7a)}
+.go{background:linear-gradient(180deg,#d6ff5a,#b5e321);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 5px 0 #7f9f16,0 12px 22px rgba(198,244,50,.25)}
+.copy{background:linear-gradient(180deg,#8a63ff,#5a2ee6);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 4px 0 #3d1aa8}
+.fol{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 3px 0 #7f9f16}.fol.on{box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 3px 0 #120626}
+.amts button{background:linear-gradient(180deg,#3a1c7c,#2a1458);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 3px 0 #160733}
+.amts button.on{outline:0;background:linear-gradient(180deg,#4d27a3,#3a1c7c);box-shadow:inset 0 0 0 2px var(--lime),0 3px 0 #160733}
+.win{background:rgba(0,0,0,.25);box-shadow:inset 0 2px 8px rgba(0,0,0,.5)}
+.cats button{border:0;background:linear-gradient(180deg,#2c1460,#1f0d44);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 3px 0 #10052a}
+.cats button.on{background:linear-gradient(180deg,#d6ff5a,#b5e321);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 3px 0 #7f9f16}
+.panel{background:linear-gradient(180deg,#2a1458 0%,#1b0b3c 30%);box-shadow:0 -20px 50px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.12)}
+.seg{background:rgba(0,0,0,.25);box-shadow:inset 0 2px 6px rgba(0,0,0,.5)}
+.seg button.on{background:linear-gradient(180deg,#8a63ff,#5a2ee6);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 3px 8px rgba(0,0,0,.4)}
+.av{box-shadow:inset 0 -3px 0 rgba(0,0,0,.2),inset 0 2px 0 rgba(255,255,255,.4),0 4px 10px rgba(0,0,0,.35)}
+.pod div{background:linear-gradient(180deg,#4a24a8,#2a1260);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 10px 20px rgba(0,0,0,.4)}
+nav{bottom:12px;width:calc(100% - 24px);max-width:456px;border:0;border-radius:24px;background:rgba(34,16,74,.82);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 16px 40px rgba(0,0,0,.6);padding:6px}
+nav button.on{background:rgba(198,244,50,.12)}
+.app{padding-bottom:110px}
+.toast{box-shadow:0 5px 0 #7f9f16,0 16px 30px rgba(0,0,0,.5)}
+</style>
 <script>
 {
 const ICONS={
@@ -238,12 +282,12 @@ const pc=p=>Math.round(p*100)+'%';
 const $=s=>document.querySelector(s);
 const meta=id=>BASE.find(m=>m.id===id);
 
-function chart(h,w=320,hgt=90){const pts=h.map((v,i)=>[i/(h.length-1)*w,hgt-6-v*(hgt-12)]);const d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('');const l=pts[pts.length-1];
+function chart(h,w=320,hgt=90){let lo=Math.min(...h),hi=Math.max(...h);const pad=Math.max(.04,(hi-lo)*.25);lo=Math.max(0,lo-pad);hi=Math.min(1,hi+pad);const pts=h.map((v,i)=>[i/(h.length-1)*w,hgt-6-(v-lo)/(hi-lo||1)*(hgt-12)]);const d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('');const l=pts[pts.length-1];
  return `<svg class="ch" viewBox="0 0 ${w} ${hgt}" preserveAspectRatio="none"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c6f432" stop-opacity=".35"/><stop offset="1" stop-color="#c6f432" stop-opacity="0"/></linearGradient></defs><path d="${d}L${w} ${hgt}L0 ${hgt}Z" fill="url(#g)"/><path d="${d}" fill="none" stroke="#c6f432" stroke-width="2.5" vector-effect="non-scaling-stroke"/><circle cx="${l[0]}" cy="${l[1]}" r="4" fill="#c6f432"/></svg>`}
 
 let tab='home',cat='todo';
 function card(m){const k=S.mk[m.id],p=price(m.id);const r=k.res;
- return `<div class="m" id="m-${m.id}"><div class="top" data-open="${m.id}"><div class="ic">${svg(m.cat,'#c6f432')}</div><h3>${m.q}</h3><div class="pct"><b class="${r?'':'up'}">${r?(r==='y'?'Sí':'No'):pc(p)}</b><small>${r?'resuelto':'dice Sí'}</small></div></div>
+ return `<div class="m" id="m-${m.id}"><div class="top" data-open="${m.id}"><div class="ic">${svg(m.cat,'#c6f432')}</div><h3>${m.q}</h3><div class="ring" style="--v:${(r?(r==='y'?1:0):p)*100}"><b>${r?(r==='y'?'Sí':'No'):Math.round(p*100)+'%'}</b></div></div>
  <div class="bar"><i style="width:${(r?(r==='y'?1:0):p)*100}%"></i></div>
  ${r?'':`<div class="yn"><button class="yes" data-buy="${m.id}" data-side="y">Sí ${Math.round(p*100)}¢</button><button class="no" data-buy="${m.id}" data-side="n">No ${Math.round((1-p)*100)}¢</button></div>`}
  <div class="meta"><span>${fmt(k.vol)} fichas en juego</span><span>Cierra ${m.end}</span></div></div>`}
@@ -251,7 +295,7 @@ function card(m){const k=S.mk[m.id],p=price(m.id);const r=k.res;
 function home(){const h=BASE.find(m=>m.id==='dolar');const p=price(h.id);
  const list=BASE.filter(m=>cat==='todo'||m.cat===cat);
  return `<div class="wrap">
- <div class="hero" data-open="${h.id}"><span class="tag">Lo más jugado</span><h2>${h.q}</h2><div class="big">${pc(p)}<small>dice Sí</small></div>${chart(S.mk[h.id].h)}<div class="yn"><button class="yes" style="background:var(--lime);color:#1b0b3a" data-buy="${h.id}" data-side="y">Sí</button><button class="no" style="background:#fff;color:#1b0b3a" data-buy="${h.id}" data-side="n">No</button></div></div>
+ <div class="hero" data-open="${h.id}"><span class="tag">Lo más jugado</span><h2>${h.q}</h2><div class="big">${pc(p)}<small>dice Sí</small></div>${chart(S.mk[h.id].h)}<div class="yn"><button class="yes" data-buy="${h.id}" data-side="y">Sí</button><button class="no" data-buy="${h.id}" data-side="n">No</button></div></div>
  <div class="cats">${CATS.map(([k,n])=>`<button data-cat="${k}" class="${k===cat?'on':''}">${svg(k)}${n}</button>`).join('')}</div>
  ${list.map(card).join('')}
  <p class="demo">Mercados de ejemplo · se juega con fichas, no con dinero</p></div>`}
