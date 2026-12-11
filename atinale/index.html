@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atínale · Predice y gana</title>
+<meta name="claude:search" content="Atínale es una app de mercados de predicción para México, estilo Kalshi, con fichas de juego. Eliges Sí o No en preguntas de fútbol, clima, economía y entretenimiento, ves cómo se mueve el porcentaje y sigues tu portafolio y el ranking. Diseño móvil morado y lima.">
+<meta name="description" content="Predice lo que va a pasar en México. Sí o No, con fichas de juego.">
+<meta name="theme-color" content="#1b0b3a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120626;--card:#1f0d44;--card2:#2a1458;--line:#3b1a7a;--ink:#f4efff;--mute:#b6a6dc;--vio:#6c3bff;--lime:#c6f432;--red:#ff3b5c;--no:#ff7a93}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Chakra Petch",Inter,sans-serif;margin:0;line-height:1.1}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.app{max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:90px;position:relative}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<style>
+header{display:flex;align-items:center;gap:10px;padding:14px 16px;position:sticky;top:0;background:rgba(18,6,38,.92);backdrop-filter:blur(10px);z-index:5}
+.logo{width:34px;height:34px}
+header h1{font-size:22px;flex:1}
+.bal{display:flex;align-items:center;gap:6px;background:var(--card2);padding:7px 12px;border-radius:99px;font-weight:700}
+.coin{width:18px;height:18px;border-radius:50%;background:var(--lime);display:inline-grid;place-items:center;color:#1b0b3a;font:700 11px "Chakra Petch";flex:none}
+.gift{width:38px;height:38px;border-radius:50%;background:var(--vio);display:grid;place-items:center;position:relative}
+.gift.on::after{content:"";position:absolute;top:4px;right:4px;width:9px;height:9px;border-radius:50%;background:var(--red)}
+</style>
+<header>
+  <svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#6C3BFF"/><circle cx="50" cy="56" r="26" fill="none" stroke="#fff" stroke-width="9"/><circle cx="50" cy="56" r="12" fill="#FF3B5C"/><circle cx="50" cy="56" r="4" fill="#fff"/><path d="M50 22V12M30 30l-6-7M70 30l6-7" stroke="#C6F432" stroke-width="7" stroke-linecap="round"/></svg>
+  <h1>Atínale</h1>
+  <div class="bal"><span class="coin">A</span><span id="bal" class="num">1,000</span></div>
+  <button class="gift" id="gift" aria-label="Bono diario"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M3 13h18M12 9v12M12 9c-2-5-7-4-5 0M12 9c2-5 7-4 5 0"/></svg></button>
+</header>
+
+<style>
+.ticker{overflow:hidden;white-space:nowrap;background:var(--card);border-block:1px solid var(--line);font-size:13px;color:var(--mute);padding:8px 0}
+.ticker span{display:inline-block;padding-inline:14px}
+.ticker b{color:var(--ink)}.ticker .y{color:var(--lime)}.ticker .n{color:var(--no)}
+.live{display:inline-flex;align-items:center;gap:6px;color:var(--red);font-weight:700;padding-left:16px}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.3}}
+</style>
+<div class="ticker"><span class="live">EN VIVO</span><span id="tick"></span></div>
+
+<main id="view"></main>
+
+<style>
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;display:grid;grid-template-columns:repeat(3,1fr);background:rgba(31,13,68,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:6}
+nav button{display:grid;place-items:center;gap:2px;font-size:12px;color:var(--mute);padding:6px;min-height:52px;border-radius:14px}
+nav button.on{color:var(--lime)}
+nav svg{width:24px;height:24px}
+</style>
+<nav>
+  <button data-tab="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Mercados</button>
+  <button data-tab="port"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>Mis apuestas</button>
+  <button data-tab="rank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>Ranking</button>
+</nav>
+
+<style>
+.wrap{padding:16px}
+.hero{background:linear-gradient(160deg,var(--vio),#3b1a7a);border-radius:24px;padding:18px;margin-bottom:18px;cursor:pointer}
+.hero .tag{display:inline-block;background:var(--lime);color:#1b0b3a;font-weight:700;font-size:12px;padding:3px 10px;border-radius:99px}
+.hero h2{font-size:26px;margin:10px 0 4px}
+.hero .big{font:700 48px/1 "Chakra Petch";color:var(--lime)}
+.hero .big small{font-size:15px;color:var(--ink);font-family:Inter;font-weight:500;margin-left:6px}
+.hero svg.ch{width:100%;height:90px;display:block;margin:8px 0}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin:0 -16px 14px;padding-inline:16px;scrollbar-width:none}
+.cats button{flex:none;display:flex;align-items:center;gap:6px;padding:9px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:14px;min-height:44px}
+.cats button.on{background:var(--lime);color:#1b0b3a;border-color:var(--lime)}
+.cats svg{width:18px;height:18px}
+.m{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;margin-bottom:12px}
+.m .top{display:flex;gap:12px;align-items:center;cursor:pointer}
+.ic{width:44px;height:44px;border-radius:14px;background:var(--card2);display:grid;place-items:center;flex:none}
+.ic svg{width:24px;height:24px}
+.m h3{font:600 15px/1.3 Inter;flex:1}
+.pct{text-align:right;flex:none}
+.pct b{font:700 24px "Chakra Petch";display:block}
+.pct small{color:var(--mute);font-size:12px}
+.bar{height:6px;border-radius:9px;background:var(--no);margin:12px 0;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--lime);transition:width .4s}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.yn button{min-height:46px;border-radius:14px;font-weight:700;font-size:15px}
+.yes{background:rgba(198,244,50,.14);color:var(--lime)}
+.no{background:rgba(255,122,147,.14);color:var(--no)}
+.meta{display:flex;justify-content:space-between;color:var(--mute);font-size:12px;margin-top:10px}
+.flash{animation:fl .6s}@keyframes fl{0%{background:var(--card2)}}
+.demo{color:var(--mute);font-size:12px;text-align:center;margin:18px 0 4px}
+</style>
+
+<style>
+.sheet{position:fixed;inset:0;background:rgba(10,3,24,.7);z-index:10;display:none;align-items:flex-end;justify-content:center}
+.sheet.open{display:flex}
+.panel{background:var(--card);width:100%;max-width:480px;max-height:92vh;overflow-y:auto;border-radius:28px 28px 0 0;padding:10px 18px calc(20px + env(safe-area-inset-bottom));animation:up .25s}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 14px}
+.panel h2{font-size:22px;margin:10px 0}
+.panel svg.ch{width:100%;height:150px;display:block}
+.side{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+.side button{min-height:56px;border-radius:16px;font-weight:700;font-size:16px;border:2px solid transparent}
+.side .yes.on{border-color:var(--lime);background:var(--lime);color:#1b0b3a}
+.side .no.on{border-color:var(--no);background:var(--no);color:#1b0b3a}
+.amts{display:flex;gap:8px;margin-bottom:12px}
+.amts button{flex:1;min-height:46px;border-radius:14px;background:var(--card2);font-weight:700}
+.amts button.on{outline:2px solid var(--lime)}
+.win{background:var(--bg);border-radius:16px;padding:14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.win b{font:700 26px "Chakra Petch";color:var(--lime)}
+.go{width:100%;min-height:56px;border-radius:18px;background:var(--lime);color:#1b0b3a;font:700 18px "Chakra Petch"}
+.go:disabled{opacity:.4}
+.sim{width:100%;margin-top:10px;min-height:44px;border-radius:14px;border:1px dashed var(--line);color:var(--mute);font-size:14px}
+.rules{color:var(--mute);font-size:13px;margin-top:12px}
+.toast{position:fixed;left:50%;top:80px;transform:translateX(-50%);background:var(--lime);color:#1b0b3a;font-weight:700;padding:12px 18px;border-radius:16px;z-index:20;display:none;max-width:90vw;text-align:center}
+</style>
+<div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
+<div class="toast" id="toast"></div>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.stat small{color:var(--mute);font-size:12px}
+.stat b{display:block;font:700 26px "Chakra Petch"}
+.pos{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:10px;cursor:pointer}
+.pos .t{flex:1;font-size:14px;font-weight:600}
+.pos .t small{display:block;color:var(--mute);font-weight:500}
+.chip{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px}
+.up{color:var(--lime)}.dn{color:var(--no)}
+.empty{text-align:center;color:var(--mute);padding:40px 20px}
+.empty svg{width:64px;height:64px;margin-bottom:10px}
+.rk{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;margin-bottom:6px;background:var(--card)}
+.rk.me{outline:2px solid var(--lime)}
+.rk .n{font:700 18px "Chakra Petch";width:28px;text-align:center;color:var(--mute)}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#1b0b3a;flex:none}
+.rk .nm{flex:1;font-weight:600}
+.pod{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:end;margin-bottom:16px;text-align:center}
+.pod div{background:var(--card2);border-radius:18px 18px 6px 6px;padding:12px 6px}
+.pod .av{margin:0 auto 6px;width:48px;height:48px}
+.pod b{display:block;font:700 18px "Chakra Petch";color:var(--lime)}
+h2.sec{font-size:20px;margin:6px 0 12px}
+</style>
+
+<script>
+{
+const ICONS={
+ futbol:'<circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 5h-5L8 10z"/>',
+ clima:'<path d="M7 18h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 1.5A3.3 3.3 0 0 0 7 18z"/>',
+ dinero:'<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',
+ show:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',
+ tech:'<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/>',
+ todo:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>'
+};
+const CATS=[['todo','Todo'],['futbol','Fútbol'],['clima','Clima'],['dinero','Dinero'],['show','Show'],['tech','Tech']];
+const svg=(k,c='currentColor')=>`<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]}</svg>`;
+
+const BASE=[
+ {id:'clasico',cat:'futbol',q:'¿Tigres le gana a Rayados en el próximo Clásico Regio?',p:.46,vol:184200,end:'Mar 2027',hot:1},
+ {id:'final',cat:'futbol',q:'¿Un equipo de CDMX gana el Clausura 2027?',p:.38,vol:121900,end:'May 2027'},
+ {id:'gol',cat:'futbol',q:'¿Hay más de 3 goles en la final de Liga MX?',p:.31,vol:56400,end:'May 2027'},
+ {id:'lluvia',cat:'clima',q:'¿Llueve en CDMX el 24 de diciembre?',p:.12,vol:33100,end:'24 dic'},
+ {id:'frio',cat:'clima',q:'¿Monterrey baja de 0 °C antes de febrero?',p:.57,vol:41800,end:'1 feb'},
+ {id:'dolar',cat:'dinero',q:'¿El dólar cierra arriba de $19 el 31 de diciembre?',p:.41,vol:212700,end:'31 dic',hot:1},
+ {id:'btc',cat:'dinero',q:'¿Bitcoin vale más de 100 mil dólares el 1 de enero?',p:.52,vol:98300,end:'1 ene'},
+ {id:'rosca',cat:'dinero',q:'¿La rosca de Reyes cuesta más de $400 en promedio?',p:.29,vol:15600,end:'6 ene'},
+ {id:'oscar',cat:'show',q:'¿Una película mexicana gana un Óscar en 2027?',p:.22,vol:47900,end:'Mar 2027'},
+ {id:'zocalo',cat:'show',q:'¿Un concierto en el Zócalo pasa de 250 mil personas en 2027?',p:.34,vol:28800,end:'Dic 2027'},
+ {id:'pikko',cat:'tech',q:'¿Pikko pasa las 10 mil descargas antes de febrero?',p:.63,vol:76500,end:'1 feb',hot:1},
+ {id:'ia',cat:'tech',q:'¿Una app mexicana llega al #1 de la App Store en 2027?',p:.18,vol:22400,end:'Dic 2027'}
+];
+const B=900; // liquidez LMSR
+const NAMES=['Valeria','Diego','Ximena','Emilio','Regina','Mateo','Fer','Santi','Renata','Leo','Camila','Iker','Sofi','Toño'];
+
+let S;
+const fresh=()=>({bal:1000,pos:{},mk:Object.fromEntries(BASE.map(m=>[m.id,{qy:B*Math.log(m.p/(1-m.p)),qn:0,vol:m.vol,h:hist(m.p),res:null}])),gift:0,won:0,trades:0});
+function hist(p){const a=[];let x=p;for(let i=0;i<40;i++){a.unshift(x);x=Math.min(.95,Math.max(.05,x+(Math.random()-.5)*.05))}return a}
+try{S=JSON.parse(localStorage.getItem('atinale'))}catch(e){}
+if(!S||!S.mk||BASE.some(m=>!S.mk[m.id]))S=fresh();
+const save=()=>{try{localStorage.setItem('atinale',JSON.stringify(S))}catch(e){}};
+
+const price=id=>{const k=S.mk[id];const a=Math.exp(k.qy/B),b=Math.exp(k.qn/B);return a/(a+b)};
+const cost=(y,n)=>B*Math.log(Math.exp(y/B)+Math.exp(n/B));
+function sharesFor(id,side,amt){const k=S.mk[id];const C=cost(k.qy,k.qn)+amt;const o=side==='y'?k.qn:k.qy;const me=side==='y'?k.qy:k.qn;return B*Math.log(Math.exp(C/B)-Math.exp(o/B))-me}
+function sellValue(id,side,sh){const k=S.mk[id];return side==='y'?cost(k.qy,k.qn)-cost(k.qy-sh,k.qn):cost(k.qy,k.qn)-cost(k.qy,k.qn-sh)}
+function trade(id,side,amt,who){const sh=sharesFor(id,side,amt);const k=S.mk[id];side==='y'?k.qy+=sh:k.qn+=sh;k.vol+=amt;k.h.push(price(id));if(k.h.length>60)k.h.shift();return sh}
+
+const fmt=n=>Math.round(n).toLocaleString('es-MX');
+const pc=p=>Math.round(p*100)+'%';
+const $=s=>document.querySelector(s);
+const meta=id=>BASE.find(m=>m.id===id);
+
+function chart(h,w=320,hgt=90){const pts=h.map((v,i)=>[i/(h.length-1)*w,hgt-6-v*(hgt-12)]);const d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('');const l=pts[pts.length-1];
+ return `<svg class="ch" viewBox="0 0 ${w} ${hgt}" preserveAspectRatio="none"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c6f432" stop-opacity=".35"/><stop offset="1" stop-color="#c6f432" stop-opacity="0"/></linearGradient></defs><path d="${d}L${w} ${hgt}L0 ${hgt}Z" fill="url(#g)"/><path d="${d}" fill="none" stroke="#c6f432" stroke-width="2.5" vector-effect="non-scaling-stroke"/><circle cx="${l[0]}" cy="${l[1]}" r="4" fill="#c6f432"/></svg>`}
+
+let tab='home',cat='todo';
+function card(m){const k=S.mk[m.id],p=price(m.id);const r=k.res;
+ return `<div class="m" id="m-${m.id}"><div class="top" data-open="${m.id}"><div class="ic">${svg(m.cat,'#c6f432')}</div><h3>${m.q}</h3><div class="pct"><b class="${r?'':'up'}">${r?(r==='y'?'Sí':'No'):pc(p)}</b><small>${r?'resuelto':'dice Sí'}</small></div></div>
+ <div class="bar"><i style="width:${(r?(r==='y'?1:0):p)*100}%"></i></div>
+ ${r?'':`<div class="yn"><button class="yes" data-buy="${m.id}" data-side="y">Sí ${Math.round(p*100)}¢</button><button class="no" data-buy="${m.id}" data-side="n">No ${Math.round((1-p)*100)}¢</button></div>`}
+ <div class="meta"><span>${fmt(k.vol)} fichas en juego</span><span>Cierra ${m.end}</span></div></div>`}
+
+function home(){const h=BASE.find(m=>m.id==='dolar');const p=price(h.id);
+ const list=BASE.filter(m=>cat==='todo'||m.cat===cat);
+ return `<div class="wrap">
+ <div class="hero" data-open="${h.id}"><span class="tag">Lo más jugado</span><h2>${h.q}</h2><div class="big">${pc(p)}<small>dice Sí</small></div>${chart(S.mk[h.id].h)}<div class="yn"><button class="yes" style="background:var(--lime);color:#1b0b3a" data-buy="${h.id}" data-side="y">Sí</button><button class="no" style="background:#fff;color:#1b0b3a" data-buy="${h.id}" data-side="n">No</button></div></div>
+ <div class="cats">${CATS.map(([k,n])=>`<button data-cat="${k}" class="${k===cat?'on':''}">${svg(k)}${n}</button>`).join('')}</div>
+ ${list.map(card).join('')}
+ <p class="demo">Mercados de ejemplo · se juega con fichas, no con dinero</p></div>`}
+
+function value(){let v=0;for(const [id,ps] of Object.entries(S.pos)){for(const s of ['y','n'])if(ps[s]>0)v+=ps[s]*(s==='y'?price(id):1-price(id))}return v}
+function port(){const rows=[];for(const [id,ps] of Object.entries(S.pos))for(const s of ['y','n'])if(ps[s]>.01){const m=meta(id);const now=ps[s]*(s==='y'?price(id):1-price(id));const g=now-ps[s+'c'];rows.push(`<div class="pos" data-open="${id}"><div class="ic">${svg(m.cat,'#c6f432')}</div><div class="t">${m.q}<small><span class="chip ${s==='y'?'yes':'no'}">${s==='y'?'Sí':'No'}</span> ${fmt(ps[s])} acciones · si atinas: ${fmt(ps[s])}</small></div><div class="pct"><b style="font-size:18px">${fmt(now)}</b><small class="${g>=0?'up':'dn'}">${g>=0?'+':''}${fmt(g)}</small></div></div>`)}
+ return `<div class="wrap"><div class="stats"><div class="stat"><small>Fichas libres</small><b>${fmt(S.bal)}</b></div><div class="stat"><small>En juego</small><b>${fmt(value())}</b></div><div class="stat"><small>Ganadas</small><b class="up">${fmt(S.won)}</b></div><div class="stat"><small>Jugadas</small><b>${S.trades}</b></div></div>
+ <h2 class="sec">Mis apuestas</h2>${rows.join('')||`<div class="empty">${svg('dinero','#6c3bff')}<p>Todavía no apuestas.<br>Elige Sí o No en un mercado.</p></div>`}
+ <button class="sim" id="reset">Reiniciar demo</button></div>`}
+
+function rank(){const me=S.bal+value();const others=NAMES.map((n,i)=>({n,v:Math.round(5200-i*330+((i*7919)%260))}));const all=[...others,{n:'Tú',v:Math.round(me),me:1}].sort((a,b)=>b.v-a.v);
+ const col=['#c6f432','#ff3b5c','#8b5cf6','#f4efff','#ffb84d'];const av=(r,i)=>`<div class="av" style="background:${r.me?'#c6f432':col[i%5]}">${r.n[0]}</div>`;
+ const t=all.slice(0,3);
+ return `<div class="wrap"><h2 class="sec">Top de la semana</h2><div class="pod">${[t[1],t[0],t[2]].map((r,j)=>`<div style="height:${[130,160,115][j]}px">${av(r,j)}${r.n}<b>${fmt(r.v)}</b></div>`).join('')}</div>
+ ${all.map((r,i)=>`<div class="rk ${r.me?'me':''}"><span class="n">${i+1}</span>${av(r,i)}<span class="nm">${r.n}</span><b class="num">${fmt(r.v)}</b></div>`).join('')}
+ <p class="demo">Jugadores de ejemplo</p></div>`}
+
+function render(){$('#view').innerHTML=tab==='home'?home():tab==='port'?port():rank();$('#bal').textContent=fmt(S.bal);
+ const today=new Date().toDateString();$('#gift').classList.toggle('on',S.gift!==today);
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab))}
+
+let cur=null,side='y',amt=50;
+function open(id,s){cur=id;if(s)side=s;drawSheet();$('#sheet').classList.add('open')}
+function drawSheet(){const m=meta(cur),k=S.mk[cur],p=price(cur);const ps=S.pos[cur]||{};
+ const amts=[10,50,100,250];if(amt>S.bal)amt=amts.filter(a=>a<=S.bal).pop()||0;
+ const sh=amt>0?sharesFor(cur,side,amt):0;
+ const own=(ps.y||0)>.01||(ps.n||0)>.01;
+ $('#panel').innerHTML=`<div class="grab"></div><div style="display:flex;gap:10px;align-items:center"><div class="ic">${svg(m.cat,'#c6f432')}</div><small style="color:var(--mute)">Cierra ${m.end} · ${fmt(k.vol)} fichas</small></div>
+ <h2>${m.q}</h2><div class="big num" style="font-size:40px;color:var(--lime)">${k.res?(k.res==='y'?'Salió Sí':'Salió No'):pc(p)+' <small style="font:500 14px Inter;color:var(--ink)">dice Sí</small>'}</div>${chart(k.h,320,150)}
+ ${k.res?'':`<div class="side"><button class="yes ${side==='y'?'on':''}" data-side2="y">Sí · ${Math.round(p*100)}¢</button><button class="no ${side==='n'?'on':''}" data-side2="n">No · ${Math.round((1-p)*100)}¢</button></div>
+ <div class="amts">${amts.map(a=>`<button data-amt="${a}" class="${a===amt?'on':''}" ${a>S.bal?'disabled style="opacity:.35"':''}><span class="coin">A</span> ${a}</button>`).join('')}</div>
+ <div class="win"><span>Si atinas, ganas</span><b>${fmt(sh)}</b></div>
+ <button class="go" id="go" ${amt>0?'':'disabled'}>Apostar ${amt} a ${side==='y'?'Sí':'No'}</button>
+ ${own?`<button class="sim" id="sell">Vender mis acciones · ${fmt((ps.y>0?sellValue(cur,'y',ps.y):0)+(ps.n>0?sellValue(cur,'n',ps.n):0))} fichas</button>`:''}
+ <button class="sim" id="resolve">Demo: simular resultado</button>`}
+ <p class="rules">Cada acción paga 1 ficha si atinas y 0 si no. El precio es lo que la gente cree que va a pasar.</p>`}
+
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2200)}
+
+document.addEventListener('click',e=>{const t=e.target.closest('button,[data-open]');if(!t)return;const d=t.dataset;
+ if(d.tab){tab=d.tab;render();scrollTo(0,0);return}
+ if(d.cat){cat=d.cat;render();return}
+ if(d.buy){e.stopPropagation();open(d.buy,d.side);return}
+ if(d.open){open(d.open);return}
+ if(d.side2){side=d.side2;drawSheet();return}
+ if(d.amt){amt=+d.amt;drawSheet();return}
+ if(t.id==='go'){if(amt>S.bal)return;const sh=trade(cur,side,amt);S.bal-=amt;const ps=S.pos[cur]||(S.pos[cur]={});ps[side]=(ps[side]||0)+sh;ps[side+'c']=(ps[side+'c']||0)+amt;S.trades++;save();toast(`¡Listo! ${fmt(sh)} acciones de ${side==='y'?'Sí':'No'}`);drawSheet();render();return}
+ if(t.id==='sell'){const ps=S.pos[cur];let v=0;for(const s of ['y','n'])if(ps[s]>0){v+=sellValue(cur,s,ps[s]);s==='y'?S.mk[cur].qy-=ps[s]:S.mk[cur].qn-=ps[s]}S.mk[cur].h.push(price(cur));S.bal+=v;delete S.pos[cur];save();toast(`Vendiste por ${fmt(v)} fichas`);drawSheet();render();return}
+ if(t.id==='resolve'){const r=Math.random()<price(cur)?'y':'n';S.mk[cur].res=r;const ps=S.pos[cur];let w=0;if(ps&&ps[r]>0){w=ps[r];S.bal+=w;S.won+=w}delete S.pos[cur];save();toast(w?`¡Atinaste! +${fmt(w)} fichas`:`Salió ${r==='y'?'Sí':'No'}`);drawSheet();render();return}
+ if(t.id==='gift'){const d0=new Date().toDateString();if(S.gift===d0){toast('Vuelve mañana por más fichas');return}S.gift=d0;S.bal+=100;save();toast('+100 fichas de regalo');render();return}
+ if(t.id==='reset'){S=fresh();save();render();toast('Demo reiniciada');return}
+});
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet'){$('#sheet').classList.remove('open');cur=null}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#sheet').classList.remove('open');cur=null}});
+
+// Actividad en vivo (simulada)
+const feed=[];
+function live(){const open=BASE.filter(m=>!S.mk[m.id].res);if(!open.length)return;const m=open[Math.floor(Math.random()*open.length)];const p=price(m.id);const s=Math.random()<p+.05?'y':'n';const a=[10,20,50,100,200][Math.floor(Math.random()*5)];trade(m.id,s,a);
+ feed.unshift(`<span><b>${NAMES[Math.floor(Math.random()*NAMES.length)]}</b> <span class="${s}">${s==='y'?'Sí':'No'}</span> · ${a} en “${m.q.slice(1,34)}…”</span>`);feed.length=6;$('#tick').innerHTML=feed.join('');
+ if(tab==='home'&&!cur){const el=$('#m-'+m.id);if(el){const tmp=document.createElement('div');tmp.innerHTML=card(m);const n=tmp.firstElementChild;n.classList.add('flash');el.replaceWith(n)}}
+ if(cur===m.id)drawSheet();save()}
+render();live();setInterval(live,2600);
+}
+</script>
+</div>
+</body>
+</html>
