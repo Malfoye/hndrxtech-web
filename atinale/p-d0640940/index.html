@@ -294,6 +294,24 @@ nav.tb button.on .i{color:#fff}
 .send input{flex:1;min-height:48px;border-radius:16px;border:1px solid var(--line);background:rgba(14,24,64,.05);color:var(--text);font:16px Geist;padding:0 14px}
 .send button{width:48px;height:48px;border-radius:16px;background:var(--gold);color:var(--on);display:grid;place-items:center}
 </style>
+<style>
+/* Tarjetas: azul que se desvanece a blanco */
+.mc,.feat{background:linear-gradient(180deg,#2a55ff 0%,#2a55ff 58%,#9fb4ff 72%,#eef2ff 84%,#fff 94%)!important;border:0!important}
+.feat{background:linear-gradient(180deg,#2a55ff 0%,#2a55ff 62%,#9fb4ff 74%,#eef2ff 85%,#fff 95%)!important}
+.mc .art::after,.feat .art::after{background:linear-gradient(transparent,#2a55ff)!important}
+.mc h3,.feat h3,.mc .pc,.feat .pc{color:#fff}
+.mc .chg,.feat .chg{background:rgba(255,255,255,.18)!important;color:#fff!important}
+.mc .yn .y,.feat .yn .y{background:#fff;color:var(--yes);box-shadow:0 6px 16px -8px rgba(14,24,64,.45),inset 0 0 0 1px rgba(14,159,110,.25)}
+.mc .yn .n,.feat .yn .n{background:#fff;color:var(--no);box-shadow:0 6px 16px -8px rgba(14,24,64,.45),inset 0 0 0 1px rgba(229,72,77,.25)}
+.mc .spons{color:#ffd45e}
+.multi{background:linear-gradient(180deg,#2a55ff 0,#2a55ff 64px,#c9d6ff 104px,#fff 150px)!important;border:0!important}
+.multi::before{filter:none!important;opacity:.12!important}
+.multi h3{color:#fff}.multi .hd small{color:#c9d4ff}
+.pos,.pick,.pl,.fcc,.tile,.lnk,.rk,.pbig,.st3 div,.kv div,.qa button,.rec,.okr{background:linear-gradient(180deg,#e6edff 0%,#fff 70%)!important;border:1px solid rgba(42,85,255,.14)!important}
+.rk.me{background:linear-gradient(180deg,#ffe9a8,#fff 75%)!important}
+.pod div{background:linear-gradient(180deg,#2a55ff,#5f7fff)!important;border:0!important;color:#fff}
+.pod b{color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.2)}
+</style>
 <div class="page" id="det"><div class="pin" id="detin"></div></div>
 
 <style>
@@ -482,11 +500,11 @@ let tab='home',cat='todo',sub='feed',prof=null,paused=0;
 const bmBtn=id=>`<button class="bm ${S.saved.includes(id)?'on':''}" data-save="${id}" aria-label="Guardar mercado">${I('bookmark')}</button>`;
 const catName=c=>(CATS.find(x=>x[0]===c)||[])[1]||c;const catIco=c=>(CATS.find(x=>x[0]===c)||[])[2]||'sparkles';
 function feat(m){const p=price(m.id);return `<div class="feat" data-open="${m.id}"><div class="art">${art(m.art,m.id,1)}<span class="ctop chip">${I(catIco(m.cat))}${catName(m.cat)}</span>${bmBtn(m.id)}</div>
- <div class="in"><h3>${m.q}</h3><div class="row"><div><div class="pc" data-p="${m.id}">${Math.round(p*100)}%</div><div style="margin-top:6px" data-d="${m.id}">${dchip(delta(m.id))}</div></div>${spark(S.mk[m.id].h.slice(-40),colFor(m.id))}</div>
+ <div class="in"><h3>${m.q}</h3><div class="row"><div><div class="pc" data-p="${m.id}">${Math.round(p*100)}%</div><div style="margin-top:6px" data-d="${m.id}">${dchip(delta(m.id))}</div></div>${spark(S.mk[m.id].h.slice(-40),'#ffffff')}</div>
  <div class="yn"><button class="y" data-buy="${m.id}" data-side="y">Sí <span data-py="${m.id}">${Math.round(p*100)}¢</span></button><button class="n" data-buy="${m.id}" data-side="n">No <span data-pn="${m.id}">${Math.round((1-p)*100)}¢</span></button></div></div></div>`}
 function mcard(m){const p=price(m.id),k=S.mk[m.id];return `<article class="mc"><div class="art" data-open="${m.id}">${art(m.art,m.id)}<span class="ctop chip">${I(catIco(m.cat))}${catName(m.cat)}</span>${bmBtn(m.id)}</div><div class="bd">
  ${m.sp?`<div class="spons">${I('zap')}${m.sp}</div>`:''}<h3 data-open="${m.id}">${m.q}</h3>
- <div class="row"><span class="pc" data-p="${m.id}">${k.res?(k.res==='y'?'Sí':'No'):Math.round(p*100)+'%'}</span><span data-d="${m.id}">${dchip(delta(m.id))}</span>${spark(k.h.slice(-30),colFor(m.id))}</div>
+ <div class="row"><span class="pc" data-p="${m.id}">${k.res?(k.res==='y'?'Sí':'No'):Math.round(p*100)+'%'}</span><span data-d="${m.id}">${dchip(delta(m.id))}</span>${spark(k.h.slice(-30),'#ffffff')}</div>
  ${k.res?'':`<div class="yn"><button class="y" data-buy="${m.id}" data-side="y">Sí <span data-py="${m.id}">${Math.round(p*100)}¢</span></button><button class="n" data-buy="${m.id}" data-side="n">No <span data-pn="${m.id}">${Math.round((1-p)*100)}¢</span></button></div>`}
  <div class="ft"><span>${I('chart-column')}${kx(k.vol)} vol.</span><span>${I('users')}${fmt(m.pp)}</span><span>${I('message-circle')}${fmt(m.cm)}</span><span>${I('clock')}${m.end}</span></div></div></article>`}
 function multi(){const g=BASE.filter(m=>m.grp==='cl');return `<div class="multi"><div class="hd"><div class="ib">${I('trophy')}</div><div><h3>¿Quién gana el Clausura 2027?</h3><small>Liga MX · ${kx(g.reduce((t,m)=>t+S.mk[m.id].vol,0))} vol.</small></div></div>
