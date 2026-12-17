@@ -7,14 +7,14 @@
 <meta name="claude:search" content="Maqueta de Atínale, un mercado de predicción para México estilo Kalshi. Tiene registro con verificación de identidad, depósitos en pesos por SPEI, OXXO, tarjeta o Mercado Pago, modo fácil Sí o No y modo trader con libro de órdenes, mercados de Banxico, INEGI, Liga MX y box, pestaña social con chat. Todo es de prueba.">
 <meta name="description" content="Predice lo que va a pasar en México. Sí o No, en pesos.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#1b0b3a">
+<meta name="theme-color" content="#0a0a0d">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#120626;--card:#1f0d44;--card2:#2a1458;--line:#3b1a7a;--ink:#f4efff;--mute:#b6a6dc;--vio:#6c3bff;--lime:#c6f432;--red:#ff3b5c;--no:#ff7a93}
+:root{--bg:#0d0d12;--card:#17171e;--card2:#23232d;--line:#2e2e3a;--ink:#f6f4f1;--mute:#a3a0ad;--vio:#ff2d87;--lime:#2de2b6;--red:#ff2d87;--no:#ff8a4c}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.num{font-family:"Chakra Petch",Inter,sans-serif;margin:0;line-height:1.1}
+h1,h2,h3,.num{font-family:Unbounded,Inter,sans-serif;margin:0;line-height:1.1}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 button:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
 .app{max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:90px;position:relative}
@@ -25,20 +25,20 @@ button:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
 <div class="app">
 
 <style>
-header{display:flex;align-items:center;gap:10px;padding:14px 16px;position:sticky;top:0;background:rgba(18,6,38,.92);backdrop-filter:blur(10px);z-index:5}
+header{display:flex;align-items:center;gap:10px;padding:14px 16px;position:sticky;top:0;background:rgba(13,13,18,.92);backdrop-filter:blur(10px);z-index:5}
 .logo{width:34px;height:34px}
 header h1{font-size:22px;flex:1}
 .mode{display:flex;background:rgba(0,0,0,.3);border-radius:99px;padding:3px;box-shadow:inset 0 2px 5px rgba(0,0,0,.5);font-size:12px;font-weight:700}
 .mode span{padding:6px 9px;border-radius:99px;color:var(--mute)}
-.mode.f [data-m=f],.mode.t [data-m=t]{background:linear-gradient(180deg,#8a63ff,#5a2ee6);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.mode.f [data-m=f],.mode.t [data-m=t]{background:linear-gradient(180deg,#ff5fa3,#e01572);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
 @media(max-width:420px){header h1{font-size:18px}header{gap:8px;padding-inline:12px}}
 .bal{display:flex;align-items:center;gap:6px;background:var(--card2);padding:7px 12px;border-radius:99px;font-weight:700}
-.coin{width:18px;height:18px;border-radius:50%;background:var(--lime);display:inline-grid;place-items:center;color:#1b0b3a;font:700 11px "Chakra Petch";flex:none}
+.coin{width:18px;height:18px;border-radius:50%;background:var(--lime);display:inline-grid;place-items:center;color:#0a0a0d;font:700 11px Unbounded;flex:none}
 .gift{width:38px;height:38px;border-radius:50%;background:var(--vio);display:grid;place-items:center;position:relative}
 .gift.on::after{content:"";position:absolute;top:4px;right:4px;width:9px;height:9px;border-radius:50%;background:var(--red)}
 </style>
 <header>
-  <svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#6C3BFF"/><circle cx="50" cy="56" r="26" fill="none" stroke="#fff" stroke-width="9"/><circle cx="50" cy="56" r="12" fill="#FF3B5C"/><circle cx="50" cy="56" r="4" fill="#fff"/><path d="M50 22V12M30 30l-6-7M70 30l6-7" stroke="#C6F432" stroke-width="7" stroke-linecap="round"/></svg>
+  <svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="26" fill="#FF2D87"/><circle cx="46" cy="54" r="28" fill="none" stroke="#fff" stroke-width="7"/><circle cx="46" cy="54" r="14" fill="none" stroke="#fff" stroke-width="7"/><circle cx="46" cy="54" r="5" fill="#0A0A0D"/><path d="M48 52L78 22" stroke="#0A0A0D" stroke-width="6" stroke-linecap="round"/><path d="M74 14l12 0 0 12-8 -2-2-8z" fill="#2DE2B6"/></svg>
   <h1>Atínale</h1>
   <button class="mode" id="mode" aria-label="Cambiar modo"><span data-m="f">Fácil</span><span data-m="t">Trader</span></button>
   <button class="bal" data-dep aria-label="Saldo y depósito"><span id="bal" class="num">$0</span></button>
@@ -58,7 +58,7 @@ header h1{font-size:22px;flex:1}
 <main id="view"></main>
 
 <style>
-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(31,13,68,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:6}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(23,23,30,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:6}
 nav button{display:grid;place-items:center;gap:2px;font-size:12px;color:var(--mute);padding:6px;min-height:52px;border-radius:14px}
 nav button.on{color:var(--lime)}
 nav svg{width:24px;height:24px}
@@ -72,15 +72,15 @@ nav svg{width:24px;height:24px}
 
 <style>
 .wrap{padding:16px}
-.hero{background:linear-gradient(160deg,var(--vio),#3b1a7a);border-radius:24px;padding:18px;margin-bottom:18px;cursor:pointer}
-.hero .tag{display:inline-block;background:var(--lime);color:#1b0b3a;font-weight:700;font-size:12px;padding:3px 10px;border-radius:99px}
+.hero{background:linear-gradient(160deg,var(--vio),#2e2e3a);border-radius:24px;padding:18px;margin-bottom:18px;cursor:pointer}
+.hero .tag{display:inline-block;background:var(--lime);color:#0a0a0d;font-weight:700;font-size:12px;padding:3px 10px;border-radius:99px}
 .hero h2{font-size:26px;margin:10px 0 4px}
-.hero .big{font:700 48px/1 "Chakra Petch";color:var(--lime)}
+.hero .big{font:700 48px/1 Unbounded;color:var(--lime)}
 .hero .big small{font-size:15px;color:var(--ink);font-family:Inter;font-weight:500;margin-left:6px}
 .hero svg.ch{width:100%;height:90px;display:block;margin:8px 0}
 .cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin:0 -16px 14px;padding-inline:16px;scrollbar-width:none}
 .cats button{flex:none;display:flex;align-items:center;gap:6px;padding:9px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:14px;min-height:44px}
-.cats button.on{background:var(--lime);color:#1b0b3a;border-color:var(--lime)}
+.cats button.on{background:var(--lime);color:#0a0a0d;border-color:var(--lime)}
 .cats svg{width:18px;height:18px}
 .m{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;margin-bottom:12px}
 .m .top{display:flex;gap:12px;align-items:center;cursor:pointer}
@@ -88,21 +88,21 @@ nav svg{width:24px;height:24px}
 .ic svg{width:24px;height:24px}
 .m h3{font:600 15px/1.3 Inter;flex:1}
 .pct{text-align:right;flex:none}
-.pct b{font:700 24px "Chakra Petch";display:block}
+.pct b{font:700 24px Unbounded;display:block}
 .pct small{color:var(--mute);font-size:12px}
 .bar{height:6px;border-radius:9px;background:var(--no);margin:12px 0;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--lime);transition:width .4s}
 .yn{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .yn button{min-height:46px;border-radius:14px;font-weight:700;font-size:15px}
-.yes{background:rgba(198,244,50,.14);color:var(--lime)}
-.no{background:rgba(255,122,147,.14);color:var(--no)}
+.yes{background:rgba(45,226,182,.14);color:var(--lime)}
+.no{background:rgba(255,138,76,.14);color:var(--no)}
 .meta{display:flex;justify-content:space-between;color:var(--mute);font-size:12px;margin-top:10px}
 .flash{animation:fl .6s}@keyframes fl{0%{background:var(--card2)}}
 .demo{color:var(--mute);font-size:12px;text-align:center;margin:18px 0 4px}
 </style>
 
 <style>
-.sheet{position:fixed;inset:0;background:rgba(10,3,24,.7);z-index:10;display:none;align-items:flex-end;justify-content:center}
+.sheet{position:fixed;inset:0;background:rgba(5,5,7,.7);z-index:10;display:none;align-items:flex-end;justify-content:center}
 .sheet.open{display:flex}
 .panel{background:var(--card);width:100%;max-width:480px;max-height:92vh;overflow-y:auto;border-radius:28px 28px 0 0;padding:10px 18px calc(20px + env(safe-area-inset-bottom));animation:up .25s}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
@@ -111,18 +111,18 @@ nav svg{width:24px;height:24px}
 .panel svg.ch{width:100%;height:150px;display:block}
 .side{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
 .side button{min-height:56px;border-radius:16px;font-weight:700;font-size:16px;border:2px solid transparent}
-.side .yes.on{border-color:var(--lime);background:var(--lime);color:#1b0b3a}
-.side .no.on{border-color:var(--no);background:var(--no);color:#1b0b3a}
+.side .yes.on{border-color:var(--lime);background:var(--lime);color:#0a0a0d}
+.side .no.on{border-color:var(--no);background:var(--no);color:#0a0a0d}
 .amts{display:flex;gap:8px;margin-bottom:12px}
 .amts button{flex:1;min-height:46px;border-radius:14px;background:var(--card2);font-weight:700}
 .amts button.on{outline:2px solid var(--lime)}
 .win{background:var(--bg);border-radius:16px;padding:14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.win b{font:700 26px "Chakra Petch";color:var(--lime)}
-.go{width:100%;min-height:56px;border-radius:18px;background:var(--lime);color:#1b0b3a;font:700 18px "Chakra Petch"}
+.win b{font:700 26px Unbounded;color:var(--lime)}
+.go{width:100%;min-height:56px;border-radius:18px;background:var(--lime);color:#0a0a0d;font:700 18px Unbounded}
 .go:disabled{opacity:.4}
 .sim{width:100%;margin-top:10px;min-height:44px;border-radius:14px;border:1px dashed var(--line);color:var(--mute);font-size:14px}
 .rules{color:var(--mute);font-size:13px;margin-top:12px}
-.toast{position:fixed;left:50%;top:80px;transform:translateX(-50%);background:var(--lime);color:#1b0b3a;font-weight:700;padding:12px 18px;border-radius:16px;z-index:20;display:none;max-width:90vw;text-align:center}
+.toast{position:fixed;left:50%;top:80px;transform:translateX(-50%);background:var(--lime);color:#0a0a0d;font-weight:700;padding:12px 18px;border-radius:16px;z-index:20;display:none;max-width:90vw;text-align:center}
 </style>
 <div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
 <div class="toast" id="toast"></div>
@@ -131,7 +131,7 @@ nav svg{width:24px;height:24px}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
 .stat small{color:var(--mute);font-size:12px}
-.stat b{display:block;font:700 26px "Chakra Petch"}
+.stat b{display:block;font:700 26px Unbounded}
 .pos{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:10px;cursor:pointer}
 .pos .t{flex:1;font-size:14px;font-weight:600}
 .pos .t small{display:block;color:var(--mute);font-weight:500}
@@ -141,13 +141,13 @@ nav svg{width:24px;height:24px}
 .empty svg{width:64px;height:64px;margin-bottom:10px}
 .rk{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;margin-bottom:6px;background:var(--card)}
 .rk.me{outline:2px solid var(--lime)}
-.rk .n{font:700 18px "Chakra Petch";width:28px;text-align:center;color:var(--mute)}
-.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#1b0b3a;flex:none}
+.rk .n{font:700 18px Unbounded;width:28px;text-align:center;color:var(--mute)}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#0a0a0d;flex:none}
 .rk .nm{flex:1;font-weight:600}
 .pod{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:end;margin-bottom:16px;text-align:center}
 .pod div{background:var(--card2);border-radius:18px 18px 6px 6px;padding:12px 6px}
 .pod .av{margin:0 auto 6px;width:48px;height:48px}
-.pod b{display:block;font:700 18px "Chakra Petch";color:var(--lime)}
+.pod b{display:block;font:700 18px Unbounded;color:var(--lime)}
 h2.sec{font-size:20px;margin:6px 0 12px}
 .seg{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border-radius:14px;padding:4px;margin-bottom:14px}
 .seg button{min-height:42px;border-radius:11px;font-weight:600;color:var(--mute)}
@@ -155,7 +155,7 @@ h2.sec{font-size:20px;margin:6px 0 12px}
 .pl{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:10px}
 .pl .nm{flex:1;font-weight:600;cursor:pointer}
 .pl .nm small{display:block;color:var(--mute);font-weight:500;font-size:12px}
-.fol{min-height:38px;padding:0 14px;border-radius:99px;background:var(--lime);color:#1b0b3a;font-weight:700;font-size:13px}
+.fol{min-height:38px;padding:0 14px;border-radius:99px;background:var(--lime);color:#0a0a0d;font-weight:700;font-size:13px}
 .fol.on{background:var(--card2);color:var(--ink)}
 .pick{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:10px}
 .pick .who{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:13px;color:var(--mute)}
@@ -187,92 +187,108 @@ h2.sec{font-size:20px;margin:6px 0 12px}
 </style>
 
 <style>
-body{background:radial-gradient(120% 60% at 50% -10%,#3a1890 0%,#1a0838 45%,#0e041f 100%) fixed}
+body{background:radial-gradient(120% 60% at 50% -10%,#3a0f26 0%,#111116 45%,#08080a 100%) fixed}
 header{background:rgba(14,4,31,.72);border-bottom:1px solid rgba(255,255,255,.06)}
-.logo{filter:drop-shadow(0 6px 10px rgba(108,59,255,.55))}
-.bal{background:linear-gradient(180deg,#341a6e,#22104a);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 6px 16px rgba(0,0,0,.35)}
-.coin{background:radial-gradient(circle at 35% 30%,#efffb0,#c6f432 45%,#8fb51f);box-shadow:inset 0 -2px 0 rgba(0,0,0,.25),0 2px 4px rgba(0,0,0,.4)}
-.gift{background:linear-gradient(180deg,#8a63ff,#5a2ee6);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 4px 0 #3d1aa8,0 8px 16px rgba(0,0,0,.4)}
+.logo{filter:drop-shadow(0 6px 10px rgba(255,45,135,.55))}
+.bal{background:linear-gradient(180deg,#26262f,#18181f);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 6px 16px rgba(0,0,0,.35)}
+.coin{background:radial-gradient(circle at 35% 30%,#c9fff0,#2de2b6 45%,#138a6d);box-shadow:inset 0 -2px 0 rgba(0,0,0,.25),0 2px 4px rgba(0,0,0,.4)}
+.gift{background:linear-gradient(180deg,#ff5fa3,#e01572);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 4px 0 #9e0f4e,0 8px 16px rgba(0,0,0,.4)}
 .ticker{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.06)}
-.hero{position:relative;overflow:hidden;background:linear-gradient(155deg,#8a5cff 0%,#6c3bff 40%,#3b1a9a 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 24px 48px -12px rgba(108,59,255,.6),0 8px 20px rgba(0,0,0,.4);transform:perspective(900px) rotateX(2deg)}
+.hero{position:relative;overflow:hidden;background:linear-gradient(155deg,#ff5fa3 0%,#ff2d87 40%,#a30f52 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 24px 48px -12px rgba(255,45,135,.6),0 8px 20px rgba(0,0,0,.4);transform:perspective(900px) rotateX(2deg)}
 .hero::before{content:"";position:absolute;inset:-40% -20% auto;height:80%;background:radial-gradient(closest-side,rgba(255,255,255,.28),transparent);pointer-events:none}
 .hero>*{position:relative}
-.hero .big{text-shadow:0 4px 0 rgba(27,11,58,.35),0 10px 24px rgba(198,244,50,.35)}
-.m,.stat,.pos,.pick,.pl,.rk{border:0;background:linear-gradient(180deg,#26114f 0%,#1b0b3c 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 10px 24px -8px rgba(0,0,0,.6);transition:transform .15s}
+.hero .big{text-shadow:0 4px 0 rgba(0,0,0,.35),0 10px 24px rgba(45,226,182,.35)}
+.m,.stat,.pos,.pick,.pl,.rk{border:0;background:linear-gradient(180deg,#1d1d26 0%,#141419 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 10px 24px -8px rgba(0,0,0,.6);transition:transform .15s}
 .m:active,.pick:active{transform:scale(.985)}
 .m{padding:16px;border-radius:22px}
-.ic{background:linear-gradient(160deg,#4a24a8,#2a1260);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 4px 10px rgba(0,0,0,.4)}
-.ring{--v:50;width:56px;height:56px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(var(--lime) calc(var(--v)*1%),rgba(255,122,147,.85) 0);box-shadow:0 6px 14px rgba(0,0,0,.45)}
-.ring b{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 40% 30%,#2f1863,#170833);font:700 15px "Chakra Petch";box-shadow:inset 0 2px 6px rgba(0,0,0,.6)}
+.ic{background:linear-gradient(160deg,#33333f,#1f1f28);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 4px 10px rgba(0,0,0,.4)}
+.ring{--v:50;width:56px;height:56px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(var(--lime) calc(var(--v)*1%),rgba(255,138,76,.85) 0);box-shadow:0 6px 14px rgba(0,0,0,.45)}
+.ring b{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 40% 30%,#22222b,#0e0e12);font:700 15px Unbounded;box-shadow:inset 0 2px 6px rgba(0,0,0,.6)}
 .bar{display:none}
 .m .yn{margin-top:14px}
 .yn button,.side button,.go,.copy,.fol,.amts button,.send button{transition:transform .08s,box-shadow .08s}
-.yes{background:linear-gradient(180deg,#d6ff5a,#b5e321);color:#1b0b3a;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 4px 0 #7f9f16,0 8px 14px rgba(0,0,0,.35)}
-.no{background:linear-gradient(180deg,#ff8aa0,#ff5c7a);color:#2a0612;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 4px 0 #b83652,0 8px 14px rgba(0,0,0,.35)}
+.yes{background:linear-gradient(180deg,#6ff0cf,#22cfa5);color:#0a0a0d;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 4px 0 #138a6d,0 8px 14px rgba(0,0,0,.35)}
+.no{background:linear-gradient(180deg,#ffab80,#ff7a3d);color:#1a0a04;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 4px 0 #b04a17,0 8px 14px rgba(0,0,0,.35)}
 .yn button:active,.side button:active,.go:active,.copy:active,.fol:active,.amts button:active,.send button:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.4)}
 .side button{opacity:.55}.side button.on{opacity:1;border-color:transparent}
-.side .yes.on{background:linear-gradient(180deg,#d6ff5a,#b5e321)}.side .no.on{background:linear-gradient(180deg,#ff8aa0,#ff5c7a)}
-.go{background:linear-gradient(180deg,#d6ff5a,#b5e321);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 5px 0 #7f9f16,0 12px 22px rgba(198,244,50,.25)}
-.copy{background:linear-gradient(180deg,#8a63ff,#5a2ee6);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 4px 0 #3d1aa8}
-.fol{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 3px 0 #7f9f16}.fol.on{box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 3px 0 #120626}
-.amts button{background:linear-gradient(180deg,#3a1c7c,#2a1458);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 3px 0 #160733}
-.amts button.on{outline:0;background:linear-gradient(180deg,#4d27a3,#3a1c7c);box-shadow:inset 0 0 0 2px var(--lime),0 3px 0 #160733}
+.side .yes.on{background:linear-gradient(180deg,#6ff0cf,#22cfa5)}.side .no.on{background:linear-gradient(180deg,#ffab80,#ff7a3d)}
+.go{background:linear-gradient(180deg,#6ff0cf,#22cfa5);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 5px 0 #138a6d,0 12px 22px rgba(45,226,182,.25)}
+.copy{background:linear-gradient(180deg,#ff5fa3,#e01572);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 4px 0 #9e0f4e}
+.fol{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 3px 0 #138a6d}.fol.on{box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 3px 0 #0d0d12}
+.amts button{background:linear-gradient(180deg,#2b2b36,#23232d);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 3px 0 #060608}
+.amts button.on{outline:0;background:linear-gradient(180deg,#383845,#2b2b36);box-shadow:inset 0 0 0 2px var(--lime),0 3px 0 #060608}
 .win{background:rgba(0,0,0,.25);box-shadow:inset 0 2px 8px rgba(0,0,0,.5)}
-.cats button{border:0;background:linear-gradient(180deg,#2c1460,#1f0d44);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 3px 0 #10052a}
-.cats button.on{background:linear-gradient(180deg,#d6ff5a,#b5e321);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 3px 0 #7f9f16}
-.panel{background:linear-gradient(180deg,#2a1458 0%,#1b0b3c 30%);box-shadow:0 -20px 50px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.12)}
+.cats button{border:0;background:linear-gradient(180deg,#22222b,#17171e);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 3px 0 #050507}
+.cats button.on{background:linear-gradient(180deg,#6ff0cf,#22cfa5);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 3px 0 #138a6d}
+.panel{background:linear-gradient(180deg,#23232d 0%,#141419 30%);box-shadow:0 -20px 50px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.12)}
 .seg{background:rgba(0,0,0,.25);box-shadow:inset 0 2px 6px rgba(0,0,0,.5)}
-.seg button.on{background:linear-gradient(180deg,#8a63ff,#5a2ee6);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 3px 8px rgba(0,0,0,.4)}
+.seg button.on{background:linear-gradient(180deg,#ff5fa3,#e01572);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 3px 8px rgba(0,0,0,.4)}
 .av{box-shadow:inset 0 -3px 0 rgba(0,0,0,.2),inset 0 2px 0 rgba(255,255,255,.4),0 4px 10px rgba(0,0,0,.35)}
-.pod div{background:linear-gradient(180deg,#4a24a8,#2a1260);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 10px 20px rgba(0,0,0,.4)}
-nav{bottom:12px;width:calc(100% - 24px);max-width:456px;border:0;border-radius:24px;background:rgba(34,16,74,.82);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 16px 40px rgba(0,0,0,.6);padding:6px}
-nav button.on{background:rgba(198,244,50,.12)}
+.pod div{background:linear-gradient(180deg,#33333f,#1f1f28);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 10px 20px rgba(0,0,0,.4)}
+nav{bottom:12px;width:calc(100% - 24px);max-width:456px;border:0;border-radius:24px;background:rgba(28,28,36,.82);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 16px 40px rgba(0,0,0,.6);padding:6px}
+nav button.on{background:rgba(45,226,182,.12)}
 .app{padding-bottom:110px}
-.toast{box-shadow:0 5px 0 #7f9f16,0 16px 30px rgba(0,0,0,.5)}
+.toast{box-shadow:0 5px 0 #138a6d,0 16px 30px rgba(0,0,0,.5)}
 .src{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--mute);background:rgba(0,0,0,.25);padding:3px 9px;border-radius:99px;margin-top:8px}
 .src::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 6px var(--lime)}
-.promo{display:flex;gap:12px;align-items:center;padding:14px;border-radius:20px;margin-bottom:12px;background:linear-gradient(135deg,#d6ff5a,#9fcf1f);color:#1b0b3a;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 5px 0 #7f9f16,0 12px 24px rgba(0,0,0,.35)}
-.promo b{font:700 17px "Chakra Petch";display:block}.promo small{font-size:13px}
-.promo button{margin-left:auto;flex:none;min-height:40px;padding:0 14px;border-radius:12px;background:#1b0b3a;color:var(--lime);font-weight:700;font-size:13px}
-.promo.v{background:linear-gradient(135deg,#8a63ff,#5a2ee6);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 5px 0 #3d1aa8,0 12px 24px rgba(0,0,0,.35)}
-.promo.v button{background:#fff;color:#3d1aa8}
+.promo{display:flex;gap:12px;align-items:center;padding:14px;border-radius:20px;margin-bottom:12px;background:linear-gradient(135deg,#6ff0cf,#1fb892);color:#0a0a0d;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 5px 0 #138a6d,0 12px 24px rgba(0,0,0,.35)}
+.promo b{font:700 17px Unbounded;display:block}.promo small{font-size:13px}
+.promo button{margin-left:auto;flex:none;min-height:40px;padding:0 14px;border-radius:12px;background:#0a0a0d;color:var(--lime);font-weight:700;font-size:13px}
+.promo.v{background:linear-gradient(135deg,#ff5fa3,#e01572);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 5px 0 #9e0f4e,0 12px 24px rgba(0,0,0,.35)}
+.promo.v button{background:#fff;color:#9e0f4e}
 .book{background:rgba(0,0,0,.25);border-radius:16px;padding:10px;margin:12px 0;box-shadow:inset 0 2px 8px rgba(0,0,0,.5);font-size:13px}
 .book .h,.book .r{display:grid;grid-template-columns:1fr 1fr 1fr;padding:4px 6px;position:relative}
 .book .h{color:var(--mute);font-size:11px}
 .book .r span{position:relative;z-index:1}.book .r span:nth-child(n+2){text-align:right}
 .book .r i{position:absolute;right:0;top:2px;bottom:2px;border-radius:4px;opacity:.22}
 .book .ask{color:var(--no)}.book .ask i{background:var(--no)}.book .bid{color:var(--lime)}.book .bid i{background:var(--lime)}
-.book .mid{text-align:center;padding:6px;font:700 15px "Chakra Petch";border-block:1px dashed rgba(255,255,255,.12);margin:4px 0}
+.book .mid{text-align:center;padding:6px;font:700 15px Unbounded;border-block:1px dashed rgba(255,255,255,.12);margin:4px 0}
 .kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
-.kv div{background:rgba(0,0,0,.25);border-radius:12px;padding:8px 10px}.kv small{display:block;color:var(--mute);font-size:11px}.kv b{font:700 16px "Chakra Petch"}
+.kv div{background:rgba(0,0,0,.25);border-radius:12px;padding:8px 10px}.kv small{display:block;color:var(--mute);font-size:11px}.kv b{font:700 16px Unbounded}
 .lim{display:flex;align-items:center;gap:8px;margin-bottom:10px}
 .lim span{flex:1;color:var(--mute);font-size:13px}
-.lim button{width:44px;height:44px;border-radius:12px;background:linear-gradient(180deg,#3a1c7c,#2a1458);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 3px 0 #160733;font:700 20px Inter}
-.lim b{font:700 20px "Chakra Petch";min-width:56px;text-align:center}
-.ob{position:fixed;inset:0;z-index:30;display:none;overflow-y:auto;background:radial-gradient(120% 60% at 50% -10%,#3a1890 0%,#1a0838 45%,#0e041f 100%)}
+.lim button{width:44px;height:44px;border-radius:12px;background:linear-gradient(180deg,#2b2b36,#23232d);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 3px 0 #060608;font:700 20px Inter}
+.lim b{font:700 20px Unbounded;min-width:56px;text-align:center}
+.ob{position:fixed;inset:0;z-index:30;display:none;overflow-y:auto;background:radial-gradient(120% 60% at 50% -10%,#3a0f26 0%,#111116 45%,#08080a 100%)}
 .ob.open{display:block}
 .ob .in{max-width:440px;margin:0 auto;min-height:100%;padding:28px 20px calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
 .dots{display:flex;gap:6px;justify-content:center;margin-bottom:22px}.dots i{width:28px;height:6px;border-radius:9px;background:rgba(255,255,255,.15)}.dots i.on{background:var(--lime)}
 .ob h2{font-size:32px;margin:14px 0 8px}.ob p{color:var(--mute);margin:0 0 18px}
-.ob .big3d{width:120px;height:120px;margin:10px auto 0;filter:drop-shadow(0 18px 30px rgba(108,59,255,.7));animation:bob 3s ease-in-out infinite}
+.ob .big3d{width:120px;height:120px;margin:10px auto 0;filter:drop-shadow(0 18px 30px rgba(255,45,135,.7));animation:bob 3s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-8px)}}
 .auth{display:grid;gap:10px;margin-top:auto}
-.auth button{min-height:54px;border-radius:16px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#1b0b3a;box-shadow:0 4px 0 #b9b0d6,0 10px 20px rgba(0,0,0,.35)}
+.auth button{min-height:54px;border-radius:16px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#0a0a0d;box-shadow:0 4px 0 #c9c6cf,0 10px 20px rgba(0,0,0,.35)}
 .auth button.wa{background:linear-gradient(180deg,#3ee07a,#22b85a);color:#fff;box-shadow:0 4px 0 #14803c,0 10px 20px rgba(0,0,0,.35)}
 .auth button.ap{background:#000;color:#fff;box-shadow:0 4px 0 #333,0 10px 20px rgba(0,0,0,.35)}
 .steps{display:grid;gap:10px;margin-bottom:18px}
-.st{display:flex;gap:12px;align-items:center;padding:14px;border-radius:18px;background:linear-gradient(180deg,#26114f,#1b0b3c);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 10px 24px -8px rgba(0,0,0,.6)}
+.st{display:flex;gap:12px;align-items:center;padding:14px;border-radius:18px;background:linear-gradient(180deg,#1d1d26,#141419);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 10px 24px -8px rgba(0,0,0,.6)}
 .st .ck{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;background:rgba(255,255,255,.08);color:var(--mute);font-weight:700}
-.st.ok .ck{background:var(--lime);color:#1b0b3a}
+.st.ok .ck{background:var(--lime);color:#0a0a0d}
 .st b{display:block}.st small{color:var(--mute)}
 .pay{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
-.pay button{min-height:76px;border-radius:18px;padding:10px;text-align:left;background:linear-gradient(180deg,#2c1460,#1f0d44);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 4px 0 #10052a}
-.pay button b{display:block;font:700 16px "Chakra Petch"}.pay button small{color:var(--mute);font-size:12px}
-.pay button.on{box-shadow:inset 0 0 0 2px var(--lime),0 4px 0 #10052a}
+.pay button{min-height:76px;border-radius:18px;padding:10px;text-align:left;background:linear-gradient(180deg,#22222b,#17171e);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 4px 0 #050507}
+.pay button b{display:block;font:700 16px Unbounded}.pay button small{color:var(--mute);font-size:12px}
+.pay button.on{box-shadow:inset 0 0 0 2px var(--lime),0 4px 0 #050507}
 .skip{margin-top:12px;color:var(--mute);min-height:44px;font-weight:600}
 .law{font-size:12px;color:var(--mute);text-align:center;margin-top:10px}
 .wal{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
 .wal button{min-height:50px;border-radius:16px;font-weight:700}
+</style>
+<style>
+h1,h2,h3,.num{letter-spacing:-.02em}
+header h1{font-size:19px}
+.hero h2{font-size:21px;line-height:1.2}.hero .big{color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.25)}
+.hero .tag{background:#0a0a0d;color:#fff}
+.panel h2{font-size:19px;line-height:1.25}.ob h2{font-size:27px;line-height:1.15}
+h2.sec{font-size:17px}.prof h2{font-size:22px}
+.ring b,.pod b,.stat b,.kv b,.win b,.lim b,.book .mid{letter-spacing:-.02em}
+.stat b{font-size:22px}.win b{font-size:22px}
+.go{font-size:16px}
+.promo b{font-size:15px}
+.hero{background:linear-gradient(155deg,#ff5fa3 0%,#ff2d87 45%,#a30f52 100%)}
+.hero .yes{background:linear-gradient(180deg,#fff,#e9e6ef);color:#0a0a0d;box-shadow:inset 0 1px 0 #fff,0 4px 0 #b9b4c4,0 8px 14px rgba(0,0,0,.3)}
+.hero .no{background:#0a0a0d;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 4px 0 #000,0 8px 14px rgba(0,0,0,.3)}
+.hero .yes::after{content:" · Sí"}.hero .no::after{content:" · No"}
 </style>
 <div class="ob" id="ob"><div class="in" id="obin"></div></div>
 <script>
@@ -305,7 +321,7 @@ const BASE=[
 ];
 const B=900; // liquidez LMSR
 const NAMES=['Valeria','Diego','Ximena','Emilio','Regina','Mateo','Fer','Santi','Renata','Leo','Camila','Iker','Sofi','Toño'];
-const COL=['#c6f432','#ff3b5c','#8b5cf6','#f4efff','#ffb84d','#4de0ff'];
+const COL=['#2de2b6','#ff2d87','#ff5fa3','#f6f4f1','#ffb84d','#4de0ff'];
 // Jugadores de ejemplo con sus picks y su P/L
 const PLAYERS=NAMES.map((n,i)=>{const r=k=>((i+1)*9301+k*49297)%233280/233280;
  const picks=BASE.filter((m,j)=>r(j)>.55).slice(0,4).map((m,j)=>({id:m.id,side:r(j+20)<m.p+.1?'y':'n',amt:[100,250,500,1000][Math.floor(r(j+40)*4)]}));
@@ -338,11 +354,11 @@ const $=s=>document.querySelector(s);
 const meta=id=>BASE.find(m=>m.id===id);
 
 function chart(h,w=320,hgt=90){let lo=Math.min(...h),hi=Math.max(...h);const pad=Math.max(.04,(hi-lo)*.25);lo=Math.max(0,lo-pad);hi=Math.min(1,hi+pad);const pts=h.map((v,i)=>[i/(h.length-1)*w,hgt-6-(v-lo)/(hi-lo||1)*(hgt-12)]);const d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('');const l=pts[pts.length-1];
- return `<svg class="ch" viewBox="0 0 ${w} ${hgt}" preserveAspectRatio="none"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c6f432" stop-opacity=".35"/><stop offset="1" stop-color="#c6f432" stop-opacity="0"/></linearGradient></defs><path d="${d}L${w} ${hgt}L0 ${hgt}Z" fill="url(#g)"/><path d="${d}" fill="none" stroke="#c6f432" stroke-width="2.5" vector-effect="non-scaling-stroke"/><circle cx="${l[0]}" cy="${l[1]}" r="4" fill="#c6f432"/></svg>`}
+ return `<svg class="ch" viewBox="0 0 ${w} ${hgt}" preserveAspectRatio="none"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2de2b6" stop-opacity=".35"/><stop offset="1" stop-color="#2de2b6" stop-opacity="0"/></linearGradient></defs><path d="${d}L${w} ${hgt}L0 ${hgt}Z" fill="url(#g)"/><path d="${d}" fill="none" stroke="#2de2b6" stroke-width="2.5" vector-effect="non-scaling-stroke"/><circle cx="${l[0]}" cy="${l[1]}" r="4" fill="#2de2b6"/></svg>`}
 
 let tab='home',cat='todo';
 function card(m){const k=S.mk[m.id],p=price(m.id);const r=k.res;
- return `<div class="m" id="m-${m.id}"><div class="top" data-open="${m.id}"><div class="ic">${svg(m.cat,'#c6f432')}</div><h3>${m.q}</h3><div class="ring" style="--v:${(r?(r==='y'?1:0):p)*100}"><b>${r?(r==='y'?'Sí':'No'):Math.round(p*100)+'%'}</b></div></div>
+ return `<div class="m" id="m-${m.id}"><div class="top" data-open="${m.id}"><div class="ic">${svg(m.cat,'#2de2b6')}</div><h3>${m.q}</h3><div class="ring" style="--v:${(r?(r==='y'?1:0):p)*100}"><b>${r?(r==='y'?'Sí':'No'):Math.round(p*100)+'%'}</b></div></div>
  <div class="bar"><i style="width:${(r?(r==='y'?1:0):p)*100}%"></i></div>
  ${r?'':`<div class="yn"><button class="yes" data-buy="${m.id}" data-side="y">${S.mode==='t'?'Compra ':''}Sí ${Math.round(p*100)}¢</button><button class="no" data-buy="${m.id}" data-side="n">${S.mode==='t'?'Compra ':''}No ${Math.round((1-p)*100)}¢</button></div>`}
  <div class="meta"><span>${mx(k.vol)} MXN operados</span><span>Cierra ${m.end}</span></div><span class="src">Se resuelve con ${m.src}</span></div>`}
@@ -350,7 +366,7 @@ function card(m){const k=S.mk[m.id],p=price(m.id);const r=k.res;
 function home(){const h=BASE.find(m=>m.id==='dolar');const p=price(h.id);
  const list=BASE.filter(m=>cat==='todo'||m.cat===cat);
  return `<div class="wrap">
- <div class="hero" data-open="${h.id}"><span class="tag">Lo más jugado</span><h2>${h.q}</h2><div class="big">${pc(p)}<small>probabilidad</small></div>${chart(S.mk[h.id].h)}<span class="src" style="background:rgba(0,0,0,.25);color:#fff;margin:0 0 12px">Se resuelve con ${h.src}</span><div class="yn"><button class="yes" data-buy="${h.id}" data-side="y">Sí</button><button class="no" data-buy="${h.id}" data-side="n">No</button></div></div>
+ <div class="hero" data-open="${h.id}"><span class="tag">Lo más jugado</span><h2>${h.q}</h2><div class="big">${pc(p)}<small>probabilidad</small></div>${chart(S.mk[h.id].h)}<span class="src" style="background:rgba(0,0,0,.25);color:#fff;margin:0 0 12px">Se resuelve con ${h.src}</span><div class="yn"><button class="yes" data-buy="${h.id}" data-side="y">${Math.round(p*100)}¢</button><button class="no" data-buy="${h.id}" data-side="n">${Math.round((1-p)*100)}¢</button></div></div>
  ${S.bal<1&&!Object.keys(S.pos).length?`<div class="promo v"><div><b>Deposita y empieza</b><small>SPEI, OXXO, tarjeta o Mercado Pago</small></div><button data-dep>Depositar</button></div>`:''}
  <div class="promo"><div><b>0% de comisión</b><small>tus primeros 90 días</small></div><button data-ref>Invitar</button></div>
  <div class="cats">${CATS.map(([k,n])=>`<button data-cat="${k}" class="${k===cat?'on':''}">${svg(k)}${n}</button>`).join('')}</div>
@@ -358,15 +374,15 @@ function home(){const h=BASE.find(m=>m.id==='dolar');const p=price(h.id);
  <p class="demo">Maqueta · mercados y dinero de prueba</p></div>`}
 
 function value(){let v=0;for(const [id,ps] of Object.entries(S.pos)){for(const s of ['y','n'])if(ps[s]>0)v+=ps[s]*(s==='y'?price(id):1-price(id))}return v}
-function port(){const rows=[];for(const [id,ps] of Object.entries(S.pos))for(const s of ['y','n'])if(ps[s]>.01){const m=meta(id);const now=ps[s]*(s==='y'?price(id):1-price(id));const g=now-ps[s+'c'];rows.push(`<div class="pos" data-open="${id}"><div class="ic">${svg(m.cat,'#c6f432')}</div><div class="t">${m.q}<small><span class="chip ${s==='y'?'yes':'no'}">${s==='y'?'Sí':'No'}</span> ${fmt(ps[s])} acciones · si atinas: ${mx(ps[s])}</small></div><div class="pct"><b style="font-size:18px">${mx(now)}</b><small class="${g>=0?'up':'dn'}">${g>=0?'+':''}${mx(g)}</small></div></div>`)}
+function port(){const rows=[];for(const [id,ps] of Object.entries(S.pos))for(const s of ['y','n'])if(ps[s]>.01){const m=meta(id);const now=ps[s]*(s==='y'?price(id):1-price(id));const g=now-ps[s+'c'];rows.push(`<div class="pos" data-open="${id}"><div class="ic">${svg(m.cat,'#2de2b6')}</div><div class="t">${m.q}<small><span class="chip ${s==='y'?'yes':'no'}">${s==='y'?'Sí':'No'}</span> ${fmt(ps[s])} acciones · si atinas: ${mx(ps[s])}</small></div><div class="pct"><b style="font-size:18px">${mx(now)}</b><small class="${g>=0?'up':'dn'}">${g>=0?'+':''}${mx(g)}</small></div></div>`)}
  return `<div class="wrap"><div class="stats"><div class="stat"><small>Saldo</small><b>${mx(S.bal)}</b></div><div class="stat"><small>En posiciones</small><b>${mx(value())}</b></div><div class="stat"><small>Ganado</small><b class="up">${mx(S.won)}</b></div><div class="stat"><small>Predicciones</small><b>${S.trades}</b></div></div>
  <div class="wal"><button class="yes" data-dep>Depositar</button><button class="copy" id="wd" style="margin:0;min-height:50px">Retirar por SPEI</button></div>
- <h2 class="sec">Mis predicciones</h2>${rows.join('')||`<div class="empty">${svg('dinero','#6c3bff')}<p>Todavía no tienes predicciones.<br>Elige Sí o No en un mercado.</p></div>`}
+ <h2 class="sec">Mis predicciones</h2>${rows.join('')||`<div class="empty">${svg('dinero','#ff2d87')}<p>Todavía no tienes predicciones.<br>Elige Sí o No en un mercado.</p></div>`}
  ${S.orders.length?`<h2 class="sec">Órdenes límite abiertas</h2>${S.orders.map((o,i)=>`<div class="pos"><div class="t">${meta(o.id).q}<small><span class="chip ${o.side==='y'?'yes':'no'}">${o.side==='y'?'Sí':'No'}</span> ${mx(o.amt)} a ${o.px}¢ o menos</small></div><button class="fol on" data-cancel="${i}">Cancelar</button></div>`).join('')}`:''}
  <button class="sim" id="reset">Reiniciar demo</button></div>`}
 
 function rank(){const me=S.bal+value();const others=NAMES.map((n,i)=>({n,v:Math.round(5200-i*330+((i*7919)%260))}));const all=[...others,{n:'Tú',v:Math.round(me),me:1}].sort((a,b)=>b.v-a.v);
- const col=['#c6f432','#ff3b5c','#8b5cf6','#f4efff','#ffb84d'];const av=(r,i)=>`<div class="av" style="background:${r.me?'#c6f432':col[i%5]}">${r.n[0]}</div>`;
+ const col=['#2de2b6','#ff2d87','#ff5fa3','#f6f4f1','#ffb84d'];const av=(r,i)=>`<div class="av" style="background:${r.me?'#2de2b6':col[i%5]}">${r.n[0]}</div>`;
  const t=all.slice(0,3);
  return `<div class="wrap"><h2 class="sec">Top de la semana</h2><div class="pod">${[t[1],t[0],t[2]].map((r,j)=>`<div style="height:${[130,160,115][j]}px">${av(r,j)}${r.n}<b>${mx(r.v)}</b></div>`).join('')}</div>
  ${all.map((r,i)=>`<div class="rk ${r.me?'me':''}"><span class="n">${i+1}</span>${av(r,i)}<span class="nm" ${r.me?'':`data-prof="p${NAMES.indexOf(r.n)}" style="cursor:pointer"`}>${r.n}</span><b class="num">${mx(r.v)}</b></div>`).join('')}
@@ -384,26 +400,26 @@ function social(){
  const seg=`<div class="seg"><button data-sub="feed" class="${sub==='feed'?'on':''}">Picks de amigos</button><button data-sub="find" class="${sub==='find'?'on':''}">Buscar gente</button></div>`;
  if(sub==='find')return `<div class="wrap">${seg}${PLAYERS.map(p=>`<div class="pl">${avatar(p.n,p.c)}<div class="nm" data-prof="${p.id}">${p.n}<small><span class="${p.pnl>=0?'up':'dn'}">${p.pnl>=0?'+':''}${mx(p.pnl)} P/L</span> · atina ${p.win}%</small></div>${folBtn(p.id)}</div>`).join('')}<p class="demo">Jugadores de ejemplo</p></div>`;
  const feed=S.fol.map(pl).filter(Boolean).flatMap(p=>p.picks.map((k,j)=>[j,pickCard(p,k)])).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
- return `<div class="wrap">${seg}${feed.join('')||`<div class="empty">${svg('show','#6c3bff')}<p>Sigue a alguien para ver sus picks.</p></div>`}<p class="demo">Jugadores de ejemplo</p></div>`}
+ return `<div class="wrap">${seg}${feed.join('')||`<div class="empty">${svg('show','#ff2d87')}<p>Sigue a alguien para ver sus picks.</p></div>`}<p class="demo">Jugadores de ejemplo</p></div>`}
 
 function render(){$('#view').innerHTML=tab==='home'?home():tab==='port'?port():tab==='social'?social():rank();$('#bal').textContent=mx(S.bal);$('#mode').className='mode '+S.mode;
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab))}
 
 let cur=null,side='y',amt=50;
 function open(id,s){cur=id;lim=null;if(s)side=s;
- $('#panel').innerHTML=`<div id="trade"></div><div class="chat"><h3>${svg('show','#c6f432').replace('<svg','<svg width="20" height="20"')}Chat del mercado <small id="online"></small></h3><div class="msgs" id="msgs"></div><form class="send" id="send"><input id="txt" maxlength="200" placeholder="¿Tú qué opinas?" autocomplete="off"><button aria-label="Enviar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1b0b3a" stroke-width="2.5"><path d="M4 12l16-8-6 16-2-7z"/></svg></button></form></div>`;
+ $('#panel').innerHTML=`<div id="trade"></div><div class="chat"><h3>${svg('show','#2de2b6').replace('<svg','<svg width="20" height="20"')}Chat del mercado <small id="online"></small></h3><div class="msgs" id="msgs"></div><form class="send" id="send"><input id="txt" maxlength="200" placeholder="¿Tú qué opinas?" autocomplete="off"><button aria-label="Enviar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0a0a0d" stroke-width="2.5"><path d="M4 12l16-8-6 16-2-7z"/></svg></button></form></div>`;
  drawSheet();drawChat();$('#sheet').classList.add('open')}
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 function drawChat(){if(!cur)return;const all=[...seedChat(cur),...(S.chat[cur]||[])].slice(-40);const ps=S.pos[cur]||{};
  $('#online').textContent=(12+cur.length*7)+' en línea';
- $('#msgs').innerHTML=all.map(c=>{const me=c.p==='me';const p=me?{n:'Tú',c:'#c6f432'}:pl(c.p);const s=me?(ps.y>.01?'y':ps.n>.01?'n':null):c.s;
+ $('#msgs').innerHTML=all.map(c=>{const me=c.p==='me';const p=me?{n:'Tú',c:'#2de2b6'}:pl(c.p);const s=me?(ps.y>.01?'y':ps.n>.01?'n':null):c.s;
   return `<div class="msg ${me?'mine':''}">${avatar(p.n,p.c)}<div class="bub"><b ${me?'':`data-prof="${c.p}"`}>${p.n}</b>${s?`<span class="chip ${s==='y'?'yes':'no'}">${s==='y'?'Sí':'No'}</span>`:''}${esc(c.t)}</div></div>`}).join('');
  const b=$('#msgs');b.scrollTop=b.scrollHeight}
 function drawSheet(){const m=meta(cur),k=S.mk[cur],p=price(cur);const ps=S.pos[cur]||{};
  const amts=[50,100,250,500];if(amt>S.bal)amt=amts.filter(a=>a<=S.bal).pop()||0;
  const sh=amt>0?sharesFor(cur,side,amt):0;
  const own=(ps.y||0)>.01||(ps.n||0)>.01;
- $('#trade').innerHTML=`<div class="grab"></div><div style="display:flex;gap:10px;align-items:center"><div class="ic">${svg(m.cat,'#c6f432')}</div><small style="color:var(--mute)">Cierra ${m.end} · ${mx(k.vol)} MXN</small></div>
+ $('#trade').innerHTML=`<div class="grab"></div><div style="display:flex;gap:10px;align-items:center"><div class="ic">${svg(m.cat,'#2de2b6')}</div><small style="color:var(--mute)">Cierra ${m.end} · ${mx(k.vol)} MXN</small></div>
  <h2>${m.q}</h2><div class="big num" style="font-size:40px;color:var(--lime)">${k.res?(k.res==='y'?'Salió Sí':'Salió No'):pc(p)+' <small style="font:500 14px Inter;color:var(--ink)">probabilidad</small>'}</div><span class="src">Se resuelve con ${m.src}</span>${chart(k.h,320,150)}${S.mode==='t'&&!k.res?trader(p):''}
  ${k.res?'':`<div class="side"><button class="yes ${side==='y'?'on':''}" data-side2="y">Sí · ${Math.round(p*100)}¢</button><button class="no ${side==='n'?'on':''}" data-side2="n">No · ${Math.round((1-p)*100)}¢</button></div>
  <div class="amts">${amts.map(a=>`<button data-amt="${a}" class="${a===amt?'on':''}" ${a>S.bal?'disabled style="opacity:.35"':''}>${mx(a)}</button>`).join('')}</div>
