@@ -6,11 +6,11 @@
 <title>Certus · Predice con certeza</title>
 <meta name="claude:search" content="Maqueta de Certus, un mercado de predicción para México estilo Kalshi con diseño cobalto inspirado en la talavera. Tiene intro animada, portafolio, carrusel de mercados ilustrados, mercado de varios equipos de Liga MX, boleto de compra con teclado, modo trader con libro de órdenes, chat por mercado, social, ranking y registro con depósito en pesos. Todo es de prueba.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#030816">
+<meta name="theme-color" content="#050506">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#030816;--bg2:#060f2b;--card:#0a1533;--card2:#101f4a;--glow:#122c86;--glass:rgba(3,8,22,.62);--navbg:rgba(10,21,51,.84);--g1:#2347d8;--g2:#08133a;--a1:#ffd466;--a2:#ffb31a;--on:#2a1a00;--logo:#2f57ff;--line:rgba(255,255,255,.09);--text:#eef2ff;--mute:#8b98c4;--cob:#3d63ff;--gold:#ffc23d;--yes:#3be3a5;--no:#ff6f81;--yes-ink:#04261a;--no-ink:#3a0710;
+:root{color-scheme:dark;--bg:#050506;--bg2:#0b0b0d;--card:#111114;--card2:#1a1a1f;--glow:#0c1a52;--glass:rgba(5,5,6,.62);--navbg:rgba(17,17,20,.86);--g1:#2a55ff;--g2:#0f2a99;--a1:#ffd466;--a2:#ffb31a;--on:#2a1a00;--logo:#2f57ff;--line:rgba(255,255,255,.09);--text:#f4f5f8;--mute:#9a9ca8;--cob:#3d63ff;--gold:#ffc23d;--yes:#3be3a5;--no:#ff6f81;--yes-ink:#04261a;--no-ink:#3a0710;
 --tal:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1.4'%3E%3Ccircle cx='32' cy='32' r='7'/%3E%3Cpath d='M32 6c7 9 7 17 0 26c-7-9-7-17 0-26zM32 58c7-9 7-17 0-26c-7 9-7 17 0 26zM6 32c9-7 17-7 26 0c-9 7-17 7-26 0zM58 32c-9-7-17-7-26 0c9 7 17 7 26 0z'/%3E%3Cpath d='M0 0q8 0 8 8M64 0q-8 0-8 8M0 64q8 0 8-8M64 64q-8 0-8-8'/%3E%3C/g%3E%3C/svg%3E")}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 Geist,system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
@@ -76,8 +76,11 @@ header{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-are
 nav.tb{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:calc(100% - 24px);max-width:456px;display:grid;grid-template-columns:repeat(4,1fr);padding:6px;border-radius:24px;z-index:30;background:var(--navbg);backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);border:1px solid var(--line);box-shadow:0 20px 40px -10px rgba(0,0,0,.6)}
 nav.tb button{display:grid;place-items:center;gap:3px;min-height:54px;border-radius:18px;color:var(--mute);font-size:11.5px;font-weight:600}
 nav.tb button .i{width:22px;height:22px}
-nav.tb button.on{color:var(--text);background:rgba(255,255,255,.08)}
-nav.tb button.on .i{color:var(--gold)}
+nav.tb{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.03)),var(--card2)!important;border:1px solid rgba(255,255,255,.16)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 18px 44px rgba(0,0,0,.75),0 0 0 1px rgba(0,0,0,.35)!important}
+nav.tb button{color:rgba(255,255,255,.72)}
+nav.tb button.on{color:var(--on);background:linear-gradient(180deg,var(--a1),var(--a2));box-shadow:0 8px 18px -8px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.45)}
+nav.tb button.on .i{color:var(--on)}
+.app::after{content:"";position:fixed;left:0;right:0;bottom:0;height:120px;background:linear-gradient(transparent,var(--bg) 70%);pointer-events:none;z-index:25}
 </style>
 <nav class="tb">
  <button data-tab="home" class="on"><svg class="i"><use href="#i-house"/></svg>Inicio</button>
@@ -632,7 +635,7 @@ function obNext(a){
  if(a==='skip'){S.ob=1;save();$('#ob').classList.remove('open');render()}}
 
 /* ---------- Colores ---------- */
-const THEMES=[['','Talavera (actual)','Azul casi negro con oro',['#030816','#2347d8','#ffc23d','#3be3a5']],['navy','Midnight navy','Más calmado, tipo Revolut',['#0b1220','#1a2540','#4c7dff','#3be3a5']],['mint','Grafito + menta','Tipo Kalshi modo oscuro',['#101113','#222529','#2fd38a','#ff5a5f']],['teal','Teal + arena','Premium y único',['#06262a','#124046','#e8c07d','#4ee0b5']],['rosa','Negro + rosa mexicano','Atrevido y joven',['#0a0a0c','#1e1e24','#ff2d87','#3be3a5']]];
+const THEMES=[['','Negro + cobalto y oro','Negro con acentos azul y oro',['#050506','#2a55ff','#ffc23d','#3be3a5']],['navy','Midnight navy','Más calmado, tipo Revolut',['#0b1220','#1a2540','#4c7dff','#3be3a5']],['mint','Grafito + menta','Tipo Kalshi modo oscuro',['#101113','#222529','#2fd38a','#ff5a5f']],['teal','Teal + arena','Premium y único',['#06262a','#124046','#e8c07d','#4ee0b5']],['rosa','Negro + rosa mexicano','Atrevido y joven',['#0a0a0c','#1e1e24','#ff2d87','#3be3a5']]];
 let TH='';try{TH=localStorage.getItem('certus-color')||''}catch(e){}
 const setTheme=t=>{TH=t;if(t)document.documentElement.dataset.c=t;else delete document.documentElement.dataset.c;try{localStorage.setItem('certus-color',t)}catch(e){};const mc=document.querySelector('meta[name=theme-color]');if(mc)mc.content=(THEMES.find(x=>x[0]===t)||THEMES[0])[3][0]};
 setTheme(TH);
