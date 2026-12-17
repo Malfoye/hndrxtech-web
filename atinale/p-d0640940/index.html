@@ -392,8 +392,8 @@ nav.tb button.on .i{color:var(--on)}
 <div class="ov" id="ob"><div class="in" id="obin"></div></div>
 <div class="ov" id="sr"><div class="in srch"><div style="display:flex;gap:8px;align-items:center;margin-bottom:6px"><input id="q" type="search" placeholder="Busca: dólar, América, Banxico…" autocomplete="off" aria-label="Buscar mercados"><button class="hb" id="sclose" aria-label="Cerrar búsqueda"><svg class="i"><use href="#i-x"/></svg></button></div><div class="res" id="sres"></div></div></div>
 <style>
-.cp{position:fixed;inset:0;z-index:90;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.5)}
-.cp.open{display:flex}
+.cpk{position:fixed;inset:0;z-index:90;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.5)}
+.cpk.open{display:flex}
 .cpi{width:100%;max-width:480px;background:var(--card);border-radius:28px 28px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));border:1px solid var(--line);animation:upx .3s cubic-bezier(.3,.7,.2,1)}
 @keyframes upx{from{transform:translateY(40px);opacity:0}}
 .cpi h3{font-size:19px;margin-bottom:4px}.cpi p{color:var(--mute);margin:0 0 12px;font-size:14px}
@@ -402,7 +402,7 @@ nav.tb button.on .i{color:var(--on)}
 .sw .dt{display:flex;flex:none}.sw .dt i{width:26px;height:26px;border-radius:50%;margin-left:-8px;border:2px solid var(--card)}.sw .dt i:first-child{margin-left:0}
 .sw b{display:block}.sw small{color:var(--mute)}
 </style>
-<div class="cp" id="cp"><div class="cpi" role="dialog" aria-label="Colores"><h3>Colores de Certus</h3><p>Prueba las 5 opciones en vivo. Se guarda en este navegador.</p><div id="cpl"></div></div></div>
+<div class="cpk" id="cp"><div class="cpi" role="dialog" aria-label="Colores"><h3>Colores de Certus</h3><p>Prueba las 5 opciones en vivo. Se guarda en este navegador.</p><div id="cpl"></div></div></div>
 <div class="toast" id="toast" role="status"><svg class="i"><use href="#i-check"/></svg><span id="tt"></span></div>
 
 <script>
