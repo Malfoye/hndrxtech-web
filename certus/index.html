@@ -417,6 +417,15 @@ nav.tb button.on .i{color:#fff}
 @keyframes clipin{to{clip-path:inset(-10px -10px -10px -10px)}}
 .msg.me .tag{background:#fff!important;color:var(--cob)!important}
 .apy .r b{font-size:15px!important;white-space:nowrap}.apy>div:not(.r){flex:1;min-width:0}.apy .r{flex:none}
+/* Certus Pro */
+.probn{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:12px 12px 12px 14px;border-radius:20px;background:linear-gradient(135deg,var(--a1),var(--a2));color:var(--on);text-align:left;box-shadow:0 12px 26px -14px rgba(217,154,0,.9)}
+.probn .ib{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:rgba(255,255,255,.45);flex:none}
+.probn .pt{flex:1}.probn b{display:block;font-size:15.5px}.probn small{display:block;font-size:12.5px;line-height:1.3;opacity:.85}
+.probn .pg{flex:none;font-weight:800;font-size:13px;padding:8px 12px;border-radius:12px;background:var(--on);color:var(--a1)}
+.apyb{flex:none;min-height:38px;padding:0 12px;border-radius:12px;background:#fff;color:#0a7a55;font-weight:800;font-size:13px}
+.apyb.sm{background:linear-gradient(180deg,var(--a1),var(--a2));color:var(--on)}
+.fdb{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:18px;background:linear-gradient(135deg,var(--a1),var(--a2));color:var(--on);margin-bottom:14px;font-size:13.5px;line-height:1.3}.fdb b{display:block;font-size:15px}.fdb .i{width:26px;height:26px;flex:none}
+.proh h3{display:flex;align-items:center;gap:8px}.proh h3 .i{width:28px;height:28px}
 /* Encabezado: campana y ajustes */
 header .hb{width:40px;height:40px;position:relative;border-radius:13px}
 .nb{position:absolute;top:7px;right:8px;width:9px;height:9px;border-radius:50%;background:var(--no);box-shadow:0 0 0 2px #fff;display:none}.nb.on{display:block}
@@ -723,7 +732,8 @@ const fresh=()=>({bal:0,ob:0,mode:'f',orders:[],pos:{},saved:[],fol:['p0','p3','
  ax:Object.fromEntries(AS.map(a=>{const h=ahist(a);return [a.s,{px:a.px,h,o:h[0]}]})),
  inv:{},cad:[],intr:0,refs:0,wd:{d:'',u:0},dm:{},
  set:{notif:1,goals:1,apy:1,bio:1,inst:1},
- nt:[{ic:'percent',t:'Tu saldo ya genera 3.65% anual',b:'Cada peso que no uses gana intereses todos los días.',ts:now()-36e5},{ic:'gift',t:'Invita y gana $500',b:'Cuando tu amigo haga su primer depósito.',ts:now()-72e5},{ic:'radio',t:'En vivo: Real Madrid vs Barcelona',b:'El partido ya empezó. Predice minuto a minuto.',ts:now()-6e5}]});
+ pro:0,
+ nt:[{ic:'crown',t:'Con Certus Pro tu saldo gana 3.65% anual',b:'Y te regalamos $500 por cada $5,000 que predigas.',ts:now()-36e5},{ic:'gift',t:'Invita y gana $500',b:'Cuando tu amigo haga su primer depósito.',ts:now()-72e5},{ic:'radio',t:'En vivo: Real Madrid vs Barcelona',b:'El partido ya empezó. Predice minuto a minuto.',ts:now()-6e5}]});
 try{S=JSON.parse(localStorage.getItem('certus4'))}catch(e){}
 if(!S||!S.mk||!S.ax||BASE.some(m=>!S.mk[m.id])){S=fresh();for(const g of GAMES){const l=S.lv[g.id];if(l&&l.t>.34&&S.mk[g.id+'-g30'])S.mk[g.id+'-g30'].res=l.sh+l.sa>0?'y':'n'}}
 const save=()=>{try{localStorage.setItem('certus4',JSON.stringify(S))}catch(e){}};
@@ -741,6 +751,8 @@ const invValue=()=>Object.entries(S.inv).reduce((t,[s,h])=>t+h.u*S.ax[s].px,0);
 const invCost=()=>Object.values(S.inv).reduce((t,h)=>t+h.c,0);
 function value(){let v=0;for(const [id,ps] of Object.entries(S.pos)){for(const s of ['y','n'])if(ps[s]>0)v+=ps[s]*pside(id,s)}return v+S.orders.reduce((t,o)=>t+o.amt,0)+S.cad.filter(c=>!c.done).reduce((t,c)=>t+c.amt,0)+invValue()}
 const total=()=>S.bal+value();
+const BON=5000,BONV=500,FDMAX=1000;
+function addSpend(a){if(!S.pro)return;S.bacc=(S.bacc||0)+a;while(S.bacc>=BON){S.bacc-=BON;S.bal+=BONV;S.bons=(S.bons||0)+BONV;notify('gift',`Bono Pro: +${mx(BONV)}`,`Llegaste a ${mx(BON)} en predicciones. Te regalamos ${mx(BONV)}.`);toast(`Bono Pro: +${mx(BONV)} a tu saldo`)}}
 function notify(ic,t,b,m){S.nt.unshift({ic,t,b,m,ts:now()});if(S.nt.length>40)S.nt.pop();badge()}
 const badge=()=>{const e=$('#nbadge');if(e)e.classList.toggle('on',S.nt.some(n=>!n.r))};
 
@@ -838,8 +850,9 @@ function home(){const fe=BASE.filter(m=>m.feat);const tot=total();const movers=B
  const mvh=movers.map(([m,d])=>`<span data-open="${m.id}" style="cursor:pointer"><b>${m.s}</b> ${Math.round(price(m.id)*100)}% <em class="${d>=0?'up':'dn'}">${d>=0?'▲':'▼'} ${Math.abs(d)} pts</em></span>`).join('');
  const g=tot-(S.ph[0]??tot);const lvn=GAMES.filter(x=>S.lv[x.id]&&!S.lv[x.id].fin).length;
  return `<div class="wrap">
- <section class="pf"><small>Tu portafolio</small><div class="v" id="pfv">${mx(tot)}</div>${dchipM(g)}<button class="apyp" data-tab="port">${I('percent')}3.65% anual sobre tu saldo</button>${S.ph.length>3?spark(S.ph.slice(-40),'#ffffff'):''}
+ <section class="pf"><small>Tu portafolio</small><div class="v" id="pfv">${mx(tot)}</div>${dchipM(g)}<button class="apyp" data-pro>${I(S.pro?'crown':'percent')}${S.pro?'Pro · 3.65% anual activo':'3.65% anual con Certus Pro'}</button>${S.ph.length>3?spark(S.ph.slice(-40),'#ffffff'):''}
  <div class="acts"><button data-dep>${I('plus')}Depositar</button><button data-wd>${I('arrow-up-right')}Retirar</button><button data-ref>${I('gift')}Invitar</button></div></section>
+ ${S.pro?'':`<button class="probn" data-pro><span class="ib">${I('crown')}</span><span class="pt"><b>Certus Pro</b><small>3.65% anual sobre tu saldo y $500 de bono por cada $5,000 que predigas</small></span><span class="pg">Probar gratis</span></button>`}
  <div class="mv" aria-label="Mayores cambios"><div class="tr">${mvh}${mvh}</div></div>
  <div class="sec"><h2>Destacados</h2></div>
  <div class="carw"><button class="cnav prev" data-cn="-1" aria-label="Anterior">${I('chevron-left')}</button><div class="car" id="car">${fe.map(feat).join('')}</div><button class="cnav next" data-cn="1" aria-label="Siguiente">${I('chevron-right')}</button></div><div class="dots" id="cdots">${fe.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>
@@ -858,7 +871,7 @@ function home(){const fe=BASE.filter(m=>m.feat);const tot=total();const movers=B
   <button class="tile" data-ref><span class="ib" style="background:rgba(14,159,110,.16);color:var(--yes)">${I('gift')}</span><b>Invita y gana $500</b><small>Cuando tu amigo haga su primer depósito</small></button>
   <button class="tile" data-tab="inv"><span class="ib" style="background:rgba(42,85,255,.16);color:var(--cob)">${I('chart-line')}</span><b>Invertir</b><small>Cripto, acciones, índices y divisas</small></button>
   <button class="tile" data-priv><span class="ib" style="background:rgba(229,72,77,.14);color:var(--no)">${I('users')}</span><b>Mercados privados</b><small>Crea uno para tu grupo, oficina o uni</small></button>
-  <button class="tile" data-pro><span class="ib" style="background:rgba(217,154,0,.18);color:var(--gold)">${I('crown')}</span><b>Certus Pro</b><small>Mercados exclusivos y analítica</small></button>
+  <button class="tile" data-pro><span class="ib" style="background:rgba(217,154,0,.18);color:var(--gold)">${I('crown')}</span><b>Certus Pro</b><small>3.65% anual, bonos de $500 y mercados exclusivos</small></button>
  </div>
  <div class="sec"><h2>Pronosticadores destacados</h2><button data-social="rank">Ranking ${I('chevron-right')}</button></div>
  <div class="fc">${PLAYERS.slice().sort((a,b)=>b.win-a.win).slice(0,8).map(p=>`<div class="fcc">${avatar(p.n,p.g)}<b data-prof="${p.id}" style="cursor:pointer">${p.n}${vf(p)}</b><small>${p.spec}</small><div class="pc2">${p.win}% aciertos</div>${folBtn(p.id)}</div>`).join('')}</div>
@@ -902,14 +915,14 @@ function port(){const rows=[];for(const [id,ps] of Object.entries(S.pos))for(con
  const cads=S.cad.slice().reverse().map((c)=>{const i=S.cad.indexOf(c);return `<div class="ccard"><div class="ch">${I('link')}<b>${esc(c.n)}</b><span class="mxp">${(c.pay/c.amt).toFixed(1)}x</span></div>${c.l.map(([id,s])=>{const r=S.mk[id].res;return `<div class="cl">${tagH(id,s)}<span>${meta(id).s}</span>${r?(r===s?`<b class="up">✓</b>`:`<b class="dn">✕</b>`):''}</div>`}).join('')}
   <div class="crw"><span>Pagaste ${mx(c.amt)} · ${c.done?(c.won?`<b class="up">Ganaste ${mx(c.pay)}</b>`:'<b class="dn">No se cumplió</b>'):`si se cumple recibes <b>${mx(c.pay)}</b>`}</span>${c.done?'':`<button class="fol on" data-cres="${i}">Demo: resolver</button>`}</div></div>`}).join('');
  return `<div class="ph"><div class="pbig"><small>Valor total</small><div class="v" id="pfv">${mx(tot)}</div><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chg up">${I('wallet')}Saldo ${mx(S.bal)}</span><span class="chg up" style="color:var(--gold);background:rgba(217,154,0,.12)">${I('target')}En juego ${mx(value()-iv)}</span>${iv?`<span class="chg up" style="color:var(--cob);background:rgba(42,85,255,.1)">${I('chart-line')}Invertido ${mx(iv)}</span>`:''}</div>${S.ph.length>3?spark(S.ph.slice(-60),'#0e9f6e'):''}</div>
- <div class="apy"><span class="ib">${I('percent')}</span><div><b>Rendimiento 3.65% anual</b><small>${S.set.apy?`Tu saldo sin usar gana intereses diario. ≈ ${mx2(S.bal*.0365/12)} al mes.`:'Apagado. Actívalo en Ajustes.'}</small></div><div class="r"><small>Ganado</small><b id="intv">$${S.intr.toFixed(4)}</b></div></div>
+ <div class="apy"><span class="ib">${I('percent')}</span><div><b>Rendimiento 3.65% anual ${S.pro?'':'· Pro'}</b><small>${!S.pro?`Solo con Certus Pro. Con tu saldo ganarías ≈ ${mx2(S.bal*.0365/12)} al mes.`:S.set.apy?`Tu saldo sin usar gana intereses diario. ≈ ${mx2(S.bal*.0365/12)} al mes.`:'Apagado. Actívalo en Ajustes.'}</small></div>${S.pro?`<div class="r"><small>Ganado</small><b id="intv">$${S.intr.toFixed(4)}</b></div>`:`<button class="apyb" data-pro>Activar Pro</button>`}</div>
  <div class="qa"><button data-dep><span class="ib" style="background:var(--gold);color:var(--on)">${I('plus')}</span>Depositar</button><button data-wd><span class="ib" style="background:rgba(42,85,255,.18);color:var(--cob)">${I('zap')}</span>Retirar</button><button data-ref><span class="ib" style="background:rgba(14,159,110,.18);color:var(--yes)">${I('gift')}</span>Invita, gana $500</button></div>
  <div class="sec"><h2>Mis predicciones</h2><span style="color:var(--mute);font-size:13px">${S.trades} hechas · ${mx(S.won)} ganado</span></div>
  ${rows.join('')||`<div class="empty">${I('target')}<p style="margin:4px 0 0">Aún no tienes predicciones.<br>Elige Sí o No en un mercado.</p></div>`}
  ${S.cad.length?`<div class="sec"><h2>Mis cadenas</h2></div>${cads}`:''}
  ${iv?`<button class="lnk" data-tab="inv"><span class="ib" style="background:rgba(42,85,255,.14);color:var(--cob)">${I('chart-line')}</span><div><b>Inversiones · ${mx(iv)}</b><small>Cripto, acciones, índices y divisas</small></div>${I('chevron-right')}</button>`:''}
  ${S.orders.length?`<div class="sec"><h2>Órdenes límite</h2></div>${S.orders.map((o,i)=>`<div class="pos"><div class="th">${art(meta(o.id).art,o.id)}</div><div class="t">${meta(o.id).q}<small>${tagH(o.id,o.side)}${mx(o.amt)} a ${o.px}¢ o menos</small></div><button class="fol on" style="width:auto;padding:0 12px" data-cancel="${i}">Cancelar</button></div>`).join('')}`:''}
- <div class="pro"><h3>${I('crown')}Certus Pro · $149/mes</h3><ul><li>Mercados exclusivos</li><li>Límites de posición más altos</li><li>Analítica avanzada de tus predicciones</li></ul><button data-pro>Probar 7 días gratis</button></div>
+ <div class="pro"><h3>${I('crown')}${S.pro?'Eres Certus Pro':'Certus Pro · $149/mes'}</h3><ul><li><b>3.65% anual sobre tu saldo</b></li><li><b>$500 de bono por cada $5,000 que predigas</b></li><li>Mercados exclusivos</li><li>Límites de posición más altos</li><li>Analítica avanzada de tus predicciones</li></ul><button data-pro>${S.pro?'Ver mi membresía':'Probar 7 días gratis'}</button></div>
  <button class="lnk" data-st><span class="ib" style="background:rgba(42,85,255,.12);color:var(--cob)">${I('settings')}</span><div><b>Ajustes de la cuenta</b><small>Perfil, pagos, límites, seguridad</small></div>${I('chevron-right')}</button>
  <button class="lnk" data-beta><span class="ib" style="background:rgba(229,72,77,.16);color:var(--no)">${I('target')}</span><div><b>Creadores de Mercado Beta</b><small>Invitación con $5,000 de crédito</small></div>${I('chevron-right')}</button>
  <button class="lnk" data-help><span class="ib" style="background:rgba(37,211,102,.16);color:#25d366">${I('message-circle')}</span><div><b>Ayuda por WhatsApp</b><small>En español, horario de México</small></div>${I('chevron-right')}</button></div>`}
@@ -1030,7 +1043,7 @@ const SH={k:null};const LIM=10000;
 const today=()=>new Date().toDateString();
 function openSh(k,o={}){Object.assign(SH,{k,amt:0,side:'b',wdm:'inst'},o);$('#sh').classList.add('open');$('#sh').scrollTop=0;document.body.style.overflow='hidden';drawSh()}
 function closeSh(){$('#sh').classList.remove('open');SH.k=null;if(!D.id&&!G.id)document.body.style.overflow=''}
-function drawSh(){if(!SH.k)return;const [t,h]=({wd:shWd,ref:shRef,cad:shCad,asset:shAsset,nt:shNt,st:shSt})[SH.k]();$('#shin').innerHTML=`<div class="shh"><b>${t}</b><button class="hb" data-x aria-label="Cerrar">${I('x')}</button></div>${h}`}
+function drawSh(){if(!SH.k)return;const [t,h]=({wd:shWd,ref:shRef,cad:shCad,asset:shAsset,nt:shNt,st:shSt,pro:shPro})[SH.k]();$('#shin').innerHTML=`<div class="shh"><b>${t}</b><button class="hb" data-x aria-label="Cerrar">${I('x')}</button></div>${h}`}
 function shWd(){if(S.wd.d!==today())S.wd={d:today(),u:0};const left=LIM-S.wd.u;const a=SH.amt;const inst=SH.wdm==='inst';const over=inst&&a>left;
  return ['Retirar',`<div class="amt"><b>${mx(a)}</b><small>Disponible ${mx(S.bal)}</small></div>
  <div class="da">${[500,1000,5000].map(v=>`<button data-wa="${v}" class="${a===v?'on':''}">${mx(v)}</button>`).join('')}<button data-wa="all" class="${a&&a===Math.floor(S.bal)?'on':''}">Todo</button></div>
@@ -1039,6 +1052,10 @@ function shWd(){if(S.wd.d!==today())S.wd={d:today(),u:0};const left=LIM-S.wd.u;c
  <div class="rec"><div><small>Llega a</small><small>Tu cuenta BBVA ···· 4821 (demo)</small></div><b style="color:var(--cob);font-size:18px">${inst?'En segundos':'Hoy'}</b></div>
  <button class="cta" id="wdgo" ${a>0&&a<=S.bal&&!over?'':'disabled'}>${over?'Pasa el límite instantáneo':`Retirar ${mx(a)}`}</button>
  <p class="law">El límite de retiro instantáneo está por definir. Maqueta: dinero de prueba.</p>`]}
+function shPro(){const m=S.bal*.0365/12;return ['Certus Pro',`<div class="refh proh"><h3>${I('crown')} Pro</h3><p>$149 al mes · los primeros 7 días gratis</p></div>
+ <div class="sg">${srow('percent','3.65% anual sobre tu saldo',`El dinero que no uses gana intereses todos los días${S.bal>0?`. Con tu saldo: ≈ ${mx2(m)} al mes`:''}.`,' ')}${srow('gift','Bono de $500 cada $5,000',`Por cada $5,000 que pongas en predicciones te regalamos $500${S.pro?`. Llevas ${mx(S.bacc||0)} para el siguiente`:''}.`,' ')}${srow('sparkles','Mercados exclusivos','Mercados que solo ven los miembros Pro',' ')}${srow('target','Límites más altos','Predicciones más grandes por mercado',' ')}${srow('chart-column','Analítica avanzada','Tus aciertos por tema y tu historial',' ')}</div>
+ ${S.pro?`<p class="lvs" style="margin-top:14px"><b style="color:var(--yes)">Ya eres Pro.</b> Llevas ${'$'+S.intr.toFixed(4)} de rendimiento y ${mx(S.bons||0)} en bonos.</p><div class="lbar"><i style="width:${(S.bacc||0)/BON*100}%"></i></div><small class="lt">${mx(S.bacc||0)} de ${mx(BON)} para tu siguiente bono de ${mx(BONV)}</small><button class="ghost" id="prooff">Cancelar membresía (demo)</button>`:`<button class="cta" id="progo" style="margin-top:16px">Probar 7 días gratis</button>`}
+ <p class="law">El rendimiento lo paga un socio regulado. Maqueta: dinero de prueba.</p>`]}
 function shRef(){const c='CERTUS-'+(S.code||(S.code=Math.random().toString(36).slice(2,6).toUpperCase()));save();
  return ['Invita a un amigo',`<div class="refh"><h3>Gana $500</h3><p>Por cada amigo que se registre con tu código y haga su primer depósito.</p><div class="code"><span>${c}</span><button data-copy="${c}">${I('copy')}Copiar</button></div></div>
  <div class="stps"><div><i>1</i>Mándale tu código por WhatsApp</div><div><i>2</i>Tu amigo se registra y verifica su INE</div><div><i>3</i>Cuando deposite por primera vez, te llegan $500</div></div>
@@ -1068,7 +1085,7 @@ function shNt(){const L=S.nt;const h=L.length?L.map(n=>`<div class="nti ${n.r?''
 const tg=(k,on)=>`<button class="tgl ${on?'on':''}" data-tg="${k}" role="switch" aria-checked="${on?'true':'false'}" aria-label="Cambiar"></button>`;
 const srow=(ic,t,s,right='',attr='')=>`<div class="sr" ${attr}><span class="ib">${I(ic)}</span><div><b>${t}</b><small>${s}</small></div>${right||I('chevron-right')}</div>`;
 function shSt(){return ['Ajustes',`<div class="prof" style="margin-bottom:6px">${avatar('Tú',GR[0])}<h2 style="font-size:22px">Tu cuenta</h2><small style="color:var(--yes);font-weight:700">${I('shield-check')} Identidad verificada (CURP, INE y selfie)</small></div>
- <div class="sg"><h3>Dinero</h3>${srow('building-2','Tu CLABE para depositar','646 180 0000 0000 0000 (demo)','','data-copy="646180000000000000"')}${srow('credit-card','Métodos de pago','SPEI, OXXO, tarjeta y Mercado Pago')}${srow('zap','Retiros instantáneos',`Hasta ${mx(LIM)} al día`,tg('inst',S.set.inst))}${srow('percent','Rendimiento 3.65% anual','Sobre tu saldo sin usar',tg('apy',S.set.apy))}</div>
+ <div class="sg"><h3>Dinero</h3>${srow('building-2','Tu CLABE para depositar','646 180 0000 0000 0000 (demo)','','data-copy="646180000000000000"')}${srow('credit-card','Métodos de pago','SPEI, OXXO, tarjeta y Mercado Pago')}${srow('zap','Retiros instantáneos',`Hasta ${mx(LIM)} al día`,tg('inst',S.set.inst))}${srow('crown','Certus Pro',S.pro?'Activo · $149/mes':'3.65% anual, bonos y mercados exclusivos',S.pro?'':'<button class="apyb sm" data-pro>Ver</button>','data-pro')}${S.pro?srow('percent','Rendimiento 3.65% anual','Sobre tu saldo sin usar',tg('apy',S.set.apy)):''}</div>
  <div class="sg"><h3>Preferencias</h3>${srow('target','Modo trader por defecto','Libro de órdenes y órdenes límite',tg('mode',S.mode==='t'))}${srow('bell','Notificaciones de resultados','Le atinaste, se te fue, cadenas',tg('notif',S.set.notif))}${srow('radio','Alertas en vivo','Goles y anotaciones de tus partidos',tg('goals',S.set.goals))}${srow('globe','Idioma','Español (México)')}</div>
  <div class="sg"><h3>Seguridad</h3>${srow('lock','Face ID / huella','Para entrar y para retirar',tg('bio',S.set.bio))}${srow('smartphone','Dispositivos','Este teléfono')}</div>
  <div class="sg"><h3>Juego responsable</h3>${srow('heart','Límite de depósito','$20,000 al mes')}${srow('clock','Tomar un descanso','Pausa tu cuenta de 1 día a 6 meses')}</div>
@@ -1086,15 +1103,15 @@ function drawOb(){const st=`<div class="stp">${[0,1,2].map(i=>`<i class="${i<=st
  if(step===1){const K=[['CURP','La validamos con RENAPO','user'],['Foto de tu INE','Frente y vuelta','credit-card'],['Selfie','Para confirmar que eres tú','smartphone']];
   h=`${st}<h2>Verifica tu identidad</h2><p>La ley contra lavado de dinero lo pide antes de depositar. Toma 2 minutos.</p><div class="kyc">${K.map((x,i)=>`<div class="${i<kyc?'ok2':i===kyc&&kyc>0?'run':''}"><span class="ib">${I(i<kyc?'check':x[2])}</span><span><b>${x[0]}</b><small>${x[1]}</small></span></div>`).join('')}</div>
   <div style="margin-top:auto"><button class="cta" data-ob="kyc" ${kyc?'disabled':''}>${kyc>=3?'¡Verificado!':kyc?'Verificando…':'Verificar (demo)'}</button><p class="law">${I('lock','')} Maqueta: no se pide ni se guarda ningún dato real.</p></div>`}
- if(step===2)h=`${st}<h2>Deposita pesos</h2><p>Sin cripto y sin wallets. Tu saldo queda listo para predecir y gana 3.65% anual mientras no lo uses.</p>
+ if(step===2)h=`${st}<h2>Deposita pesos</h2><p>Sin cripto y sin wallets. Tu saldo queda listo para predecir. Con Certus Pro, además gana 3.65% anual.</p>${S.fd?'':`<div class="fdb">${I('gift')}<span><b>Bono de bienvenida</b>En tu primer depósito te regresamos el 100%, hasta $1,000.</span></div>`}
   <div class="pays">${PAYS.map(x=>`<button data-pay="${x[0]}" class="${x[0]===payM?'on':''}"><span class="ib">${I(x[3])}</span><b>${x[1]}</b><small>${x[2]}</small></button>`).join('')}</div>
   <div class="da">${[200,500,1000,2000].map(a=>`<button data-da="${a}" class="${a===depA?'on':''}">${mx(a)}</button>`).join('')}</div>
-  <div style="margin-top:auto"><button class="cta" data-ob="dep">Depositar ${mx(depA)} con ${PAYS.find(x=>x[0]===payM)[1]}</button><button class="skip" data-ob="skip">Ahora no</button><p class="law">Maqueta: dinero de prueba, no se cobra nada.</p></div>`;
+  <div style="margin-top:auto"><button class="cta" data-ob="dep">Depositar ${mx(depA)}${S.fd?` con ${PAYS.find(x=>x[0]===payM)[1]}`:` y recibir ${mx(depA+Math.min(depA,FDMAX))}`}</button><button class="skip" data-ob="skip">Ahora no</button><p class="law">Maqueta: dinero de prueba, no se cobra nada.</p></div>`;
  $('#obin').innerHTML=h}
 function obNext(a){
  if(a==='1'){step=1;drawOb();return}
  if(a==='kyc'){kyc=0.01;drawOb();kyc=0;const tk=()=>{kyc++;drawOb();if(kyc<3)setTimeout(tk,700);else setTimeout(()=>{step=2;drawOb()},700)};setTimeout(tk,700);return}
- if(a==='dep'){S.bal+=depA;S.ob=1;S.ph=[];save();$('#ob').classList.remove('open');render();countUp($('#bal'),S.bal);toast(`+${mx(depA)} depositados con ${PAYS.find(x=>x[0]===payM)[1]}`);return}
+ if(a==='dep'){let fb=0;if(!S.fd){fb=Math.min(depA,FDMAX);S.fd=1;notify('gift',`Bono de bienvenida: +${mx(fb)}`,'Te regresamos tu primer depósito, hasta $1,000.')}S.bal+=depA+fb;S.ob=1;S.ph=[];save();$('#ob').classList.remove('open');render();countUp($('#bal'),S.bal);toast(fb?`+${mx(depA)} depositados y +${mx(fb)} de bono de bienvenida`:`+${mx(depA)} depositados con ${PAYS.find(x=>x[0]===payM)[1]}`);return}
  if(a==='skip'){S.ob=1;save();$('#ob').classList.remove('open');render()}}
 
 /* ---------- Eventos ---------- */
@@ -1131,7 +1148,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,[data-ope
  if(d.q){D.amt=d.q==='max'?Math.floor(S.bal)+'':((+D.amt||0)+ +d.q)+'';drawTicket();return}
  if(t.id==='buy'){const amt=+D.amt;if(!amt||amt>S.bal)return;
   if(S.mode==='t'&&D.ty==='l'){S.orders.push({id:D.id,side:D.side,amt,px:D.lim});S.bal-=amt;D.ok={amt,lim:D.lim,side:D.side}}
-  else{const sh=trade(D.id,D.side,amt);S.bal-=amt;const ps=S.pos[D.id]||(S.pos[D.id]={});ps[D.side]=(ps[D.side]||0)+sh;ps[D.side+'c']=(ps[D.side+'c']||0)+amt;S.trades++;D.ok={amt,sh,side:D.side};drawPx();drawChart(false)}
+  else{const sh=trade(D.id,D.side,amt);S.bal-=amt;const ps=S.pos[D.id]||(S.pos[D.id]={});ps[D.side]=(ps[D.side]||0)+sh;ps[D.side+'c']=(ps[D.side+'c']||0)+amt;S.trades++;addSpend(amt);D.ok={amt,sh,side:D.side};drawPx();drawChart(false)}
   save();$('#bal').textContent=mx(S.bal);drawTicket();return}
  if(t.id==='again'){D.ok=null;D.amt='100';drawTicket();return}
  if(t.id==='sell'){const ps=S.pos[D.id];let v=0;for(const s of ['y','n'])if(ps[s]>0){v+=sellValue(D.id,s,ps[s]);s==='y'?S.mk[D.id].qy-=ps[s]:S.mk[D.id].qn-=ps[s]}hpush(D.id);S.bal+=v;delete S.pos[D.id];save();$('#bal').textContent=mx(S.bal);toast(`Vendiste por ${mx(v)}`);drawPx();drawTicket();return}
@@ -1146,7 +1163,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,[data-ope
  if(d.wapp!==undefined){toast('Abriríamos WhatsApp con tu código (demo)');return}
  if(t.id==='refsim'){S.refs++;S.bal+=500;notify('gift','¡Ganaste $500!','Tu amigo hizo su primer depósito.');save();drawSh();render();toast('+$500 por invitar a un amigo');return}
  if(d.ca){SH.amt=+d.ca;drawSh();return}
- if(t.id==='cadgo'){const c=CADS.find(x=>x.id===SH.id),a=SH.amt||100;if(a>S.bal)return;const pay=a/cadPrice(c);S.bal-=a;S.cad.push({n:c.n,l:c.l.map(x=>[...x]),amt:a,pay});S.trades++;save();closeSh();render();toast(`Cadena comprada: si se cumple recibes ${mx(pay)}`);return}
+ if(t.id==='cadgo'){const c=CADS.find(x=>x.id===SH.id),a=SH.amt||100;if(a>S.bal)return;const pay=a/cadPrice(c);S.bal-=a;S.cad.push({n:c.n,l:c.l.map(x=>[...x]),amt:a,pay});S.trades++;addSpend(a);save();closeSh();render();toast(`Cadena comprada: si se cumple recibes ${mx(pay)}`);return}
  if(d.ab){SH.side=d.ab;SH.amt=0;drawSh();return}
  if(d.ia){const x=S.ax[SH.s].px,h=S.inv[SH.s];SH.amt=d.ia==='all'?(SH.side==='b'?Math.floor(S.bal):Math.floor(h?h.u*x*100:0)/100):+d.ia;drawSh();return}
  if(t.id==='invgo'){const a=SH.amt,x=S.ax[SH.s].px;const h=S.inv[SH.s]||(S.inv[SH.s]={u:0,c:0});
@@ -1156,7 +1173,9 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,[data-ope
  if(t.id==='gbtn'||d.st!==undefined){openSh('st');return}
  if(d.tg){const k=d.tg;if(k==='mode')S.mode=S.mode==='t'?'f':'t';else S.set[k]=S.set[k]?0:1;save();drawSh();if(tab==='port')render();return}
  if(d.priv!==undefined){toast('Mercado privado creado (demo)');return}
- if(d.pro!==undefined){toast('Certus Pro activado 7 días (demo)');return}
+ if(d.pro!==undefined){openSh('pro');return}
+ if(t.id==='progo'){S.pro=1;S.set.apy=1;notify('crown','Ya eres Certus Pro','Tu saldo empieza a ganar 3.65% anual desde hoy.');save();closeSh();render();toast('Certus Pro activado: 7 días gratis');return}
+ if(t.id==='prooff'){S.pro=0;save();drawSh();render();toast('Membresía Pro cancelada (demo)');return}
  if(d.beta!==undefined){toast('Solicitud enviada al programa beta (demo)');return}
  if(d.help!==undefined){toast('Abriríamos WhatsApp con soporte (demo)');return}
  if(d.share!==undefined){toast('Liga copiada (demo)');return}
@@ -1194,7 +1213,7 @@ let tk=0;
 function live(){tk++;const open=BASE.filter(m=>!S.mk[m.id].res&&!(m.gm&&S.lv[m.gm]));if(open.length){const pool=Math.random()<.6?open.filter(m=>!m.grp):open;const m=pool[Math.floor(Math.random()*pool.length)];const sd=Math.random()<price(m.id)+.03?'y':'n';trade(m.id,sd,[20,50,100,150,250][Math.floor(Math.random()*5)]);paint(m.id)}
  tickGames();tickAssets();paintCads();
  for(let i=S.orders.length-1;i>=0;i--){const o=S.orders[i];const px=Math.round(pside(o.id,o.side)*100);if(!S.mk[o.id].res&&px<=o.px){S.orders.splice(i,1);const sh=trade(o.id,o.side,o.amt);const ps=S.pos[o.id]||(S.pos[o.id]={});ps[o.side]=(ps[o.side]||0)+sh;ps[o.side+'c']=(ps[o.side+'c']||0)+o.amt;S.trades++;notify('circle-check','Se llenó tu orden',`${fmt(sh)} acciones de ${tagL(o.id,o.side).l} · ${meta(o.id).s}`,o.id);toast(`Se llenó tu orden: ${fmt(sh)} acciones`);if(tab==='port'&&!D.id&&!G.id)render()}}
- if(S.set.apy&&S.bal>0){S.intr+=S.bal*.0365/31536000*2.4;const iv=$('#intv');if(iv)iv.textContent='$'+S.intr.toFixed(4)}
+ if(S.pro&&S.set.apy&&S.bal>0){S.intr+=S.bal*.0365/31536000*2.4;const iv=$('#intv');if(iv)iv.textContent='$'+S.intr.toFixed(4)}
  const tot=total();if(S.ob&&tot>0){S.ph.push(Math.round(tot*100)/100);if(S.ph.length>80)S.ph.shift()}
  if(Math.random()<.55){const gl=GAMES.filter(g=>S.lv[g.id]&&!S.lv[g.id].fin);let key;if(G.id&&Math.random()<.7)key='g:'+G.id;else if(D.id&&Math.random()<.6)key=D.id;else if(gl.length&&Math.random()<.5)key='g:'+gl[Math.floor(Math.random()*gl.length)].id;else{const o=BASE.filter(m=>!m.grp&&!S.mk[m.id].res);key=o[Math.floor(Math.random()*o.length)].id}
   const L=chatOf(key);const pp=PLAYERS[Math.floor(Math.random()*14)];const pool=key.startsWith('g:')?GMK[key.slice(2)].filter(m=>!S.mk[m.id].res):[meta(key)];if(pool.length){const m=pool[Math.floor(Math.random()*pool.length)];
