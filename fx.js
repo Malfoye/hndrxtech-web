@@ -226,7 +226,7 @@
       endEl.innerHTML = "";
       endEl.appendChild(el("div", "big", won ? "🎉" : leader ? "🔨" : "🤷"));
       endEl.appendChild(el("b", "", won ? T("¡Ganaste por ", "You won it for ") + fmt(price) + "!" : leader ? T("Vendido a @", "Sold to @") + leader + " · " + fmt(price) : T("Nadie pujó", "No bids")));
-      endEl.appendChild(el("p", "", won ? T("Así se siente comprar en Pikko. Lo real abre el 11 de diciembre, con pago protegido.", "That's what buying on Pikko feels like. The real thing opens December 11, with protected payments.")
+      endEl.appendChild(el("p", "", won ? T("Así se siente comprar en Pikko. Lo real ya está abierto, con pago protegido.", "That's what buying on Pikko feels like. The real thing is open now, with protected payments.")
         : T("Así de rápido se mueve una subasta en Pikko. Siguiente lote en unos segundos.", "That's how fast a Pikko auction moves. Next lot in a few seconds.")));
       var row = el("div", "row");
       var a = el("a", "", T("Ir a Pikko ↗", "Go to Pikko ↗")); a.href = "https://pikko.com.mx"; a.target = "_blank"; a.rel = "noopener";
@@ -694,7 +694,7 @@
           break;
         case "pikko":
           line("pikko — " + T("subastas en vivo para coleccionistas en México", "live auctions for collectors in Mexico"), "g");
-          line(T("  abre el 11 de diciembre · tarjeta, SPEI y OXXO · pago protegido", "  opens December 11 · card, SPEI and OXXO · protected payments"), "m");
+          line(T("  ya está abierto · tarjeta, SPEI y OXXO · pago protegido", "  open now · card, SPEI and OXXO · protected payments"), "m");
           link("pikko.com.mx ↗", "https://pikko.com.mx", "  ");
           break;
         case "projects": case "ls": case "proyectos":
