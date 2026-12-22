@@ -733,7 +733,7 @@ const fresh=()=>({bal:0,ob:0,mode:'f',orders:[],pos:{},saved:[],fol:['p0','p3','
  inv:{},cad:[],intr:0,refs:0,wd:{d:'',u:0},dm:{},
  set:{notif:1,goals:1,apy:1,bio:1,inst:1},
  pro:0,
- nt:[{ic:'crown',t:'Con Certus Pro tu saldo gana 3.65% anual',b:'Cada peso que no uses gana intereses todos los días.',ts:now()-36e5},{ic:'gift',t:'Invita y gana hasta $1,000',b:'Te igualamos lo que tu amigo predice, hasta $1,000.',ts:now()-72e5},{ic:'radio',t:'En vivo: Real Madrid vs Barcelona',b:'El partido ya empezó. Predice minuto a minuto.',ts:now()-6e5}]});
+ nt:[{ic:'crown',t:'Con Certus Pro tu saldo gana 3.65% anual',b:'Cada peso que no uses gana intereses todos los días.',ts:now()-36e5},{ic:'gift',t:'Invita y gana hasta $1,000',b:'Te igualamos lo que tu amigo deposita, hasta $1,000.',ts:now()-72e5},{ic:'radio',t:'En vivo: Real Madrid vs Barcelona',b:'El partido ya empezó. Predice minuto a minuto.',ts:now()-6e5}]});
 try{S=JSON.parse(localStorage.getItem('certus4'))}catch(e){}
 if(!S||!S.mk||!S.ax||BASE.some(m=>!S.mk[m.id])){S=fresh();for(const g of GAMES){const l=S.lv[g.id];if(l&&l.t>.34&&S.mk[g.id+'-g30'])S.mk[g.id+'-g30'].res=l.sh+l.sa>0?'y':'n'}}
 const save=()=>{try{localStorage.setItem('certus4',JSON.stringify(S))}catch(e){}};
@@ -869,7 +869,7 @@ function home(){const fe=BASE.filter(m=>m.feat);const tot=total();const movers=B
  <div class="grid" id="list">${filt().map(mcard).join('')}</div>
  <div class="sec"><h2>Más de Certus</h2></div>
  <div class="tiles">
-  <button class="tile" data-ref><span class="ib" style="background:rgba(14,159,110,.16);color:var(--yes)">${I('gift')}</span><b>Invita y gana hasta $1,000</b><small>Te igualamos lo que tu amigo predice</small></button>
+  <button class="tile" data-ref><span class="ib" style="background:rgba(14,159,110,.16);color:var(--yes)">${I('gift')}</span><b>Invita y gana hasta $1,000</b><small>Te igualamos lo que tu amigo deposita</small></button>
   <button class="tile" data-tab="inv"><span class="ib" style="background:rgba(42,85,255,.16);color:var(--cob)">${I('chart-line')}</span><b>Invertir</b><small>Cripto, acciones, índices y divisas</small></button>
   <button class="tile" data-priv><span class="ib" style="background:rgba(229,72,77,.14);color:var(--no)">${I('users')}</span><b>Mercados privados</b><small>Crea uno para tu grupo, oficina o uni</small></button>
   <button class="tile" data-pro><span class="ib" style="background:rgba(217,154,0,.18);color:var(--gold)">${I('crown')}</span><b>Certus Pro</b><small>3.65% anual sobre tu saldo y mercados exclusivos</small></button>
@@ -1058,10 +1058,10 @@ function shPro(){const m=S.bal*.0365/12;return ['Certus Pro',`<div class="refh p
  ${S.pro?`<p class="lvs" style="margin-top:14px"><b style="color:var(--yes)">Ya eres Pro.</b> Llevas ${'$'+S.intr.toFixed(4)} de rendimiento.</p><button class="ghost" id="prooff">Cancelar membresía (demo)</button>`:`<button class="cta" id="progo" style="margin-top:16px">Probar 7 días gratis</button>`}
  <p class="law">El rendimiento lo paga un socio regulado. Maqueta: dinero de prueba.</p>`]}
 function shRef(){const c='CERTUS-'+(S.code||(S.code=Math.random().toString(36).slice(2,6).toUpperCase()));save();
- return ['Invita a un amigo',`<div class="refh"><h3>Gana hasta $1,000</h3><p>Por cada amigo que invites, te igualamos lo que ponga en predicciones, hasta $1,000.</p><div class="code"><span>${c}</span><button data-copy="${c}">${I('copy')}Copiar</button></div></div>
- <div class="stps"><div><i>1</i>Mándale tu código por WhatsApp</div><div><i>2</i>Tu amigo se registra y verifica su INE</div><div><i>3</i>Cuando haga sus predicciones, te damos lo mismo que puso, hasta $1,000</div></div>
+ return ['Invita a un amigo',`<div class="refh"><h3>Gana hasta $1,000</h3><p>Por cada amigo que invites, te igualamos lo que deposite, hasta $1,000. Si deposita $1,000 o más, te llevas los $1,000.</p><div class="code"><span>${c}</span><button data-copy="${c}">${I('copy')}Copiar</button></div></div>
+ <div class="stps"><div><i>1</i>Mándale tu código por WhatsApp</div><div><i>2</i>Tu amigo se registra y verifica su INE</div><div><i>3</i>Cuando deposite, te damos lo mismo que depositó, hasta $1,000</div></div>
  <div class="st3"><div><small>${I('users')}Invitados</small><b>${S.refs}</b></div><div><small>${I('gift')}Ganado</small><b>${mx(S.refg||0)}</b></div><div><small>${I('clock')}Pendientes</small><b>0</b></div></div>
- <button class="cta" data-wapp style="background:#25d366;color:#fff;box-shadow:none">Compartir por WhatsApp</button><button class="ghost" id="refsim">Demo: tu amigo predijo $650</button>
+ <button class="cta" data-wapp style="background:#25d366;color:#fff;box-shadow:none">Compartir por WhatsApp</button><button class="ghost" id="refsim">Demo: tu amigo depositó $650</button>
  <p class="law">Aplican términos y condiciones. Maqueta: dinero de prueba.</p>`]}
 function shCad(){const c=CADS.find(x=>x.id===SH.id);const pr=cadPrice(c),mult=1/pr,a=SH.amt||100;
  return [c.n,`<p class="lvs">Una cadena junta varias predicciones. Si se cumplen todas, te paga mucho más. Si falla una, no paga.</p>
@@ -1162,7 +1162,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,[data-ope
  if(t.id==='wdgo'){const a=SH.amt;if(!a||a>S.bal)return;if(SH.wdm==='inst'){if(a>LIM-S.wd.u)return;S.wd.u+=a}S.bal-=a;notify('send',`Retiro de ${mx(a)} enviado`,SH.wdm==='inst'?'Llegó a tu cuenta en segundos.':'Llega hoy por SPEI.');save();closeSh();render();toast(SH.wdm==='inst'?`${mx(a)} enviados al instante`:`Retiro de ${mx(a)} por SPEI`);return}
  if(d.ref!==undefined){openSh('ref');return}
  if(d.wapp!==undefined){toast('Abriríamos WhatsApp con tu código (demo)');return}
- if(t.id==='refsim'){S.refs++;const fa=650,g=Math.min(fa,REFMAX);S.bal+=g;S.refg=(S.refg||0)+g;notify('gift',`¡Ganaste ${mx(g)}!`,`Tu amigo predijo ${mx(fa)} y te lo igualamos.`);save();drawSh();render();toast(`+${mx(g)} por invitar a un amigo`);return}
+ if(t.id==='refsim'){S.refs++;const fa=650,g=Math.min(fa,REFMAX);S.bal+=g;S.refg=(S.refg||0)+g;notify('gift',`¡Ganaste ${mx(g)}!`,`Tu amigo depositó ${mx(fa)} y te lo igualamos.`);save();drawSh();render();toast(`+${mx(g)} por invitar a un amigo`);return}
  if(d.ca){SH.amt=+d.ca;drawSh();return}
  if(t.id==='cadgo'){const c=CADS.find(x=>x.id===SH.id),a=SH.amt||100;if(a>S.bal)return;const pay=a/cadPrice(c);S.bal-=a;S.cad.push({n:c.n,l:c.l.map(x=>[...x]),amt:a,pay});S.trades++;addSpend(a);save();closeSh();render();toast(`Cadena comprada: si se cumple recibes ${mx(pay)}`);return}
  if(d.ab){SH.side=d.ab;SH.amt=0;drawSh();return}
