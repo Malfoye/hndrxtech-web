@@ -1,0 +1,90 @@
+// Cuts the clips to a beat, in the browser. The soundtrack is generated here, so there is no music to license.
+const BPM = 122, BEAT = 60 / BPM, WD = 720, HT = 1280, TITLE = 4, CREDITS = 10;
+export function plan(n) {
+  let t = TITLE; const cuts = [];
+  for (let i = 0; i < n; i++) { const b = n <= 12 ? 6 : n <= 20 ? 4 : [4, 2, 2][i % 3]; cuts.push({ from: t * BEAT, to: (t + b) * BEAT }); t += b; }
+  return { cuts, end: (t + CREDITS) * BEAT, credits: t * BEAT };
+}
+async function track(len) {
+  const A = window.OfflineAudioContext || window.webkitOfflineAudioContext, sr = 44100, c = new A(1, Math.ceil(sr * (len + 0.5)), sr);
+  const out = c.createGain(); out.gain.value = 0.8; out.connect(c.destination);
+  const noise = c.createBuffer(1, sr, sr), nd = noise.getChannelData(0); for (let i = 0; i < sr; i++) nd[i] = Math.random() * 2 - 1;
+  const env = (t, v, d) => { const g = c.createGain(); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0008, t + d); g.connect(out); return g; };
+  const osc = (type, f, t, v, d) => { const o = c.createOscillator(); o.type = type; o.frequency.setValueAtTime(f, t); o.connect(env(t, v, d)); o.start(t); o.stop(t + d); return o; };
+  const hiss = (t, v, d, hp) => { const s = c.createBufferSource(); s.buffer = noise; const f = c.createBiquadFilter(); f.type = "highpass"; f.frequency.value = hp; s.connect(f); f.connect(env(t, v, d)); s.start(t, Math.random() * 0.5, d); };
+  const roots = [110, 87.31, 130.81, 98], third = [1.189, 1.26, 1.26, 1.26];
+  const beats = Math.floor(len / BEAT);
+  for (let b = 0; b < beats; b++) {
+    const t = b * BEAT, k = Math.floor(b / 4) % 4, r = roots[k], on = b >= TITLE;
+    if (on) { osc("sine", 150, t, 0.9, 0.28).frequency.exponentialRampToValueAtTime(42, t + 0.12); hiss(t + BEAT / 2, 0.16, 0.05, 8000); if (b % 2) hiss(t, 0.3, 0.14, 1800); }
+    for (const s of [0.5, 0.75]) osc("triangle", r / 2, t + s * BEAT, 0.5, 0.2);
+    if (b % 4 === 0 || b % 4 === 1.5) for (const m of [1, third[k], 1.498]) osc("sawtooth", r * 2 * m, t, 0.07, 0.5);
+    if (b % 4 === 2) for (const m of [1, third[k], 1.498]) osc("sawtooth", r * 2 * m, t + BEAT / 2, 0.06, 0.3);
+    osc("square", r * 4 * [1, 1.498, 2, 1.498][b % 4], t + BEAT * 0.25, 0.028, 0.16);
+  }
+  return c.startRendering();
+}
+export async function makePlayer(canvas, m, words, onLoad) {
+  const g = canvas.getContext("2d"); canvas.width = WD; canvas.height = HT;
+  await Promise.all([document.fonts.load("60px Dela"), document.fonts.load("600 30px Instrument")]).catch(() => {});
+  const clips = []; let got = 0;
+  await Promise.all([0, 1, 2, 3].map(async (w) => { for (let i = w; i < m.clips.length; i += 4) {
+    try { const r = await fetch(m.clips[i].url); if (!r.ok) throw 0; clips[i] = { ...m.clips[i], src: URL.createObjectURL(await r.blob()) }; } catch {}
+    onLoad?.(++got, m.clips.length); } }));
+  const list = clips.filter(Boolean), pl = plan(list.length), music = await track(pl.end);
+  const ac = new (window.AudioContext || window.webkitAudioContext)(), bus = ac.createGain(), dest = ac.createMediaStreamDestination();
+  bus.connect(ac.destination); bus.connect(dest);
+  const vids = [0, 1].map(() => { const v = document.createElement("video"); v.playsInline = true; v.preload = "auto"; const s = ac.createMediaElementSource(v), vg = ac.createGain(); vg.gain.value = 0; s.connect(vg); vg.connect(bus); v.g = vg; return v; });
+  const clock = new Intl.DateTimeFormat(m.lang, { timeZone: m.tz, hour: "numeric", minute: "2-digit" });
+  let t0 = 0, cur = -2, raf = 0, src, rec, self, chunks;
+  const fit = (s, max, lines) => { let z = max; do { g.font = `${z}px Dela`; z -= 4; } while (z > 30 && lines.some((l) => g.measureText(l).width > WD - 110)); return z + 4; };
+  const wrap = (t, w) => { const o = [""]; for (const x of t.split(" ")) { const l = o.at(-1); if (l && g.measureText(l + " " + x).width > w) o.push(x); else o[o.length - 1] = l ? l + " " + x : x; } return o; };
+  const card = (big, small) => { g.fillStyle = "#231942"; g.fillRect(0, 0, WD, HT); g.fillStyle = "#fff4e4"; g.textAlign = "left"; g.font = "92px Dela"; const L = wrap(big, WD - 110), z = fit(big, 92, L); g.font = `${z}px Dela`; let y = HT / 2 - (L.length * z) / 2 + z * .8; for (const l of L) { g.fillText(l, 55, y); y += z * 1.08; } g.font = "600 34px Instrument"; g.fillStyle = "#ffd9b0"; g.fillText(small, 55, y + 14); };
+  function load(v, i) { if (list[i] && v.i !== i) { v.i = i; v.src = list[i].src; v.load(); } }
+  function draw() {
+    const t = ac.currentTime - t0;
+    if (t >= pl.end) return stop(true);
+    const i = pl.cuts.findIndex((c) => t >= c.from && t < c.to);
+    if (i !== cur) {
+      cur = i; vids.forEach((v) => { if (v.i !== i) { v.pause(); v.g.gain.value = 0; } });
+      if (i >= 0) { const v = vids[i % 2]; load(v, i); v.currentTime = 0; v.g.gain.value = 0.85; v.play().catch(() => {}); load(vids[(i + 1) % 2], i + 1); }
+      self.onClip?.(list[i] || null);
+    }
+    if (t < pl.cuts[0]?.from || !pl.cuts.length) card(m.title, new Intl.DateTimeFormat(m.lang, { timeZone: m.tz, dateStyle: "long" }).format(list[0]?.at || Date.now()));
+    else if (i >= 0) {
+      const v = vids[i % 2], c = pl.cuts[i], p = (t - c.from) / (c.to - c.from);
+      if (v.readyState >= 2 && v.videoWidth) { const k = Math.max(WD / v.videoWidth, HT / v.videoHeight) * (1 + 0.05 * p), w = v.videoWidth * k, h = v.videoHeight * k; g.drawImage(v, (WD - w) / 2, (HT - h) / 2, w, h); }
+      const gr = g.createLinearGradient(0, HT - 330, 0, HT); gr.addColorStop(0, "#23194200"); gr.addColorStop(1, "#231942cc"); g.fillStyle = gr; g.fillRect(0, HT - 330, WD, 330);
+      g.textAlign = "left"; g.fillStyle = "#fff4e4"; g.font = "78px Dela"; g.fillText(clock.format(list[i].at), 44, HT - 150); g.font = "600 34px Instrument"; g.fillStyle = "#ffd9b0"; g.fillText(list[i].by, 48, HT - 98);
+      const fl = t - c.from; if (fl < 0.09) { g.fillStyle = `rgba(255,244,228,${0.75 * (1 - fl / 0.09)})`; g.fillRect(0, 0, WD, HT); }
+    } else {
+      const p = t - pl.credits; g.fillStyle = "#ffd9b0"; g.fillRect(0, 0, WD, HT); g.textAlign = "left"; g.fillStyle = "#231942"; g.font = "600 36px Instrument"; g.fillText(words.credits, 55, 190);
+      const names = m.cast.slice(0, 14), z = Math.min(76, 900 / names.length / 1.15); names.forEach((n, j) => { if (p > j * 0.13) { g.font = `${z}px Dela`; let q = z; while (g.measureText(n).width > WD - 110 && q > 20) g.font = `${(q -= 3)}px Dela`; g.fillText(n, 55, 270 + j * z * 1.15); } });
+      g.font = "600 32px Instrument"; g.fillText(words.brand, 55, HT - 90);
+    }
+    raf = requestAnimationFrame(draw);
+  }
+  function stop(done) { cancelAnimationFrame(raf); vids.forEach((v) => v.pause()); try { src?.stop(); } catch {} src = null; cur = -2; if (rec?.state === "recording") { if (!done) chunks = null; rec.stop(); } if (done) self.onEnd?.(); }
+  self = {
+    file: null, count: list.length, length: pl.end,
+    async play() {
+      stop(false); vids.forEach((v, k) => { load(v, k); const q = v.play(); q?.then(() => { if (cur !== k) v.pause(); }).catch(() => {}); });
+      await ac.resume();
+      if (!self.file && canvas.captureStream && window.MediaRecorder) try {
+        const type = ["video/mp4;codecs=avc1.42E01E,mp4a.40.2", "video/mp4", "video/webm;codecs=vp8,opus", "video/webm"].find((x) => MediaRecorder.isTypeSupported(x));
+        const st = canvas.captureStream(30); dest.stream.getAudioTracks().forEach((a) => st.addTrack(a));
+        const mine = (chunks = []); rec = new MediaRecorder(st, { mimeType: type, videoBitsPerSecond: 5e6 });
+        rec.ondataavailable = (e) => e.data.size && mine.push(e.data);
+        rec.onstop = () => { if (chunks === mine) { const mt = type.split(";")[0]; self.file = new File(mine, `${words.brand}.${mt.endsWith("mp4") ? "mp4" : "webm"}`.replace(/ /g, "-"), { type: mt }); self.onFile?.(); } };
+        rec.start(1000);
+      } catch { rec = null; }
+      src = ac.createBufferSource(); src.buffer = music; const mg = ac.createGain(); mg.gain.value = 0.5; src.connect(mg); mg.connect(bus);
+      t0 = ac.currentTime + 0.06; src.start(t0); draw();
+    },
+    async pause() { cancelAnimationFrame(raf); vids.forEach((v) => v.pause()); if (rec?.state === "recording") rec.pause(); await ac.suspend(); },
+    async resume() { await ac.resume(); if (rec?.state === "paused") rec.resume(); if (cur >= 0) vids[cur % 2].play().catch(() => {}); draw(); },
+    close() { stop(false); ac.close(); list.forEach((c) => URL.revokeObjectURL(c.src)); },
+  };
+  card(m.title, "");
+  return self;
+}
