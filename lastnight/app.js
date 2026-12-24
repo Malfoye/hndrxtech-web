@@ -1,5 +1,5 @@
-import { W } from "./words.js"; import { API, API_KEY } from "./config.js"; import qrcode from "./qrcode.js"; import * as Q from "./queue.js"; import { makePlayer } from "./movie.js";
-const app = document.getElementById("app"), CLIP = 3000;
+import { W } from "./words.js"; import { API, API_KEY } from "./config.js"; import qrcode from "./qrcode.js"; import * as Q from "./queue.js"; import { makePlayer } from "./movie.js"; import { wildest } from "./wild.js";
+const app = document.getElementById("app"), MAX = 10000, TAP = 260;
 const store = { get() { try { return JSON.parse(localStorage.ln) || {}; } catch { return mem; } }, set(x) { mem = x; try { localStorage.ln = JSON.stringify(x); } catch {} } }; let mem = {};
 let S = { device: crypto.randomUUID(), parties: {}, ...store.get() }; store.set(S);
 let lang = S.lang || (navigator.language?.startsWith("es") ? "es" : "en"), w = W[lang], timers = [], stream, player;
@@ -71,7 +71,7 @@ async function party(p) {
   <div class="qr">${qr.createSvgTag({ scalable: true, margin: 0 })}</div><p class="code">${code}</p><div class="row"><a class="btn alt" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(w.invMsg(p.title, link(code)))}">${w.wa}</a><button class="btn" id="share">${w.share}</button></div>
   <p class="fine" style="text-align:center"><span id="ppl"></span></p></div></section>
   <section class="pane cam"><video playsinline muted autoplay></video><div class="cambar"><div><b>${esc(p.title)}</b><span class="cd"></span></div><button class="round" id="flip" aria-label="Flip camera">${flipIcon}</button></div>
-  <div class="camfoot"><button class="round" data-to="0" aria-label="${w.invite}">${qrIcon}</button><button class="shutter" aria-label="Film"><svg viewBox="0 0 98 98" aria-hidden="true"><circle cx="49" cy="49" r="45" fill="none" stroke="#fff4e455" stroke-width="5"/><circle class="ring" cx="49" cy="49" r="45" fill="none" stroke="#ff6b35" stroke-width="6" stroke-dasharray="283" stroke-dashoffset="283"/></svg><span></span></button><button class="round" data-to="2" aria-label="${w.mine}">${listIcon}</button></div>
+  <div class="camfoot"><p class="hint">${w.hint}</p><button class="round" data-to="0" aria-label="${w.invite}">${qrIcon}</button><button class="shutter" aria-label="Film"><svg viewBox="0 0 98 98" aria-hidden="true"><circle cx="49" cy="49" r="45" fill="none" stroke="#fff4e455" stroke-width="5"/><circle class="ring" cx="49" cy="49" r="45" fill="none" stroke="#ff6b35" stroke-width="6" stroke-dasharray="283" stroke-dashoffset="283"/></svg><span></span></button><button class="round" data-to="2" aria-label="${w.mine}">${listIcon}</button></div>
   <div class="gate"><div class="page">${bar(`<button class="lang" id="out">${w.back}</button>`)}<h1 style="margin-top:auto;font-size:clamp(40px,12vw,56px)">${esc(p.title)}</h1><p class="lede" id="why">${w.camWhy}</p><button class="btn" id="open">${w.open}</button><button class="link" data-to="0">${w.invite}</button></div></div></section>
   <section class="pane"><div class="page">${bar(`<button class="lang" data-to="1">${w.back}</button>`)}<h2 style="font-size:32px">${w.mine}</h2><ul class="shots"></ul><p class="fine">${w.mineNote}</p><p class="push"><span class="big count cd2"></span><br><span class="fine">${w.until}</span></p></div></section></div>`);
   const deck = $(".deck"), video = $("video"), to = (i, smooth = true) => deck.scrollTo({ left: i * deck.clientWidth, behavior: smooth && !matchMedia("(prefers-reduced-motion:reduce)").matches ? "smooth" : "instant" });
@@ -93,22 +93,39 @@ async function party(p) {
   const cam = async () => { stream?.getTracks().forEach((t) => t.stop()); stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: { facingMode: facing, width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30 } } }); video.srcObject = stream; video.classList.toggle("front", facing === "user"); await video.play(); };
   $("#open").onclick = (e) => busy(e.currentTarget, async () => { try { await cam(); $(".gate")?.remove(); } catch (x) { console.warn(x); $("#why").textContent = w.camNo; } });
   $("#flip").onclick = async () => { if (rec) return; facing = facing === "user" ? "environment" : "user"; try { await cam(); } catch { facing = facing === "user" ? "environment" : "user"; cam().catch(() => {}); } };
-  $(".shutter").onclick = async () => {
-    if (rec || left() <= 0 || !stream) return; rec = true; const sh = $(".shutter"), ring = $(".ring"), takenAt = Date.now() + skew;
+  const thumb = (cw, ch, q) => { const c = document.createElement("canvas"); c.width = cw; c.height = ch; const k = Math.max(cw / video.videoWidth, ch / video.videoHeight), a = video.videoWidth * k, b = video.videoHeight * k; c.getContext("2d").drawImage(video, (cw - a) / 2, (ch - b) / 2, a, b); return c; };
+  const keep = async (x) => { await Q.put({ id: crypto.randomUUID(), code, guestKey: S.parties[code].key, ...x }); waiting = (await Q.all()).filter((y) => y.code === code); $(".hint")?.remove(); paint(); toast(left() > 0 ? w.locked : w.none); flush(); };
+  const sh = $(".shutter"), ring = $(".ring"); let release = null;
+  // Recording starts the instant you press. Let go quickly and it becomes a photo instead.
+  const press = async () => {
+    if (rec || left() <= 0 || !stream) return; rec = true; const takenAt = Date.now() + skew; let up = false, wake; const lifted = new Promise((ok) => (wake = ok)); release = () => { up = true; wake(); };
+    let ear, meter, anim;
     try {
-      if (stream.getTracks().some((t) => t.readyState === "ended")) await cam();
+      if (stream.getTracks().some((t) => t.readyState === "ended")) { await cam(); if (up) return; }
       const type = ["video/mp4;codecs=avc1.42E01E,mp4a.40.2", "video/mp4", "video/webm;codecs=vp8,opus", "video/webm"].find((x) => MediaRecorder.isTypeSupported(x));
-      const r = new MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: 2.4e6, audioBitsPerSecond: 96e3 }), parts = []; let tiny = null;
+      const r = new MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: 2.4e6, audioBitsPerSecond: 96e3 }), parts = [], loud = [];
       r.ondataavailable = (e) => e.data.size && parts.push(e.data);
-      const over = new Promise((ok, no) => { r.onstop = ok; r.onerror = no; }); r.start(); sh.classList.add("rec"); deck.style.overflowX = "hidden"; navigator.vibrate?.(30);
-      ring.animate([{ strokeDashoffset: 283 }, { strokeDashoffset: 0 }], { duration: CLIP });
-      setTimeout(() => { const c = document.createElement("canvas"); c.width = 24; c.height = 32; const k = Math.max(24 / video.videoWidth, 32 / video.videoHeight), a = video.videoWidth * k, b = video.videoHeight * k; c.getContext("2d").drawImage(video, (24 - a) / 2, (32 - b) / 2, a, b); tiny = c.toDataURL("image/jpeg", 0.7); }, CLIP / 2);
-      setTimeout(() => r.state !== "inactive" && r.stop(), CLIP + 80); await over;
+      const over = new Promise((ok, no) => { r.onstop = ok; r.onerror = no; }), t0 = performance.now(); r.start(); deck.style.overflowX = "hidden";
+      await Promise.race([lifted, new Promise((ok) => setTimeout(ok, TAP))]);
+      if (up) {
+        r.stop(); await over; sh.animate([{ transform: "scale(.88)" }, { transform: "none" }], 180); navigator.vibrate?.(15);
+        const vw = video.videoWidth, vh = video.videoHeight, k = Math.min(1, 1600 / Math.max(vw, vh)), jpg = await new Promise((ok) => thumb(Math.round(vw * k), Math.round(vh * k)).toBlob(ok, "image/jpeg", 0.86)); if (!jpg) throw { code: "x" };
+        return await keep({ takenAt, mime: "image/jpeg", dur: 0, peak: 0, wild: 30, tiny: thumb(24, 32).toDataURL("image/jpeg", 0.7), bytes: await jpg.arrayBuffer() });
+      }
+      sh.classList.add("rec"); navigator.vibrate?.(30); anim = ring.animate([{ strokeDashoffset: 283 }, { strokeDashoffset: 0 }], { duration: MAX - TAP, fill: "forwards" });
+      try { ear = new (window.AudioContext || window.webkitAudioContext)(); ear.resume?.(); const an = ear.createAnalyser(); an.fftSize = 1024; ear.createMediaStreamSource(new MediaStream(stream.getAudioTracks())).connect(an); const d = new Uint8Array(1024), eye = document.createElement("canvas").getContext("2d", { willReadFrequently: true }); eye.canvas.width = 24; eye.canvas.height = 32; let last;
+        meter = setInterval(() => { an.getByteTimeDomainData(d); let e = 0; for (const v of d) e += (v - 128) ** 2; eye.drawImage(video, 0, 0, 24, 32); const px = eye.getImageData(0, 0, 24, 32).data; let mv = 0; if (last) for (let i = 1; i < px.length; i += 4) mv += Math.abs(px[i] - last[i]); last = px; loud.push([performance.now() - t0, Math.sqrt(e / 1024), mv / 768]); }, 100); } catch {}
+      let tiny = null; setTimeout(() => { try { tiny = thumb(24, 32).toDataURL("image/jpeg", 0.7); } catch {} }, 150);
+      await Promise.race([lifted, new Promise((ok) => setTimeout(ok, MAX - TAP))]);
+      const dur = Math.round(performance.now() - t0); tiny ??= thumb(24, 32).toDataURL("image/jpeg", 0.7); r.stop(); await over;
+      const { peak, wild } = wildest(loud, dur);
       const blob = new Blob(parts, { type: type.split(";")[0] }); if (!blob.size) throw { code: "x" };
-      await Q.put({ id: crypto.randomUUID(), code, guestKey: S.parties[code].key, takenAt, mime: blob.type, tiny, bytes: await blob.arrayBuffer() });
-      waiting = (await Q.all()).filter((x) => x.code === code); paint(); toast(left() > 0 ? w.locked : w.none); flush();
-    } catch (e) { oops(e); } finally { rec = false; sh.classList.remove("rec"); deck.style.overflowX = ""; }
+      await keep({ takenAt, mime: blob.type, dur, peak, wild, tiny, bytes: await blob.arrayBuffer() });
+    } catch (e) { oops(e); } finally { rec = false; release = null; clearInterval(meter); ear?.close(); anim?.cancel(); sh.classList.remove("rec"); deck.style.overflowX = ""; }
   };
+  sh.onpointerdown = (e) => { if (e.button) return; e.preventDefault(); try { sh.setPointerCapture(e.pointerId); } catch {} press(); };
+  sh.onpointerup = sh.onpointercancel = () => release?.(); sh.oncontextmenu = (e) => e.preventDefault();
+  sh.onkeydown = (e) => { if ((e.key === " " || e.key === "Enter") && !e.repeat) { e.preventDefault(); press(); } }; sh.onkeyup = (e) => { if (e.key === " " || e.key === "Enter") release?.(); };
   paint(); tick(); sync(); flush(); timers.push(setInterval(tick, 1000), setInterval(sync, 20000), setInterval(flush, 8000));
 }
 async function morning(p) {

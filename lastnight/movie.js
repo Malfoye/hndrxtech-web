@@ -1,8 +1,13 @@
 // Cuts the clips to a beat, in the browser. The soundtrack is generated here, so there is no music to license.
 const BPM = 122, BEAT = 60 / BPM, WD = 720, HT = 1280, TITLE = 4, CREDITS = 10;
-export function plan(n) {
-  let t = TITLE; const cuts = [];
-  for (let i = 0; i < n; i++) { const b = n <= 12 ? 6 : n <= 20 ? 4 : [4, 2, 2][i % 3]; cuts.push({ from: t * BEAT, to: (t + b) * BEAT }); t += b; }
+// Fewer shots means longer looks. Photos stay up briefly. A long clip is trimmed to its wildest moment, and the wildest shots get the most time.
+export function plan(list) {
+  let t = TITLE; const cuts = [], n = list.length, rank = [...list].sort((a, b) => (b.wild ?? 30) - (a.wild ?? 30));
+  list.forEach((c, i) => {
+    const room = n <= 6 ? 16 : n <= 12 ? 8 : [5, 3, 2][Math.min(2, Math.floor((rank.indexOf(c) / n) * 3))], dur = c.photo ? 0 : c.dur / 1000;
+    const b = c.photo ? Math.min(room, 3) : Math.max(1, Math.min(room, Math.floor(dur / BEAT))), len = b * BEAT;
+    cuts.push({ from: t * BEAT, to: (t + b) * BEAT, at: c.photo ? 0 : Math.max(0, Math.min(c.peak / 1000 - len / 2, dur - len - 0.05)) }); t += b;
+  });
   return { cuts, end: (t + CREDITS) * BEAT, credits: t * BEAT };
 }
 async function track(len) {
@@ -29,9 +34,9 @@ export async function makePlayer(canvas, m, words, onLoad) {
   await Promise.all([document.fonts.load("60px Dela"), document.fonts.load("600 30px Instrument")]).catch(() => {});
   const clips = []; let got = 0;
   await Promise.all([0, 1, 2, 3].map(async (w) => { for (let i = w; i < m.clips.length; i += 4) {
-    try { const r = await fetch(m.clips[i].url); if (!r.ok) throw 0; clips[i] = { ...m.clips[i], src: URL.createObjectURL(await r.blob()) }; } catch {}
+    try { const r = await fetch(m.clips[i].url); if (!r.ok) throw 0; const src = URL.createObjectURL(await r.blob()); let img; if (m.clips[i].photo) { img = new Image(); img.src = src; await img.decode(); } clips[i] = { ...m.clips[i], src, img }; } catch {}
     onLoad?.(++got, m.clips.length); } }));
-  const list = clips.filter(Boolean), pl = plan(list.length), music = await track(pl.end);
+  const list = clips.filter(Boolean), pl = plan(list), music = await track(pl.end);
   const ac = new (window.AudioContext || window.webkitAudioContext)(), bus = ac.createGain(), dest = ac.createMediaStreamDestination();
   bus.connect(ac.destination); bus.connect(dest);
   const vids = [0, 1].map(() => { const v = document.createElement("video"); v.playsInline = true; v.preload = "auto"; const s = ac.createMediaElementSource(v), vg = ac.createGain(); vg.gain.value = 0; s.connect(vg); vg.connect(bus); v.g = vg; return v; });
@@ -40,20 +45,21 @@ export async function makePlayer(canvas, m, words, onLoad) {
   const fit = (s, max, lines) => { let z = max; do { g.font = `${z}px Dela`; z -= 4; } while (z > 30 && lines.some((l) => g.measureText(l).width > WD - 110)); return z + 4; };
   const wrap = (t, w) => { const o = [""]; for (const x of t.split(" ")) { const l = o.at(-1); if (l && g.measureText(l + " " + x).width > w) o.push(x); else o[o.length - 1] = l ? l + " " + x : x; } return o; };
   const card = (big, small) => { g.fillStyle = "#231942"; g.fillRect(0, 0, WD, HT); g.fillStyle = "#fff4e4"; g.textAlign = "left"; g.font = "92px Dela"; const L = wrap(big, WD - 110), z = fit(big, 92, L); g.font = `${z}px Dela`; let y = HT / 2 - (L.length * z) / 2 + z * .8; for (const l of L) { g.fillText(l, 55, y); y += z * 1.08; } g.font = "600 34px Instrument"; g.fillStyle = "#ffd9b0"; g.fillText(small, 55, y + 14); };
-  function load(v, i) { if (list[i] && v.i !== i) { v.i = i; v.src = list[i].src; v.load(); } }
+  function load(v, i) { if (list[i] && !list[i].img && v.i !== i) { v.i = i; v.src = list[i].src; v.load(); const at = pl.cuts[i].at; if (at > 0.05) v.addEventListener("loadedmetadata", () => { if (v.i === i) v.currentTime = at; }, { once: true }); } }
   function draw() {
     const t = ac.currentTime - t0;
     if (t >= pl.end) return stop(true);
     const i = pl.cuts.findIndex((c) => t >= c.from && t < c.to);
     if (i !== cur) {
       cur = i; vids.forEach((v) => { if (v.i !== i) { v.pause(); v.g.gain.value = 0; } });
-      if (i >= 0) { const v = vids[i % 2]; load(v, i); v.currentTime = 0; v.g.gain.value = 0.85; v.play().catch(() => {}); load(vids[(i + 1) % 2], i + 1); }
+      if (i >= 0) { const v = vids[i % 2]; if (!list[i].img) { load(v, i); if (v.readyState && Math.abs(v.currentTime - pl.cuts[i].at) > 0.08) v.currentTime = pl.cuts[i].at; v.g.gain.value = 0.85; v.play().catch(() => {}); } load(vids[(i + 1) % 2], i + 1); }
       self.onClip?.(list[i] || null);
     }
     if (t < pl.cuts[0]?.from || !pl.cuts.length) card(m.title, new Intl.DateTimeFormat(m.lang, { timeZone: m.tz, dateStyle: "long" }).format(list[0]?.at || Date.now()));
     else if (i >= 0) {
       const v = vids[i % 2], c = pl.cuts[i], p = (t - c.from) / (c.to - c.from);
-      if (v.readyState >= 2 && v.videoWidth) { const k = Math.max(WD / v.videoWidth, HT / v.videoHeight) * (1 + 0.05 * p), w = v.videoWidth * k, h = v.videoHeight * k; g.drawImage(v, (WD - w) / 2, (HT - h) / 2, w, h); }
+      const pic = list[i].img || v, pw = list[i].img ? pic.naturalWidth : v.videoWidth, ph = list[i].img ? pic.naturalHeight : v.videoHeight;
+      if (pw && (list[i].img || (v.readyState >= 2 && !v.seeking))) { const k = Math.max(WD / pw, HT / ph) * (1 + (list[i].img ? 0.1 : 0.05) * p), w = pw * k, h = ph * k; g.drawImage(pic, (WD - w) / 2, (HT - h) / 2, w, h); }
       const gr = g.createLinearGradient(0, HT - 330, 0, HT); gr.addColorStop(0, "#23194200"); gr.addColorStop(1, "#231942cc"); g.fillStyle = gr; g.fillRect(0, HT - 330, WD, 330);
       g.textAlign = "left"; g.fillStyle = "#fff4e4"; g.font = "78px Dela"; g.fillText(clock.format(list[i].at), 44, HT - 150); g.font = "600 34px Instrument"; g.fillStyle = "#ffd9b0"; g.fillText(list[i].by, 48, HT - 98);
       const fl = t - c.from; if (fl < 0.09) { g.fillStyle = `rgba(255,244,228,${0.75 * (1 - fl / 0.09)})`; g.fillRect(0, 0, WD, HT); }
@@ -68,7 +74,7 @@ export async function makePlayer(canvas, m, words, onLoad) {
   self = {
     file: null, count: list.length, length: pl.end,
     async play() {
-      stop(false); vids.forEach((v, k) => { load(v, k); const q = v.play(); q?.then(() => { if (cur !== k) v.pause(); }).catch(() => {}); });
+      stop(false); vids.forEach((v, k) => { const j = list.findIndex((c, x) => !c.img && x % 2 === k); if (j < 0) return; load(v, j); const q = v.play(); q?.then(() => { if (cur !== j) { v.pause(); v.currentTime = pl.cuts[j].at; } }).catch(() => {}); });
       await ac.resume();
       if (!self.file && canvas.captureStream && window.MediaRecorder) try {
         const type = ["video/mp4;codecs=avc1.42E01E,mp4a.40.2", "video/mp4", "video/webm;codecs=vp8,opus", "video/webm"].find((x) => MediaRecorder.isTypeSupported(x));
@@ -82,7 +88,7 @@ export async function makePlayer(canvas, m, words, onLoad) {
       t0 = ac.currentTime + 0.06; src.start(t0); draw();
     },
     async pause() { cancelAnimationFrame(raf); vids.forEach((v) => v.pause()); if (rec?.state === "recording") rec.pause(); await ac.suspend(); },
-    async resume() { await ac.resume(); if (rec?.state === "paused") rec.resume(); if (cur >= 0) vids[cur % 2].play().catch(() => {}); draw(); },
+    async resume() { await ac.resume(); if (rec?.state === "paused") rec.resume(); if (cur >= 0 && !list[cur].img) vids[cur % 2].play().catch(() => {}); draw(); },
     close() { stop(false); ac.close(); list.forEach((c) => URL.revokeObjectURL(c.src)); },
   };
   card(m.title, "");
