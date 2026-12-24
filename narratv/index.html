@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><title>Narra</title>
+<html lang="en"><head><meta charset="utf-8"><title>Narra</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Te llegó un mensaje. Cada mensaje es una historia, y tú decides qué contestar."><meta name="theme-color" content="#0e1a2b">
+<meta name="description" content="You got a message. Every message is a one-minute animated story, and you decide what happens next."><meta name="theme-color" content="#0e1a2b">
+<meta property="og:type" content="website"><meta property="og:title" content="Narra"><meta property="og:description" content="Every message is a one-minute animated story. You decide what happens next."><meta property="og:url" content="https://hndrxtech.com/narratv/"><meta property="og:image" content="https://hndrxtech.com/narratv/dlo-share.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 800'%3E%3Crect width='800' height='800' rx='160' fill='%232457d6'/%3E%3Cpath d='M196 190H320L494 447V190H604V610H480L306 353V610H196Z' fill='%23fffdf4'/%3E%3Cpath d='M340 292L340 508L520 400Z' fill='%23ffc629' stroke='%2317131f' stroke-width='40' stroke-linejoin='round' paint-order='stroke'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Rubik:wght@900&display=swap">
@@ -12,7 +13,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 svg{display:block}
 header{position:fixed;z-index:30;inset:0 0 auto;display:flex;align-items:center;gap:20px;padding:14px max(20px,2.5vw)}
 .lg{flex:none;display:flex;align-items:center;gap:9px;font:900 24px/1 Rubik,Inter,sans-serif}.lg svg{width:30px;height:32px}
-#cats{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin:0 auto}#cats button,#acc{flex:none;min-height:40px;padding:0 15px;border-radius:20px;background:#0006;font-weight:600;font-size:14.500px}#cats button[aria-pressed=true]{background:#fff;color:#111}
+#cats{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin:0 auto}#cats button,#acc,#la{flex:none;min-height:40px;padding:0 15px;border-radius:20px;background:#0006;font-weight:600;font-size:14.500px}#cats button[aria-pressed=true]{background:#fff;color:#111}
 
 
 .w{position:fixed;inset:0;overflow:hidden}
@@ -50,25 +51,46 @@ header{position:fixed;z-index:30;inset:0 0 auto;display:flex;align-items:center;
 .zero #cats{visibility:hidden}.zero #ns{margin:26px 0 0!important}.zero .n{padding:14px}.zero .n q{white-space:normal}.zero .n svg{width:40px;flex:none}
 @media(max-width:759px){#bg{display:none}#tx{display:none}.use-app #cats{visibility:visible}#ph,#ph.use{transform:none}#lock{padding:120px 12px 24px}.zero #cats{display:none}.zero #lock{padding-top:92px}#app{padding-bottom:0}#kb{padding-bottom:max(16px,env(safe-area-inset-bottom))}#pl{position:fixed;z-index:50}#pl .c{top:max(12px,env(safe-area-inset-top))}}
 @media(prefers-reduced-motion:reduce){*,#ph{animation:none!important;transition:none!important}}
+#la{background:none;padding:0 6px}#kb .ops button{padding:10px 16px;line-height:1.3;border-radius:20px}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="pl0" viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></symbol><symbol id="he" viewBox="0 0 24 24"><path d="M12 20S3.500 15 3.500 8.800A4.600 4.600 0 0 1 12 6.500a4.600 4.600 0 0 1 8.500 2.300C20.500 15 12 20 12 20z"/></symbol><symbol id="ba" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></symbol><symbol id="xi" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol></svg>
 
-<header><div class="lg"><svg viewBox="0 0 480 512" aria-hidden="true"><path d="M36 46H160L334 303V46H444V466H320L146 209V466H36Z" fill="#fffdf4"/><path d="M180 148V364L360 256Z" fill="#ffc629" stroke="#17131f" stroke-width="40" stroke-linejoin="round" paint-order="stroke"/></svg>Narra</div><nav id="cats" aria-label="Géneros"></nav><button id="acc">Cuenta</button></header>
+<header><div class="lg"><svg viewBox="0 0 480 512" aria-hidden="true"><path d="M36 46H160L334 303V46H444V466H320L146 209V466H36Z" fill="#fffdf4"/><path d="M180 148V364L360 256Z" fill="#ffc629" stroke="#17131f" stroke-width="40" stroke-linejoin="round" paint-order="stroke"/></svg>Narra</div><nav id="cats" ></nav><button id="la"></button><button id="acc"></button></header>
 <main class="w" id="tel"><h1 style="position:absolute;opacity:0">Narra</h1><div id="bg" aria-hidden="true"></div><div id="desk"><div id="tx"></div><div id="ph"><div id="in"><div id="sc"></div>
-<section id="pl" aria-label="Episodio" hidden><video id="vd" playsinline preload="metadata"></video><p id="er" role="status"></p><button id="hit" aria-label="Pausar o seguir"></button><div id="go" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#pl0"/></svg></div><button class="c" id="x" aria-label="Cerrar el episodio"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#xi"/></svg></button><button class="c" id="mu" aria-pressed="false" aria-label="Silenciar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path id="mw" d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></button><input id="sk" type="range" min="0" max="1000" value="0" aria-label="Avance del episodio"></section>
+<section id="pl" hidden><video id="vd" playsinline preload="metadata"></video><p id="er" role="status"></p><button id="hit"></button><div id="go" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#pl0"/></svg></div><button class="c" id="x"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#xi"/></svg></button><button class="c" id="mu" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path id="mw" d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></button><input id="sk" type="range" min="0" max="1000" value="0"></section>
 </div></div></div></main>
 <script>
 {
+/* ================= IDIOMA =================
+   T = textos del sitio. Todo texto de una historia puede ser 'texto' (igual en los dos idiomas) o {en:'…',es:'…'}. */
+const T={en:{all:'All',fav:'Favorites',g:{horror:'Horror',suspense:'Suspense',betrayal:'Betrayal',love:'Love',family:'Family'},cats:'Genres',other:'Español',otherL:'Ver en español',acc:'Account',
+ back:'Back',backm:'Back to messages',favl:'Save to favorites',hit:'Pause or resume',close:'Close the episode',mute:'Mute',seek:'Episode progress',
+ typing:' is typing…',you:'You: ',nw:'New',half:'Halfway through',ask:'Reply',soon:'Coming soon',ep:'Episode ',unseen:'Not watched',
+ h:'Every message is a story',p1:'Open a message, watch the episode and reply. ',p2:'Your reply decides what happens next.',how:'Every message is a story. Open one, watch the episode and reply.',all2:'See all stories',
+ zero:'The first story is on its way. It will arrive here.',nofav:'Save a story with the heart and it shows up here.',nocat:'No stories in this genre yet.',
+ again:'watch again',cont:'keep watching',watch:'watch',seen:'Watched',keep:'Keep watching',bk:'Keep watching episode ',bw:'Watch episode ',say:'What do you do? Your reply decides what happens next.',
+ fin:'The end',saved:'Your choice is saved. The next episode will arrive here.',more:'See other stories',redo:'Change my choice',err:'The video could not load. Check your connection and open it again.',loc:'en-US',note:''},
+es:{all:'Todas',fav:'Favoritas',g:{horror:'Miedo',suspense:'Suspenso',betrayal:'Traición',love:'Amor',family:'Familia'},cats:'Géneros',other:'English',otherL:'View in English',acc:'Cuenta',
+ back:'Volver',backm:'Volver a los mensajes',favl:'Guardar en favoritas',hit:'Pausar o seguir',close:'Cerrar el episodio',mute:'Silenciar',seek:'Avance del episodio',
+ typing:' está escribiendo…',you:'Tú: ',nw:'Nueva',half:'A la mitad',ask:'Contesta',soon:'Muy pronto',ep:'Episodio ',unseen:'Sin ver',
+ h:'Cada mensaje es una historia',p1:'Abre un mensaje, mira el episodio y contesta. ',p2:'Lo que contestes decide cómo sigue.',how:'Cada mensaje es una historia. Abre uno, mira el episodio y contesta.',all2:'Ver todas las historias',
+ zero:'La primera historia viene en camino. Te va a llegar aquí.',nofav:'Guarda una historia con el corazón y aparece aquí.',nocat:'Todavía no hay historias de este género.',
+ again:'ver otra vez',cont:'seguir viendo',watch:'ver',seen:'Visto',keep:'Sigue viendo',bk:'Seguir viendo el episodio ',bw:'Ver episodio ',say:'¿Qué haces? Tu respuesta decide cómo sigue.',
+ fin:'Fin de la historia',saved:'Tu respuesta quedó guardada. El siguiente episodio te llega aquí.',more:'Ver otras historias',redo:'Cambiar mi respuesta',err:'No se pudo cargar el video. Revisa tu conexión y vuelve a abrirlo.',loc:'es-MX',note:'Por ahora el video está en inglés.'}};
+let lang='en';try{if(localStorage.getItem('narra-lang')==='es')lang='es'}catch{}
+let L=T[lang];const tr=x=>x&&typeof x==='object'?x[lang]??x.en:x??'';
 /* ================= CATÁLOGO =================
-   Historia nueva: agrega un bloque ARRIBA de los demás. Sube su portada (vertical 3:4) y sus videos (9:16) junto a esta página.
+   Historia nueva: agrega un bloque ARRIBA de los demás. Sube su portada (vertical 3:4) y sus videos (9:16, mp4 de menos de 30 MB) junto a esta página.
+   cat: horror, suspense, betrayal, love o family.
    Episodio nuevo: agrégalo a "eps". Le llega solo a quien eligió la respuesta que lleva a él ("to").
-   "soon:true" la muestra en "Muy pronto" y no necesita episodios.
-   {id:'mi-historia',n:'Título',cat:'Miedo',who:'Quién escribe',d:'De qué trata.',cover:'mi-historia.jpg',
-    eps:[{id:'1',num:1,msgs:['Mensaje antes del video.'],v:'mi-historia-1.mp4',ask:['Mensaje después del video.'],
-          opt:[{t:'Respuesta A',r:['Lo que te contestan.'],to:'2A'},{t:'Respuesta B',r:['Lo que te contestan.'],to:'2B'}]}]} */
+   "soon:true" la muestra en "Muy pronto" y no necesita episodios. */
 const STORIES=[
+{id:'dont-look-outside',n:{en:'Don’t Look Outside',es:'No mires afuera'},cat:'horror',who:'Nico',cover:'dlo.jpg',
+ d:{en:'The lights go out in the middle of an exam. Something outside the classroom hunts by sound, and it can copy your voice.',es:'Se va la luz a la mitad de un examen. Algo afuera del salón caza por el sonido, y puede copiar tu voz.'},
+ eps:[{id:'1',num:1,msgs:[{en:'Lucas, what’d you get for number six?',es:'Lucas, ¿qué te salió en la seis?'}],v:'dlo-1.mp4',ask:[{en:'LUCAS! HELP ME!',es:'¡LUCAS! ¡AYÚDAME!'}],
+  opt:[{t:{en:'A. Run toward Nico and try to free him',es:'A. Correr hacia Nico y tratar de liberarlo'},to:'2A'},{t:{en:'B. Pull the fire alarm and draw the creature toward yourself',es:'B. Jalar la alarma y atraer a la criatura hacia ti'},to:'2B'}]}]}
 ];
-const GEN=['Miedo','Suspenso','Traición','Amor','Familia'];
+const GEN=Object.keys(T.en.g),gn=c=>L.g[c]||c;
 /* ===== Lo que se guarda en este dispositivo ===== */
 const KEY='narra-chat-v1';let D={s:{},fav:[],told:[]};
 try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.s)D={...D,...x}}catch{}
@@ -81,46 +103,47 @@ function st(k){const s=ST(k);if(s.soon||!s.eps?.length)return'soon';const p=path
 
 /* ===== Pantallas del teléfono ===== */
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,ph=$('ph'),sc=$('sc'),vd=$('vd');
-const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),ic=n=>`<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#${n}"/></svg>`,wait=ms=>new Promise(r=>setTimeout(r,calm?Math.min(ms,150):ms));
-let cat='Todas',cur=null,job=0,now=null,mute=false;
+const esc=x=>String(tr(x)).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),ic=n=>`<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#${n}"/></svg>`,wait=ms=>new Promise(r=>setTimeout(r,calm?Math.min(ms,150):ms));
+let cat='all',cur=null,job=0,now=null,mute=false;
 const lastEp=k=>{const p=path(k).at(-1);return[p,EP(ST(k),p.e)]},isF=k=>D.fav.includes(k),buzz=()=>{ph.classList.remove('bz');void ph.offsetWidth;ph.classList.add('bz')};
 const mode=u=>{ph.classList.toggle('use',u);document.body.classList.toggle('use-app',u)};
-function clock(){const d=new Date(),h=String(d.getHours()).padStart(2,'0'),m=String(d.getMinutes()).padStart(2,'0'),t=sc.querySelector('time');if(t){t.textContent=h+':'+m;const f=d.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'});sc.querySelector('.fe').textContent=f[0].toUpperCase()+f.slice(1)}}
-function cats(){const x=$('cats').scrollLeft,u=new Set(STORIES.map(s=>s.cat)),c=['Todas',...GEN.filter(g=>u.has(g)),...[...u].filter(g=>!GEN.includes(g)),'Favoritas'];$('cats').innerHTML=c.map(c=>`<button data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join('');$('cats').scrollLeft=x}
-function line(k,x){const s=ST(k);if(x==='soon')return s.who+' está escribiendo…';const[p,e]=lastEp(k);return x==='done'&&p.pick!=null?'Tú: '+e.opt[p.pick].t:s.who+': '+((p.done?e.ask:e.msgs)||e.msgs||[s.d]).at(-1)}
-function note(k){const s=ST(k),x=st(k),e=document.createElement(x==='soon'?'div':'button'),nw=/new|ep/.test(x),tl={new:'Nueva',half:'A la mitad',ask:'Contesta',soon:'Muy pronto'}[x]||'Episodio '+lastEp(k)[1].num;e.className='n'+(x==='soon'?' sn':'');if(x!=='soon')e.dataset.k=k;e.innerHTML=`<img src="${esc(s.cover)}" alt=""><span><b>${esc(s.n)}</b><small>${esc(s.cat)} · ${tl}</small><q>${esc(line(k,x))}</q></span>${nw?'<span class="dot" role="img" aria-label="Sin ver"></span>':''}`;return e}
+function clock(){const d=new Date(),h=String(d.getHours()).padStart(2,'0'),m=String(d.getMinutes()).padStart(2,'0'),t=sc.querySelector('time');if(t){t.textContent=h+':'+m;const f=d.toLocaleDateString(L.loc,{weekday:'long',day:'numeric',month:'long'});sc.querySelector('.fe').textContent=f[0].toUpperCase()+f.slice(1)}}
+function cats(){const x=$('cats').scrollLeft,u=new Set(STORIES.map(s=>s.cat)),c=['all',...GEN.filter(g=>u.has(g)),...[...u].filter(g=>!GEN.includes(g)),'fav'];$('cats').innerHTML=c.map(c=>`<button data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(L[c]&&/all|fav/.test(c)?L[c]:gn(c))}</button>`).join('');$('cats').scrollLeft=x}
+function line(k,x){const s=ST(k);if(x==='soon')return tr(s.who)+L.typing;const[p,e]=lastEp(k);return x==='done'&&p.pick!=null?L.you+tr(e.opt[p.pick].t):tr(s.who)+': '+tr(((p.done?e.ask:e.msgs)||e.msgs||[s.d]).at(-1))}
+function note(k){const s=ST(k),x=st(k),e=document.createElement(x==='soon'?'div':'button'),nw=/new|ep/.test(x),tl={new:L.nw,half:L.half,ask:L.ask,soon:L.soon}[x]||L.ep+lastEp(k)[1].num;e.className='n'+(x==='soon'?' sn':'');if(x!=='soon')e.dataset.k=k;e.innerHTML=`<img src="${esc(s.cover)}" alt=""><span><b>${esc(tr(s.n))}</b><small>${esc(gn(s.cat))} · ${tl}</small><q>${esc(line(k,x))}</q></span>${nw?'<span class="dot" role="img" aria-label="${L.unseen}"></span>':''}`;return e}
 /* Texto junto al teléfono (solo en pantallas anchas): qué es esto, o de qué trata la historia abierta */
 let mood='';function tint(k){k=k||'';if(k===mood)return;mood=k;const B=$('bg');if(!k)return B.replaceChildren();const i=new Image;i.alt='';i.src=ST(k).cover;B.append(i);setTimeout(()=>{while(B.children.length>1&&B.lastChild===i)B.firstChild.remove()},800)}
-function side(k){tint(k);const s=k&&ST(k);$('tx').innerHTML=s?`<p class="g">${esc(s.cat)} · Episodio ${lastEp(k)[1].num}</p><h2>${esc(s.n)}</h2><p>${esc(s.d)}</p><button data-x>Ver todas las historias</button>`:`<h2>Cada mensaje es una historia</h2><p>${STORIES.length?'Abre un mensaje, mira el episodio y contesta. ':'Vas a abrir un mensaje, ver un episodio de un minuto y contestar. '}Lo que contestes decide cómo sigue.</p>`}
+function side(k){tint(k);const s=k&&ST(k);$('tx').innerHTML=s?`<p class="g">${esc(gn(s.cat))} · ${L.ep}${lastEp(k)[1].num}</p><h2>${esc(tr(s.n))}</h2><p>${esc(tr(s.d))}</p>${L.note?`<p>${L.note}</p>`:''}<button data-x>${L.all2}</button>`:`<h2>${L.h}</h2><p>${L.p1}${L.p2}</p>`}
 /* El botón Atrás del teléfono regresa un paso (video, chat, mensajes) en vez de salirse del sitio */
 let deep=0,skip=0;function level(d){if(d===deep)return;try{if(d>deep)while(deep<d)history.pushState({d:++deep},'');else{skip++;history.go(d-deep)}}catch{}deep=d}
 addEventListener('popstate',e=>{if(skip){skip--;return}const d=e.state?.d||0,up=d<deep;deep=d;if(!up)return;if(now&&d===1){const k=now.k;leave();chat(k)}else{leave();lock()}});
 /* Pantalla de bloqueo: lo nuevo hasta arriba. Vibra con lo que no habías visto en este dispositivo. */
-async function lock(first){const id=++job;cur=null;mode(false);cats();side();level(0);sc.innerHTML=`<div id="lock"><p class="fe"></p><time></time><p class="how">${STORIES.length?'Cada mensaje es una historia. Abre uno, mira el episodio y contesta.':'Cada mensaje es una historia. Tú contestas y decides cómo sigue.'}</p><div id="ns"></div></div>`;clock();const N=$('ns');
- if(!STORIES.length){document.body.classList.add('zero');await wait(first?700:0);if(id!==job)return;N.innerHTML=`<div class="n">${document.querySelector('.lg').firstElementChild.outerHTML}<span><b>Narra</b><q>La primera historia viene en camino. Te va a llegar aquí.</q></span></div>`;if(first)buzz();return}
- const R=k=>['new','ep','ask','half','done','soon'].indexOf(st(k)),l=STORIES.map(s=>s.id).filter(k=>cat==='Todas'||(cat==='Favoritas'?isF(k):ST(k).cat===cat)).sort((a,b)=>(R(a)>1)-(R(b)>1)||(R(a)>4)-(R(b)>4)||0);
- if(!l.length){N.innerHTML=`<p class="no">${cat==='Favoritas'?'Guarda una historia con el corazón y aparece aquí.':'Todavía no hay historias de este género.'}</p>`;return}
+async function lock(first){const id=++job;cur=null;mode(false);cats();side();level(0);sc.innerHTML=`<div id="lock"><p class="fe"></p><time></time><p class="how">${L.how}</p><div id="ns"></div></div>`;clock();const N=$('ns');
+ if(!STORIES.length){document.body.classList.add('zero');await wait(first?700:0);if(id!==job)return;N.innerHTML=`<div class="n">${document.querySelector('.lg').firstElementChild.outerHTML}<span><b>Narra</b><q>${L.zero}</q></span></div>`;if(first)buzz();return}
+ const R=k=>['new','ep','ask','half','done','soon'].indexOf(st(k)),l=STORIES.map(s=>s.id).filter(k=>cat==='all'||(cat==='fav'?isF(k):ST(k).cat===cat)).sort((a,b)=>(R(a)>1)-(R(b)>1)||(R(a)>4)-(R(b)>4)||0);
+ if(!l.length){N.innerHTML=`<p class="no">${cat==='fav'?L.nofav:L.nocat}</p>`;return}
  const key=k=>k+'/'+lastEp(k)[0].e,fr=first?l.filter(k=>R(k)<2&&!D.told.includes(key(k))).slice(0,5):[];
  for(const k of l)if(!fr.includes(k))N.append(note(k));
  for(const k of fr.reverse()){await wait(620);if(id!==job)return;N.prepend(note(k));buzz();D.told.push(key(k));save()}}
-function account(){job++;cur=null;mode(true);side();level(1);const v=STORIES.map(s=>st(s.id)),n=x=>v.filter(y=>x.test(y)).length;sc.innerHTML=`<div id="app"><div class="hd"><button class="bk0" data-x aria-label="Volver">${ic('ba')}</button><b>Cuenta</b></div><div class="ac"><p>Muy pronto vas a poder entrar con tu cuenta. Por ahora, tu progreso se guarda solo en este dispositivo.</p><div>Historias empezadas<b>${n(/half|ep|ask|done/)}</b></div><div>Historias contestadas<b>${n(/ep|done/)}</b></div><div>Favoritas<b>${D.fav.filter(ST).length}</b></div></div></div>`}
+function account(){job++;cur=null;mode(true);side();level(1);const v=STORIES.map(s=>st(s.id)),n=x=>v.filter(y=>x.test(y)).length;const a=lang==='en'?['Accounts are being built. For now, your progress is saved on this device only.','Stories started','Stories answered','Favorites']:['Las cuentas se están construyendo. Por ahora, tu progreso se guarda solo en este dispositivo.','Historias empezadas','Historias contestadas','Favoritas'];
+ sc.innerHTML=`<div id="app"><div class="hd"><button class="bk0" data-x aria-label="${L.back}">${ic('ba')}</button><b>${L.acc}</b></div><div class="ac" id="acv"><p>${a[0]}</p><div>${a[1]}<b>${n(/half|ep|ask|done/)}</b></div><div>${a[2]}<b>${v.filter((x,i)=>STORIES[i].eps&&path(STORIES[i].id).some(p=>p.pick!=null)).length}</b></div><div>${a[3]}<b>${D.fav.filter(ST).length}</b></div></div></div>`}
 /* ===== Chat ===== */
-const down=()=>{const L=$('lg');if(L)L.scrollTop=1e6};
-function el(c,t){const e=document.createElement('p');e.className=c;e.textContent=t;$('lg').append(e);down();return e}
+const down=()=>{const G=$('lg');if(G)G.scrollTop=1e6};
+function el(c,t){const e=document.createElement('p');e.className=c;e.textContent=tr(t);$('lg').append(e);down();return e}
 async function say(l,id){for(const t of l){const d=el('b ty','');d.innerHTML='<i></i><i></i><i></i>';await wait(950);if(id!==job)return false;d.remove();el('b',t);await wait(350);if(id!==job)return false}return true}
-function vid(k,p,e){const b=document.createElement('button'),h=!p.done&&p.t>1;b.className='vid';b.setAttribute('aria-label',`Episodio ${e.num}, ${p.done?'ver otra vez':h?'seguir viendo':'ver'}`);b.innerHTML=`<img src="${esc(e.img||ST(k).cover)}" alt=""><u>${ic('pl0')}</u><em><span>Episodio ${e.num}</span><span>${p.done?'Visto':h?'Sigue viendo':''}</span></em>${h?`<span class="bar"><i style="width:${+p.p||5}%"></i></span>`:''}`;b.onclick=()=>play(k,p,e);$('lg').append(b);b.querySelector('img').onload=down}
+function vid(k,p,e){const b=document.createElement('button'),h=!p.done&&p.t>1;b.className='vid';b.setAttribute('aria-label',`${L.ep}${e.num}, ${p.done?L.again:h?L.cont:L.watch}`);b.innerHTML=`<img src="${esc(e.img||ST(k).cover)}" alt=""><u>${ic('pl0')}</u><em><span>${L.ep}${e.num}</span><span>${p.done?L.seen:h?L.keep:''}</span></em>${h?`<span class="bar"><i style="width:${+p.p||5}%"></i></span>`:''}`;b.onclick=()=>play(k,p,e);$('lg').append(b);b.querySelector('img').onload=down}
 async function chat(k,fresh){leave();const id=++job,s=ST(k),x=st(k);if(x==='soon')return;cur=k;mode(true);side(k);level(1);
- sc.innerHTML=`<div id="app"><div class="hd"><button class="bk0" data-x aria-label="Volver a los mensajes">${ic('ba')}</button><b>${esc(s.n)}<small>${esc(s.who)}</small></b><button class="ht" data-f="${esc(k)}" aria-pressed="${isF(k)}" aria-label="Guardar en favoritas">${ic('he')}</button></div><div id="lg"></div><div id="kb"></div></div>`;
+ sc.innerHTML=`<div id="app"><div class="hd"><button class="bk0" data-x aria-label="${L.backm}">${ic('ba')}</button><b>${esc(s.n)}<small>${esc(s.who)}</small></b><button class="ht" data-f="${esc(k)}" aria-pressed="${isF(k)}" aria-label="${L.favl}">${ic('he')}</button></div><div id="lg"></div><div id="kb"></div></div>`;
  const P=path(k),[l,le]=lastEp(k);
  for(const p of P){const e=EP(s,p.e);(e.msgs||[]).forEach(t=>el('b',t));vid(k,p,e);down();if(!p.done)break;
   if(fresh&&p===l){$('kb').innerHTML='';if(!await say(e.ask||[],id))return}else (e.ask||[]).forEach(t=>el('b',t));
   if(p.pick!=null&&e.opt?.[p.pick]){el('b me',e.opt[p.pick].t);(e.opt[p.pick].r||[]).forEach(t=>el('b',t))}}
  if(x==='done')return after(k);
- if(x!=='ask'){$('kb').innerHTML=`<button data-v>${l.t>1?'Seguir viendo el episodio '+le.num:'Ver episodio '+le.num}</button>`;down()}
- if(x==='ask'){$('kb').innerHTML=`<p class="say">¿Qué contestas? Esto decide cómo sigue.</p><div class="ops">${le.opt.map((o,i)=>`<button data-o="${i}">${esc(o.t)}</button>`).join('')}</div>`;down();if(fresh)$('kb').querySelector('button').focus({preventScroll:true})}}
+ if(x!=='ask'){$('kb').innerHTML=`<button data-v>${l.t>1?L.bk+le.num:L.bw+le.num}</button>`;down()}
+ if(x==='ask'){$('kb').innerHTML=`<p class="say">${L.say}</p><div class="ops">${le.opt.map((o,i)=>`<button data-o="${i}">${esc(o.t)}</button>`).join('')}</div>`;down();if(fresh)$('kb').querySelector('button').focus({preventScroll:true})}}
 async function answer(i){const id=++job,k=cur,[p,e]=lastEp(k),o=e.opt[i];p.pick=i;save();$('kb').innerHTML='<p class="hint">…</p>';el('b me',o.t);await wait(700);if(id!==job||!await say(o.r||[],id))return;
  if(st(k)==='ep'){await wait(700);if(id!==job)return;buzz();chat(k)}else after(k)}
-function after(k){const fin=!lastEp(k)[1].opt?.length;el('dy',fin?'Fin de la historia':'Tu respuesta quedó guardada. El siguiente episodio te llega aquí.');$('kb').innerHTML=`<div class="ops"><button data-x>Ver otras historias</button>${fin?'':'<button class="g" data-re>Cambiar mi respuesta</button>'}</div>`;down()}
+function after(k){const fin=!lastEp(k)[1].opt?.length;el('dy',fin?L.fin:L.saved);$('kb').innerHTML=`<div class="ops"><button data-x>${L.more}</button>${fin?'':`<button class="g" data-re>${L.redo}</button>`}</div>`;down()}
 /* ===== Reproductor ===== */
 function run(v){$('go').hidden=v;v?vd.play().catch(e=>{if(e.name!=='AbortError'&&!vd.error)$('go').hidden=false}):vd.pause()}
 function play(k,p,e){job++;leave();now={k,p,e,again:p.done};level(2);ph.classList.add('play');vd.poster=e.img||ST(k).cover;vd.src=e.v;vd.muted=mute;$('er').textContent='';$('sk').value=0;$('pl').hidden=false;$('x').focus({preventScroll:true});run(true)}
@@ -128,7 +151,7 @@ function leave(){if($('pl').hidden)return;$('pl').hidden=true;ph.classList.remov
 vd.onloadedmetadata=()=>{if(now&&!now.again&&now.p.t>1&&now.p.t<vd.duration-2)vd.currentTime=now.p.t};
 vd.ontimeupdate=()=>{if(!now||!vd.duration)return;$('sk').value=vd.currentTime/vd.duration*1000;if(!now.again&&vd.currentTime>1){const o=now.p.t|0;now.p.t=vd.currentTime;now.p.p=Math.round(vd.currentTime/vd.duration*100);if((now.p.t|0)!==o)save()}};
 vd.onended=()=>{if(!now)return;const{k,p,again}=now;p.done=true;leave();chat(k,!again)};
-vd.onerror=()=>{if(now){$('er').textContent='No se pudo cargar el video. Revisa tu conexión y vuelve a abrirlo.';$('go').hidden=true}};
+vd.onerror=()=>{if(now){$('er').textContent=L.err;$('go').hidden=true}};
 $('hit').onclick=()=>run(vd.paused);$('x').onclick=()=>{const k=now?.k;leave();if(k)chat(k)};
 $('mu').onclick=()=>{vd.muted=mute=!mute;$('mu').setAttribute('aria-pressed',mute);$('mw').setAttribute('d',mute?'M16 9.500l5 5M21 9.500l-5 5':'M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11')};
 $('sk').oninput=e=>{if(vd.duration)vd.currentTime=e.target.value/1000*(vd.duration-.1)};
@@ -138,11 +161,14 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if('re'in d){delete lastEp(cur)[0].pick;save();chat(cur)}
  else if(d.f){D.fav=isF(d.f)?D.fav.filter(x=>x!==d.f):[...D.fav,d.f];save();b.setAttribute('aria-pressed',isF(d.f))}
  else if(d.c){leave();cat=d.c;lock();$('cats').querySelector('[aria-pressed=true]').focus()}
+ else if(b.id==='la'){lang=lang==='en'?'es':'en';try{localStorage.setItem('narra-lang',lang)}catch{}words();leave();if(cur)chat(cur);else if($('acv'))account();else lock()}
  else if(b.id==='acc'){leave();account()}});
 addEventListener('keydown',e=>{if(e.key==='Escape')now?$('x').click():ph.classList.contains('use')&&lock()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&now)run(false)});
 sc.addEventListener('pointerover',e=>{const n=e.target.closest('.n[data-k]');if(n&&e.pointerType==='mouse')tint(n.dataset.k)});
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!calm){ph.style.setProperty('--x',(e.clientX/innerWidth-.5).toFixed(3));ph.style.setProperty('--y',(e.clientY/innerHeight-.5).toFixed(3))}});
+function words(){L=T[lang];document.documentElement.lang=lang;$('cats').setAttribute('aria-label',L.cats);$('la').textContent=L.other;$('la').setAttribute('aria-label',L.otherL);$('acc').textContent=L.acc;for(const[i,k]of[['hit','hit'],['x','close'],['mu','mute'],['sk','seek']])$(i).setAttribute('aria-label',L[k]);cats()}
+words();
 const hash=()=>{let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch{}if(ST(h)&&st(h)!=='soon'){chat(h);return true}};
 addEventListener('hashchange',hash);setInterval(clock,5000);cats();clock();if(!hash())lock(true);
 }
