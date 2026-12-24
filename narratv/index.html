@@ -82,7 +82,7 @@ const T={en:{all:'All',fav:'Favorites',g:{horror:'Horror',suspense:'Suspense',be
   un:'Confirm your email with the link we sent you.',re:'Send it again',resent:'Sent. Check your spam folder too.',started:'Stories started',answered:'Stories answered',favs:'Favorites',del:'Delete my account',delq:'This erases your account and everything saved in it. It can’t be undone. Type your password to confirm.',dely:'Delete it for good',no:'Cancel',
   prompt:'Save it to an account',wait:'One moment…',outp:'We couldn’t save your latest progress. Check your connection and try again.',delpass:'You have an active pass. Cancel it first so you’re not charged again.'},
  er:{'auth/email-already-in-use':'That email already has an account. Log in instead.','auth/invalid-credential':'The email or password is wrong.','auth/invalid-email':'Check the email address.','auth/weak-password':'Use at least 8 characters.','auth/too-many-requests':'Too many tries. Wait a few minutes and try again.','auth/network-request-failed':'No connection. Check your internet and try again.',x:'Something went wrong. Try again.'},
- pv:['Only what the site needs: your email, the episodes you watched, your favorites and your replies.','Your password is handled by Google Firebase. Narra never sees it.','We don’t sell your data. You can delete your account and everything in it from this page.'],
+ pv:['Only what the site needs: your email, the episodes you watched, your favorites and your replies.','Your password is handled by Google Firebase. Narra never sees it.','We don’t sell your data. You can delete your account and everything in it from this page.'],pa:'Ads come from an ad company, which gets basic data such as your IP address to show and count them.',
  ad:{l:'Ad',skip:'Skip',inn:'Skip in ',more:'Learn more'},
  ps:{n:'Narra Pass',on:'Your pass is active',till:'Until ',perks:['No ads','New episodes before everyone else','See what the other choice does'],get:'Get the pass',first:'Create an account first, so your pass works on every device.',man:'Manage or cancel',alt:'See the other choice',early:'Early with Narra Pass',free:'Free for everyone on ',can:'Cancel any time.'}},
 es:{all:'Todas',fav:'Favoritas',g:{horror:'Miedo',suspense:'Suspenso',betrayal:'Traición',love:'Amor',family:'Familia'},cats:'Géneros',other:'English',otherL:'View in English',acc:'Cuenta',
@@ -97,17 +97,18 @@ es:{all:'Todas',fav:'Favoritas',g:{horror:'Miedo',suspense:'Suspenso',betrayal:'
   un:'Confirma tu correo con el enlace que te mandamos.',re:'Mandarlo otra vez',resent:'Enviado. Revisa también el correo no deseado.',started:'Historias empezadas',answered:'Historias contestadas',favs:'Favoritas',del:'Borrar mi cuenta',delq:'Esto borra tu cuenta y todo lo que tiene guardado. No se puede deshacer. Escribe tu contraseña para confirmar.',dely:'Borrar para siempre',no:'Cancelar',
   prompt:'Guardarla en una cuenta',wait:'Un momento…',outp:'No pudimos guardar tu último progreso. Revisa tu conexión e inténtalo otra vez.',delpass:'Tienes un pase activo. Cancélalo primero para que no te cobren otra vez.'},
  er:{'auth/email-already-in-use':'Ese correo ya tiene cuenta. Mejor entra.','auth/invalid-credential':'El correo o la contraseña no son correctos.','auth/invalid-email':'Revisa el correo.','auth/weak-password':'Usa al menos 8 caracteres.','auth/too-many-requests':'Demasiados intentos. Espera unos minutos e inténtalo otra vez.','auth/network-request-failed':'Sin conexión. Revisa tu internet e inténtalo otra vez.',x:'Algo salió mal. Inténtalo otra vez.'},
- pv:['Solo lo que el sitio necesita: tu correo, los episodios que viste, tus favoritas y tus respuestas.','De tu contraseña se encarga Google Firebase. Narra nunca la ve.','No vendemos tus datos. Puedes borrar tu cuenta y todo lo que tiene desde esta página.'],
+ pv:['Solo lo que el sitio necesita: tu correo, los episodios que viste, tus favoritas y tus respuestas.','De tu contraseña se encarga Google Firebase. Narra nunca la ve.','No vendemos tus datos. Puedes borrar tu cuenta y todo lo que tiene desde esta página.'],pa:'Los anuncios vienen de una empresa de publicidad, que recibe datos básicos como tu dirección IP para mostrarlos y contarlos.',
  ad:{l:'Anuncio',skip:'Saltar',inn:'Saltar en ',more:'Ver más'},
  ps:{n:'Pase Narra',on:'Tu pase está activo',till:'Hasta el ',perks:['Sin anuncios','Episodios nuevos antes que nadie','Mira qué pasa con la otra respuesta'],get:'Quiero el pase',first:'Primero crea una cuenta, para que tu pase funcione en todos tus dispositivos.',man:'Administrar o cancelar',alt:'Ver la otra respuesta',early:'Antes con el Pase Narra',free:'Gratis para todos el ',can:'Cancela cuando quieras.'}}};
 /* ================= SWITCHES =================
    ADS: one ad before every episode, episode 1 included, never in the middle of one. Resuming a half-watched episode shows no ad.
-     While list is empty nothing shows, so adding a video to it is all it takes.
-     every: 1 = before every episode, 2 = every second one. skip: seconds until it can be skipped.
+     While tag and list are both empty nothing shows.
+     tag: the ad company's video ad link (VAST). It is asked for a paid ad each time; if it has none, a video from list plays, or the episode starts.
+     every: 1 = before every episode, 2 = every second one. skip: seconds until one of our own ads can be skipped (the ad company sets it for its ads).
      list: the sponsor videos, taken in turns. {v:'ad-1.mp4', url:'https://sponsor.com', name:'Sponsor'}
    PASS: set on:true to sell the monthly pass. It needs the Stripe payment link, the price text, the Stripe customer page (portal) and the payment server running.
      Episodes with early:'2027-01-31' are for pass holders until that day. While PASS is off, "early" is ignored. */
-const ADS={on:true,every:1,skip:5,list:[]};
+const ADS={on:true,every:1,skip:5,tag:'',list:[]};
 const PASS={on:false,price:{en:'',es:''},link:'',portal:''};
 let lang='en';try{if(localStorage.getItem('narra-lang')==='es')lang='es'}catch{}
 let L=T[lang];const tr=x=>x&&typeof x==='object'?x[lang]??x.en:x??'';
@@ -193,7 +194,7 @@ function account(f){job++;cur=null;mode(true);side();level(1);if(f)form=f;const 
  ${form==='up'?`<p class="sm">${t.terms}</p>`:form==='in'?`<button class="ln" data-fm="re">${t.forgot}</button>`:`<button class="ln" data-fm="in">${t.backin}</button>`}`,
  inn=()=>`<p class="who"><b>${esc(me.email)}</b><span id="syn"></span></p>${me.ok?'':`<p class="un" id="un">${t.un} <button class="ln" data-rv>${t.re}</button></p>`}`,
  end=()=>`<button class="go g" data-lo>${t.out}</button><div id="dz"><button class="ln rd" data-del>${t.del}</button></div>`;
- sc.innerHTML=`<div id="app"><div class="hd"><button class="bk0" data-x aria-label="${L.back}">${ic('ba')}</button><b>${L.acc}</b></div><div class="ac" id="acv">${me?inn():out}${passBox()}${stats}${me?end():`<p class="sm">${t.here}</p>`}<details><summary>${t.priv}</summary>${L.pv.map(x=>`<p class="sm">${x}</p>`).join('')}</details></div></div>`;badge()}
+ sc.innerHTML=`<div id="app"><div class="hd"><button class="bk0" data-x aria-label="${L.back}">${ic('ba')}</button><b>${L.acc}</b></div><div class="ac" id="acv">${me?inn():out}${passBox()}${stats}${me?end():`<p class="sm">${t.here}</p>`}<details><summary>${t.priv}</summary>${[...L.pv,...(ADS.on&&ADS.tag?[L.pa]:[])].map(x=>`<p class="sm">${x}</p>`).join('')}</details></div></div>`;badge()}
 const oops=e=>L.er[e?.code]||L.er[{'auth/wrong-password':'auth/invalid-credential','auth/user-not-found':'auth/invalid-credential','auth/missing-password':'auth/invalid-credential'}[e?.code]]||L.er.x;
 document.addEventListener('submit',async e=>{const f=e.target;e.preventDefault();const o=f.querySelector('[role=alert]'),b=f.querySelector('.go'),m=f.e?.value.trim(),p=f.p?.value,w=b.textContent;o.className='';
  const bad=f.e&&!f.e.validity.valid?'auth/invalid-email':f.id==='fo'&&form==='up'&&p.length<8?'auth/weak-password':f.p&&!p?'auth/invalid-credential':'';if(bad){o.textContent=L.er[bad];return}
@@ -227,20 +228,24 @@ function after(k){const fin=!lastEp(k)[1].opt?.length;el('dy',fin?L.fin:L.saved)
 /* ===== Reproductor ===== */
 function run(v){$('go').hidden=v;v?vd.play().catch(e=>{if(e.name!=='AbortError'&&!vd.error)$('go').hidden=false}):vd.pause()}
 let adN=0;
-const adDue=(k,p,e)=>ADS.on&&ADS.list.length&&!hasPass()&&(p.done||!(p.t>1))&&adN++%ADS.every===0;
-function ad(k,p,e){job++;leave();const x=ADS.list[(D.ad||0)%ADS.list.length];D.ad=(D.ad||0)+1;keep();now={ad:x,next:()=>film(k,p,e),k,at:Date.now()};level(2);ph.classList.add('play');$('pl').classList.add('isad');$('adl').textContent=L.ad.l+(x.name?' · '+x.name:'');$('ada').hidden=!x.url;$('ada').href=x.url||'#';$('ada').textContent=L.ad.more;vd.removeAttribute('poster');vd.src=x.v;vd.muted=mute;$('er').textContent='';$('pl').hidden=false;adTick();$('ads').focus({preventScroll:true});run(true);
- const me0=now;setTimeout(()=>{if(now===me0&&!vd.currentTime&&!document.hidden&&$('go').hidden)me0.next()},8000)}
-function adTick(){const n=Math.ceil(ADS.skip-vd.currentTime);$('ads').disabled=n>0;$('ads').textContent=n>0?L.ad.inn+n:L.ad.skip}
-$('ads').onclick=()=>now?.ad&&now.next();
+const adDue=(k,p,e)=>ADS.on&&(ADS.tag||ADS.list.length)&&!hasPass()&&(p.done||!(p.t>1))&&adN++%ADS.every===0;
+async function ad(k,p,e){job++;leave();const w=now={k,ad:{},next:()=>film(k,p,e)};level(2);ph.classList.add('play');$('pl').classList.add('isad');$('adl').textContent=L.ad.l;$('ada').hidden=$('ads').hidden=true;$('er').textContent='';vd.poster=ST(k).cover;vd.load();$('pl').hidden=false;
+ let x=null;if(ADS.tag)try{x=await Promise.race([import('./ads.js').then(m=>m.get(ADS.tag)),new Promise(r=>setTimeout(r,6000))])}catch{}
+ if(now!==w)return;if(!x&&ADS.list.length){x=ADS.list[(D.ad||0)%ADS.list.length];D.ad=(D.ad||0)+1;keep()}if(!x)return w.next();
+ w.ad=x;w.skip=x.start?x.skip:ADS.skip;$('adl').textContent=L.ad.l+(x.name?' · '+x.name:'');$('ada').hidden=!x.url;$('ada').href=x.url||'#';$('ada').textContent=L.ad.more;$('ads').hidden=false;vd.removeAttribute('poster');vd.src=x.v;vd.muted=mute;adTick();$('ads').focus({preventScroll:true});run(true);
+ setTimeout(()=>{if(now===w&&!vd.currentTime&&!document.hidden&&$('go').hidden){x.fail?.();w.next()}},8000)}
+function adTick(){const w=now,n=Math.ceil(w.skip-vd.currentTime);$('ads').disabled=n>0;$('ads').textContent=n>0?L.ad.inn+n:L.ad.skip;if(vd.currentTime>0&&vd.duration){if(!w.seen){w.seen=1;w.ad.start?.(vd.duration)}w.ad.time?.(vd.currentTime)}}
+$('ads').onclick=()=>{if(now?.ad){now.ad.skipped?.();now.next()}};
+$('ada').onclick=()=>{now?.ad?.click?.();run(false)};
 function play(k,p,e){adDue(k,p,e)?ad(k,p,e):film(k,p,e)}
 function film(k,p,e){job++;leave();now={k,p,e,again:p.done};level(2);ph.classList.add('play');vd.poster=e.img||ST(k).cover;vd.src=e.v;vd.muted=mute;$('er').textContent='';$('sk').value=0;$('pl').hidden=false;$('x').focus({preventScroll:true});run(true)}
 function leave(){if($('pl').hidden)return;$('pl').hidden=true;$('pl').classList.remove('isad');ph.classList.remove('play');now=null;vd.pause();vd.removeAttribute('src');vd.load();keep();if(D.dirty)later()}
 vd.onloadedmetadata=()=>{if(now&&!now.ad&&!now.again&&now.p.t>1&&now.p.t<vd.duration-2)vd.currentTime=now.p.t};
 vd.ontimeupdate=()=>{if(!now||!vd.duration)return;if(now.ad)return adTick();$('sk').value=vd.currentTime/vd.duration*1000;if(!now.again&&vd.currentTime>1){const o=now.p.t|0;now.p.t=vd.currentTime;now.p.p=Math.round(vd.currentTime/vd.duration*100);if((now.p.t|0)!==o)save()}};
-vd.onended=()=>{if(!now)return;if(now.ad)return now.next();const{k,p,again}=now;p.done=true;leave();chat(k,!again)};
-vd.onerror=()=>{if(now?.ad)return now.next();if(now){$('er').textContent=L.err;$('go').hidden=true}};
+vd.onended=()=>{if(!now)return;if(now.ad){now.ad.done?.();return now.next()}const{k,p,again}=now;p.done=true;leave();chat(k,!again)};
+vd.onerror=()=>{if(now?.ad){if(!vd.getAttribute('src'))return;now.ad.fail?.();return now.next()}if(now){$('er').textContent=L.err;$('go').hidden=true}};
 $('hit').onclick=()=>run(vd.paused);$('x').onclick=()=>{const k=now?.k;leave();if(k)chat(k)};
-$('mu').onclick=()=>{vd.muted=mute=!mute;$('mu').setAttribute('aria-pressed',mute);$('mw').setAttribute('d',mute?'M16 9.500l5 5M21 9.500l-5 5':'M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11')};
+$('mu').onclick=()=>{vd.muted=mute=!mute;now?.ad?.mute?.(mute);$('mu').setAttribute('aria-pressed',mute);$('mw').setAttribute('d',mute?'M16 9.500l5 5M21 9.500l-5 5':'M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11')};
 $('sk').oninput=e=>{if(vd.duration)vd.currentTime=e.target.value/1000*(vd.duration-.1)};
 /* ===== Toques ===== */
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
