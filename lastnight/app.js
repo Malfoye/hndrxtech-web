@@ -27,7 +27,7 @@ function home() {
   const mine = Object.entries(S.parties).sort((a, b) => b[1].reveal - a[1].reveal).slice(0, 3);
   show(`<div class="page">${bar(`<button class="lang">${w.other}</button>`)}${coneArt}<h1 class="hero" style="margin-top:0">${w.hero}</h1><p class="lede">${w.lede}</p>
   ${mine.map(([c, p]) => `<button class="btn alt" data-c="${esc(c)}">${esc(p.title)}</button>`).join("")}
-  <button class="btn" id="new">${w.start}</button><button class="link" id="code">${w.have}</button></div>`);
+  <button class="btn" id="new">${w.start}</button><button class="link" id="code">${w.have}</button><a class="fine" style="text-align:center;padding:8px" href="privacy.html#${lang}">${w.rules}</a></div>`);
   $(".lang").onclick = () => { setLang(lang === "en" ? "es" : "en"); home(); }; $("#new").onclick = create; $("#code").onclick = askCode;
   app.querySelectorAll("[data-c]").forEach((b) => (b.onclick = () => go(b.dataset.c)));
 }
@@ -55,7 +55,7 @@ function askCode() {
 function join(p) {
   show(`<form class="page">${bar(`<button type="button" class="lang">${w.other}</button>`)}<p class="lede" style="margin-top:auto">${esc(w.joinTo(p.host))}</p><h1 style="font-size:clamp(42px,13vw,60px)">${esc(p.title)}</h1><p class="lede">${w.lede}</p>
   <label class="f">${w.yname}<input type="text" name="name" maxlength="24" autocomplete="given-name" value="${esc(S.name || "")}"></label>
-  <label class="check"><input type="checkbox" name="adult"><span>${w.adult}</span></label><button class="btn">${w.join}</button></form>`);
+  <label class="check"><input type="checkbox" name="adult"><span>${w.adult}</span></label><button class="btn">${w.join}</button><a class="fine" style="text-align:center" target="_blank" href="privacy.html#${lang}">${w.rules}</a></form>`);
   $(".lang").onclick = () => { setLang(lang === "en" ? "es" : "en"); join(p); };
   $("form").onsubmit = (e) => { e.preventDefault(); const f = e.target; busy($(".btn"), async () => {
     const r = await call("join", { code: p.code, name: f.name.value, adult: f.adult.checked }); S.name = f.name.value; S.parties[p.code] = { key: r.guestKey, title: p.title, reveal: p.revealAt }; store.set(S); route(); }); };
