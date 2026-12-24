@@ -84,7 +84,7 @@ const T={en:{all:'All',fav:'Favorites',g:{horror:'Horror',suspense:'Suspense',be
  er:{'auth/email-already-in-use':'That email already has an account. Log in instead.','auth/invalid-credential':'The email or password is wrong.','auth/invalid-email':'Check the email address.','auth/weak-password':'Use at least 8 characters.','auth/too-many-requests':'Too many tries. Wait a few minutes and try again.','auth/network-request-failed':'No connection. Check your internet and try again.',x:'Something went wrong. Try again.'},
  pv:['Only what the site needs: your email, the episodes you watched, your favorites and your replies.','Your password is handled by Google Firebase. Narra never sees it.','We don’t sell your data. You can delete your account and everything in it from this page.'],
  ad:{l:'Ad',skip:'Skip',inn:'Skip in ',more:'Learn more'},
- ps:{n:'Narra Pass',on:'Your pass is active',till:'Until ',perks:['No ads between episodes','New episodes before everyone else','See what the other choice does'],get:'Get the pass',first:'Create an account first, so your pass works on every device.',man:'Manage or cancel',alt:'See the other choice',early:'Early with Narra Pass',free:'Free for everyone on ',can:'Cancel any time.'}},
+ ps:{n:'Narra Pass',on:'Your pass is active',till:'Until ',perks:['No ads','New episodes before everyone else','See what the other choice does'],get:'Get the pass',first:'Create an account first, so your pass works on every device.',man:'Manage or cancel',alt:'See the other choice',early:'Early with Narra Pass',free:'Free for everyone on ',can:'Cancel any time.'}},
 es:{all:'Todas',fav:'Favoritas',g:{horror:'Miedo',suspense:'Suspenso',betrayal:'Traición',love:'Amor',family:'Familia'},cats:'Géneros',other:'English',otherL:'View in English',acc:'Cuenta',
  back:'Volver',backm:'Volver a los mensajes',favl:'Guardar en favoritas',hit:'Pausar o seguir',close:'Cerrar el episodio',mute:'Silenciar',seek:'Avance del episodio',
  typing:' está escribiendo…',you:'Tú: ',nw:'Nueva',half:'A la mitad',ask:'Contesta',soon:'Muy pronto',ep:'Episodio ',unseen:'Sin ver',
@@ -99,14 +99,15 @@ es:{all:'Todas',fav:'Favoritas',g:{horror:'Miedo',suspense:'Suspenso',betrayal:'
  er:{'auth/email-already-in-use':'Ese correo ya tiene cuenta. Mejor entra.','auth/invalid-credential':'El correo o la contraseña no son correctos.','auth/invalid-email':'Revisa el correo.','auth/weak-password':'Usa al menos 8 caracteres.','auth/too-many-requests':'Demasiados intentos. Espera unos minutos e inténtalo otra vez.','auth/network-request-failed':'Sin conexión. Revisa tu internet e inténtalo otra vez.',x:'Algo salió mal. Inténtalo otra vez.'},
  pv:['Solo lo que el sitio necesita: tu correo, los episodios que viste, tus favoritas y tus respuestas.','De tu contraseña se encarga Google Firebase. Narra nunca la ve.','No vendemos tus datos. Puedes borrar tu cuenta y todo lo que tiene desde esta página.'],
  ad:{l:'Anuncio',skip:'Saltar',inn:'Saltar en ',more:'Ver más'},
- ps:{n:'Pase Narra',on:'Tu pase está activo',till:'Hasta el ',perks:['Sin anuncios entre episodios','Episodios nuevos antes que nadie','Mira qué pasa con la otra respuesta'],get:'Quiero el pase',first:'Primero crea una cuenta, para que tu pase funcione en todos tus dispositivos.',man:'Administrar o cancelar',alt:'Ver la otra respuesta',early:'Antes con el Pase Narra',free:'Gratis para todos el ',can:'Cancela cuando quieras.'}}};
+ ps:{n:'Pase Narra',on:'Tu pase está activo',till:'Hasta el ',perks:['Sin anuncios','Episodios nuevos antes que nadie','Mira qué pasa con la otra respuesta'],get:'Quiero el pase',first:'Primero crea una cuenta, para que tu pase funcione en todos tus dispositivos.',man:'Administrar o cancelar',alt:'Ver la otra respuesta',early:'Antes con el Pase Narra',free:'Gratis para todos el ',can:'Cancela cuando quieras.'}}};
 /* ================= SWITCHES =================
-   ADS: set on:true to show one ad before the next episode, never in the middle of one and never before episode 1.
-     every: 1 = before every next episode, 2 = every second one. skip: seconds until it can be skipped.
+   ADS: one ad before every episode, episode 1 included, never in the middle of one. Resuming a half-watched episode shows no ad.
+     While list is empty nothing shows, so adding a video to it is all it takes.
+     every: 1 = before every episode, 2 = every second one. skip: seconds until it can be skipped.
      list: the sponsor videos, taken in turns. {v:'ad-1.mp4', url:'https://sponsor.com', name:'Sponsor'}
    PASS: set on:true to sell the monthly pass. It needs the Stripe payment link, the price text, the Stripe customer page (portal) and the payment server running.
      Episodes with early:'2027-01-31' are for pass holders until that day. While PASS is off, "early" is ignored. */
-const ADS={on:false,every:1,skip:5,list:[]};
+const ADS={on:true,every:1,skip:5,list:[]};
 const PASS={on:false,price:{en:'',es:''},link:'',portal:''};
 let lang='en';try{if(localStorage.getItem('narra-lang')==='es')lang='es'}catch{}
 let L=T[lang];const tr=x=>x&&typeof x==='object'?x[lang]??x.en:x??'';
@@ -226,7 +227,7 @@ function after(k){const fin=!lastEp(k)[1].opt?.length;el('dy',fin?L.fin:L.saved)
 /* ===== Reproductor ===== */
 function run(v){$('go').hidden=v;v?vd.play().catch(e=>{if(e.name!=='AbortError'&&!vd.error)$('go').hidden=false}):vd.pause()}
 let adN=0;
-const adDue=(k,p,e)=>ADS.on&&ADS.list.length&&!hasPass()&&!p.done&&!(p.t>1)&&e!==ST(k).eps[0]&&adN++%ADS.every===0;
+const adDue=(k,p,e)=>ADS.on&&ADS.list.length&&!hasPass()&&(p.done||!(p.t>1))&&adN++%ADS.every===0;
 function ad(k,p,e){job++;leave();const x=ADS.list[(D.ad||0)%ADS.list.length];D.ad=(D.ad||0)+1;keep();now={ad:x,next:()=>film(k,p,e),k,at:Date.now()};level(2);ph.classList.add('play');$('pl').classList.add('isad');$('adl').textContent=L.ad.l+(x.name?' · '+x.name:'');$('ada').hidden=!x.url;$('ada').href=x.url||'#';$('ada').textContent=L.ad.more;vd.removeAttribute('poster');vd.src=x.v;vd.muted=mute;$('er').textContent='';$('pl').hidden=false;adTick();$('ads').focus({preventScroll:true});run(true);
  const me0=now;setTimeout(()=>{if(now===me0&&!vd.currentTime&&!document.hidden&&$('go').hidden)me0.next()},8000)}
 function adTick(){const n=Math.ceil(ADS.skip-vd.currentTime);$('ads').disabled=n>0;$('ads').textContent=n>0?L.ad.inn+n:L.ad.skip}
