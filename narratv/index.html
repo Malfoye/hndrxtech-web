@@ -107,6 +107,7 @@ es:{all:'Todas',fav:'Favoritas',g:{horror:'Miedo',suspense:'Suspenso',betrayal:'
      every: 1 = before every episode, 2 = every second one. skip: seconds until one of our own ads can be skipped (the ad company sets it for its ads).
      list: the sponsor videos, taken in turns. {v:'ad-1.mp4', url:'https://sponsor.com', name:'Sponsor'}
    PASS: set on:true to sell the monthly pass. It needs the Stripe payment link, the price text, the Stripe customer page (portal) and the payment server running.
+     Seeing the other choice is free while PASS is off, and only for pass holders once it is on.
      Episodes with early:'2027-01-31' are for pass holders until that day. While PASS is off, "early" is ignored. */
 const ADS={on:true,every:1,skip:5,tag:'',list:[]};
 const PASS={on:false,price:{en:'',es:''},link:'',portal:''};
@@ -121,7 +122,11 @@ const STORIES=[
 {id:'dont-look-outside',n:{en:'Don’t Look Outside',es:'No mires afuera'},cat:'horror',who:'Nico',cover:'dlo.jpg',
  d:{en:'The lights go out in the middle of an exam. Something outside the classroom hunts by sound, and it can copy your voice.',es:'Se va la luz a la mitad de un examen. Algo afuera del salón caza por el sonido, y puede copiar tu voz.'},
  eps:[{id:'1',num:1,msgs:[{en:'Lucas, what’d you get for number six?',es:'Lucas, ¿qué te salió en la seis?'}],v:'dlo-1.mp4',ask:[{en:'LUCAS! HELP ME!',es:'¡LUCAS! ¡AYÚDAME!'}],
-  opt:[{t:{en:'A. Run toward Nico and try to free him',es:'A. Correr hacia Nico y tratar de liberarlo'},to:'2A'},{t:{en:'B. Pull the fire alarm and draw the creature toward yourself',es:'B. Jalar la alarma y atraer a la criatura hacia ti'},to:'2B'}]}]}
+  opt:[{t:{en:'A. Run toward Nico and try to free him',es:'A. Correr hacia Nico y tratar de liberarlo'},to:'2A'},{t:{en:'B. Pull the fire alarm and draw the creature toward yourself',es:'B. Jalar la alarma y atraer a la criatura hacia ti'},to:'2B'}]},
+ {id:'2A',num:2,msgs:[{en:'Don’t let go!',es:'¡No me sueltes!'}],v:'dlo-2a.mp4',img:'dlo-2a.jpg',ask:[{en:'It’s in here with us.',es:'Está aquí adentro con nosotros.'}],
+  opt:[{t:{en:'A. Hide in the closet and don’t make a sound',es:'A. Esconderse en el clóset sin hacer ruido'},to:'3A'},{t:{en:'B. Run for the stairs with Nico hurt',es:'B. Correr a las escaleras con Nico herido'},to:'3B'}]},
+ {id:'2B',num:2,msgs:[{en:'It went for you…',es:'Fue por ti…'}],v:'dlo-2b.mp4',img:'dlo-2b.jpg',ask:[{en:'It’s in here with us.',es:'Está aquí adentro con nosotros.'}],
+  opt:[{t:{en:'A. Hide in the closet and don’t make a sound',es:'A. Esconderse en el clóset sin hacer ruido'},to:'3A'},{t:{en:'B. Run for the stairs with Nico hurt',es:'B. Correr a las escaleras con Nico herido'},to:'3B'}]}]}
 ];
 const GEN=Object.keys(T.en.g),gn=c=>L.g[c]||c;
 /* ===== Lo que se guarda en este dispositivo ===== */
@@ -217,7 +222,7 @@ async function chat(k,fresh){leave();const id=++job,s=ST(k),x=st(k);if(x==='soon
  const P=path(k),[l,le]=lastEp(k);
  for(const p of P){const e=EP(s,p.e);(e.msgs||[]).forEach(t=>el('b',t));if(early(e)){el('dy',L.ps.early+'. '+L.ps.free+day(e.early)+'.');$('kb').innerHTML=`<button data-pp>${L.ps.n}</button>`;down();return}vid(k,p,e);down();if(!p.done)break;
   if(fresh&&p===l){$('kb').innerHTML='';if(!await say(e.ask||[],id))return}else (e.ask||[]).forEach(t=>el('b',t));
-  if(p.pick!=null&&e.opt?.[p.pick]){el('b me',e.opt[p.pick].t);(e.opt[p.pick].r||[]).forEach(t=>el('b',t));if(PASS.on&&other(s,e,p)>=0){const b=document.createElement('button');b.className='alt';b.dataset.alt=p.e;b.textContent=L.ps.alt;$('lg').append(b)}}}
+  if(p.pick!=null&&e.opt?.[p.pick]){el('b me',e.opt[p.pick].t);(e.opt[p.pick].r||[]).forEach(t=>el('b',t));if(other(s,e,p)>=0){const b=document.createElement('button');b.className='alt';b.dataset.alt=p.e;b.textContent=L.ps.alt;$('lg').append(b)}}}
  if(x==='done')return after(k);
  if(x!=='ask'){$('kb').innerHTML=`<button data-v>${l.t>1?L.bk+le.num:L.bw+le.num}</button>`;down()}
  if(x==='ask'){$('kb').innerHTML=`<p class="say">${L.say}</p><div class="ops">${le.opt.map((o,i)=>`<button data-o="${i}">${esc(o.t)}</button>`).join('')}</div>`;down();if(fresh)$('kb').querySelector('button').focus({preventScroll:true})}}
@@ -257,7 +262,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(b.id==='acc'){leave();account()}
  else if('ma'in d)account('up');else if('pp'in d)account();
  else if(d.fm){const m=$('fo').e.value;account(d.fm);$('fo').e.value=m;(m&&$('fo').p||$('fo').e).focus()}
- else if('alt'in d){const P=path(cur),i=P.findIndex(p=>p.e===d.alt),s=ST(cur);if(!hasPass())return account();P[i].pick=other(s,EP(s,d.alt),P[i]);D.s[cur]=P.slice(0,i+1);save();chat(cur)}
+ else if('alt'in d){const P=path(cur),i=P.findIndex(p=>p.e===d.alt),s=ST(cur);if(PASS.on&&!hasPass())return account();P[i].pick=other(s,EP(s,d.alt),P[i]);D.s[cur]=P.slice(0,i+1);save();chat(cur)}
  else if('rv'in d){b.disabled=true;A.verify().then(()=>{$('un').textContent=L.ac.resent},x=>{$('un').textContent=oops(x)})}
  else if('lo'in d){b.disabled=true;(async()=>{if(D.dirty&&!await push()){b.disabled=false;$('syn').textContent=L.ac.outp;return}D={s:{},fav:[],told:D.told};keep();form='in';await A.logOut()})()}
  else if('del'in d){$('dz').innerHTML=`<form id="df" novalidate><p>${L.ac.delq}</p><label>${L.ac.pw}<input name="p" type="password" autocomplete="current-password" required></label><p role="alert"></p><button class="go rdb">${L.ac.dely}</button><button type="button" class="go g" data-dn>${L.ac.no}</button></form>`;$('dz').querySelector('input').focus()}
