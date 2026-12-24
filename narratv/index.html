@@ -119,6 +119,10 @@ let L=T[lang];const tr=x=>x&&typeof x==='object'?x[lang]??x.en:x??'';
    Episodio nuevo: agrégalo a "eps". Le llega solo a quien eligió la respuesta que lleva a él ("to").
    "soon:true" la muestra en "Muy pronto" y no necesita episodios. */
 const STORIES=[
+{id:'wrong-house',n:{en:'Wrong House',es:'Casa equivocada'},cat:'horror',who:{en:'Mom',es:'Mamá'},cover:'wh.jpg',
+ d:{en:'Your mom is calling you, but she’s already standing in the kitchen. One of them is lying, and you have to choose which one to believe.',es:'Tu mamá te está llamando, pero ya está parada en la cocina. Una de las dos miente, y tienes que elegir a cuál creerle.'},
+ eps:[{id:'1',num:1,msgs:[{en:'Hey, sweetie. I’m running late.',es:'Hola, mi amor. Voy a llegar tarde.'}],v:'wh-1.mp4',ask:[{en:'Hang up.',es:'Cuelga.'}],
+  opt:[{t:{en:'A. Hang up and trust the mom in the kitchen',es:'A. Colgar y creerle a la mamá de la cocina'},to:'2A'},{t:{en:'B. Run outside and trust the mom on the phone',es:'B. Salir corriendo y creerle a la mamá del teléfono'},to:'2B'}]}]}
 ];
 const GEN=Object.keys(T.en.g),gn=c=>L.g[c]||c;
 /* ===== Lo que se guarda en este dispositivo ===== */
