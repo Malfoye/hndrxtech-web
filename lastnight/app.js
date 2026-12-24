@@ -117,7 +117,7 @@ async function morning(p) {
   if (!c.clips) { show(`<div class="page">${bar()}<h1 class="hero">${w.nothing}</h1><button class="btn">${w.back}</button></div>`, 1); $(".btn").onclick = () => go(); return; }
   const names = c.cast.slice(0, 2).join(", ");
   show(`<div class="page">${bar(`<button class="lang">${w.back}</button>`)}<div class="poster">${c.tiny ? `<img src="${esc(c.tiny)}" alt="">` : ""}<h1>${esc(c.title)}</h1><p>${esc(w.starring(names, c.guests - Math.min(2, c.cast.length)))}</p><p class="late">${esc(w.facts(c.clips, time))}</p>${c.top ? `<p>${esc(w.top(c.top.name, c.top.n))}</p>` : ""}</div>
-  <button class="btn" id="un">${c.unlocked || c.free ? w.watch : w.unlock(c.price)}</button><p class="fine" style="text-align:center">${c.unlocked ? "" : c.free ? w.freeNote(c.price) : w.unlockNote}</p><button class="link" id="tell">${w.tell}</button></div>`, 1);
+  <button class="btn" id="un">${c.unlocked || c.free ? w.watch : w.unlock(c.price)}</button><p class="fine" style="text-align:center">${c.unlocked ? "" : c.free ? w.freeNote(c.price) : w.unlockNote}</p><p class="fine" style="text-align:center"><b>${w.goneOn(new Intl.DateTimeFormat(lang, { timeZone: c.tz, month: "long", day: "numeric" }).format(c.goneAt))}</b></p><button class="link" id="tell">${w.tell}</button></div>`, 1);
   $(".lang").onclick = () => go(); $("#tell").onclick = () => share(w.tellMsg(c.title, link(p.code)));
   $("#un").onclick = (e) => busy(e.currentTarget, async () => { const r = await call("unlock", auth(p.code)); if (!r.unlocked) return toast(w.soonPay); await watch(p); });
 }
