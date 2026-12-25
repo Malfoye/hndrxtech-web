@@ -140,3 +140,6 @@ body.am{background:#fff}
 .how{grid-template-columns:repeat(3,1fr);padding:130px clamp(28px,5vw,80px)}.how .stamp{font-size:36px}
 .noonpart{grid-template-columns:1fr 1fr;align-items:center;padding:120px clamp(28px,6vw,110px);gap:7vw}.prints{height:min(46vw,620px)}.cost .btn{max-width:300px}.cost a{text-align:left}}
 .app .how,.app .noonpart{display:none}
+.story{padding:88px 20px 20px;display:grid;gap:34px;justify-items:center}.story h2{font-size:clamp(38px,10.5vw,60px);max-width:9em;justify-self:start}
+.reel{position:relative;width:min(100%,400px,47svh)}.reel video{display:block;width:100%;aspect-ratio:9/16;border-radius:26px;background:#111;object-fit:cover;cursor:pointer}.reel .pill{position:absolute;left:50%;bottom:18px;translate:-50% 0;background:#fff;color:#000;white-space:nowrap}
+@media (min-width:900px){.story{grid-template-columns:1fr 1fr;align-items:center;max-width:1240px;margin:auto;padding:130px clamp(28px,5vw,80px) 30px}.story h2{font-size:clamp(56px,6vw,92px)}.reel{justify-self:center}}
