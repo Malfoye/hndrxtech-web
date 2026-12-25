@@ -23,7 +23,7 @@ window.makeGuy=function(cv,o={}){
  const inv=N.map(n=>new T.Matrix4().makeTranslation(...H(n).negate().toArray()));
  const skel=new T.Skeleton(bones,inv),pick=[],eyes=[],shoes=[];
  const A={p:new Int16Array(bin(GUY.p)),n:new Int8Array(bin(GUY.n)),w:new Uint8Array(bin(GUY.w)),j:new Uint8Array(bin(GUY.j)),s:new Uint8Array(bin(GUY.s)),c:new Uint8Array(bin(GUY.c)),f:new Int16Array(bin(GUY.f)),u:new Uint16Array(bin(GUY.u)),k:new Uint16Array(bin(GUY.k)),i:new Uint16Array(bin(GUY.i))};
- const nrel=new T.Vector2(1,1),map=new T.TextureLoader().load((o.base||'')+'img/guy-map.jpg',()=>{dirty=1;go();o.onmap&&o.onmap()});map.flipY=false;map.colorSpace=T.NoColorSpace;map.anisotropy=4;
+ const nrel=new T.Vector2(1,1),map=new T.TextureLoader().load((o.base||'')+'img/guy-map.jpg?v=1798232319',()=>{dirty=1;go();o.onmap&&o.onmap()});map.flipY=false;map.colorSpace=T.NoColorSpace;map.anisotropy=4;
  const cut={value:1},forms=[],SIZE=[0,.013,.016,.013,.017,.013,.013,.017,.009,.012,.018,.007,.004,.012,.017,.013,.013].map(x=>x*1.7);
  const nrm=(p,I,o)=>{o.fill(0);for(let i=0;i<I.length;i+=3){const a=I[i]*3,b=I[i+1]*3,c=I[i+2]*3,ux=p[b]-p[a],uy=p[b+1]-p[a+1],uz=p[b+2]-p[a+2],vx=p[c]-p[a],vy=p[c+1]-p[a+1],vz=p[c+2]-p[a+2],x=uy*vz-uz*vy,y=uz*vx-ux*vz,z=ux*vy-uy*vx;for(const k of[a,b,c]){o[k]+=x;o[k+1]+=y;o[k+2]+=z}}for(let i=0;i<o.length;i+=3){const l=Math.hypot(o[i],o[i+1],o[i+2])||1;o[i]/=l;o[i+1]/=l;o[i+2]/=l}return o};
  // guarda la forma original, una versión lisa y cuánto crece cada punto

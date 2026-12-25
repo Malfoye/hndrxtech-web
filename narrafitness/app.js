@@ -46,7 +46,7 @@ const lastOf=k=>{for(let i=S.log.length-1;i>=0;i--)if(S.log[i].ex[k]?.length)ret
 const toast=t=>{const e=$('toast');e.textContent=t;try{e.hidePopover();e.showPopover()}catch{}e.offsetWidth;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>{e.classList.remove('on');setTimeout(()=>{if(!e.classList.contains('on'))try{e.hidePopover()}catch{}},250)},2600)};
 
 /* ---------- personaje ---------- */
-let guy=null;const js=u=>new Promise((y,n)=>{const s=document.createElement('script');s.src=u;s.async=false;s.onload=y;s.onerror=n;document.head.append(s)});
+let guy=null;const js=u=>new Promise((y,n)=>{const s=document.createElement('script');s.src=u+'?v=1798232319';s.async=false;s.onload=y;s.onerror=n;document.head.append(s)});
 let where='home';
 const put=id=>{where=id;if(guy)guy.place($(id));$('tag').hidden=true};
 const demo=k=>{if(!guy)return;const e=EX[k];guy.shape();guy.light(e[4],e[5]);guy.move(k);guy.face(YAW[SIDE[k]??0]);guy.play(still?0:1);plays()};
