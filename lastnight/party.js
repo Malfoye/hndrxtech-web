@@ -1,7 +1,7 @@
 // The front-page party: flat characters, four moments of the same night. No libraries.
 const { sin, cos, abs, PI, max, min, hypot, atan2, acos, sqrt } = Math, FL = 1230, SKIN = "#f1d3b8", INK = "#17151a", AMB = "#ffb03a";
 const cl = (x, a = 0, b = 1) => max(a, min(b, x)), ease = (x) => ((x = cl(x)), x * x * (3 - 2 * x)), lerp = (a, b, t) => a + (b - a) * t, rnd = (i) => { const x = sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
-class Pen {
+export class Pen {
   constructor(g) { this.g = g; }
   rect(x, y, w, h, c, r = 0, a = 1) { const g = this.g; g.globalAlpha = a; g.fillStyle = c; g.beginPath(); if (r && g.roundRect) g.roundRect(x, y, w, h, min(r, w / 2, h / 2)); else g.rect(x, y, w, h); g.fill(); g.globalAlpha = 1; }
   circ(x, y, r, c, a = 1) { this.ell(x, y, r, r, c, a); }
@@ -22,7 +22,7 @@ function person(p, hip, neck, hands, feet, { shirt = "#d3243a", pants = "#2c3550
     for (const s of [-1, 1]) { const x = lx + s * 18; if (eyes === "open") p.ell(x, 4, 6.5, 9, INK); if (eyes === "wide") { p.circ(x, 3, 13, "#fff"); p.circ(x + look * 3, 3, 5.5, INK); } if (eyes === "happy") p.line([[x - 9, 8], [x, 1], [x + 9, 8]], 5, INK); if (eyes === "shut") p.line([[x - 9, 5], [x, 9], [x + 9, 5]], 5, INK); }
     if (mouth === "flat") p.line([[lx - 10, 27], [lx + 10, 27]], 5, INK); if (mouth === "open") p.ell(lx, 28, 12, 14, "#6b1020"); if (mouth === "wavy") p.line([[lx - 14, 28], [lx - 6, 24], [lx + 2, 30], [lx + 12, 25]], 5, INK); if (mouth === "grin") { g.fillStyle = "#6b1020"; g.beginPath(); g.arc(lx, 20, 17, 0, PI); g.fill(); } });
 }
-function goat(p, x, y, k, face, t, { chew = 1, shades, walk = 0, up = 0 } = {}) { const g = p.g, F = "#f3efe6", D = "#d9d2c4"; g.save(); g.translate(x, y); g.scale(k * face, k);
+export function goat(p, x, y, k, face, t, { chew = 1, shades, walk = 0, up = 0 } = {}) { const g = p.g, F = "#f3efe6", D = "#d9d2c4"; g.save(); g.translate(x, y); g.scale(k * face, k);
   [[-78, D], [58, D], [-52, F], [84, F]].forEach(([lx, c], i) => { const s = sin(t * 14 + ((i * PI) / 2) * (i % 2 ? 1 : 3)) * 22 * walk; p.line([[lx, -84], [lx + s, -8]], 22, c); p.line([[lx + s, -10], [lx + s, -3]], 23, "#3c342e"); });
   p.ell(0, -128, 122, 66, F); p.poly([[-112, -150], [-142, -176 + sin(t * 9) * 6], [-120, -186], [-98, -160]], F); p.line([[88, -150], [136, -212 - up]], 52, F); g.translate(146, -228 - up); g.rotate(sin(t * 2) * 0.04);
   p.line([[-14, -28], [-30, -76], [-58, -94]], 15, "#8a7a68"); p.line([[6, -32], [-4, -80], [-30, -104]], 15, "#a08f7b"); p.ell(-34, -8, 34, 12, D, 1, -0.35); const j = abs(sin(t * 9)) * 7 * chew; p.ell(26, 24 + j, 34, 17, D, 1, 0.32); p.poly([[18, 34 + j], [40, 36 + j], [24, 74 + j]], F); p.ell(16, 0, 50, 31, F, 1, 0.38); p.ell(52, 14, 11, 8, "#c9a9a0", 1, 0.4);
@@ -56,7 +56,7 @@ function scene(g, act, t, lit, X0, X1) { // X0..X1: how much of the room is visi
 }
 export function mount(canvas, { still = false } = {}) {
   const g = canvas.getContext("2d", { alpha: false }); let act = 0, w = 1, h = 1, k = 1, raf = 0, frozen = 0, now = 0.4, gone = false; const t0 = performance.now();
-  const draw = () => { const wide = w >= 900, s = wide ? min(h / 1330, w / 1900) : max(w / 1080, h / 2350), cx = wide ? w * 0.7 : w / 2, cy = wide ? h * 0.56 : h * 0.43; g.setTransform(k, 0, 0, k, 0, 0); g.save(); g.translate(cx, cy); g.scale(s, s); g.translate(-540, -930); scene(g, act, now, false, 540 - cx / s - 40, 540 + (w - cx) / s + 40); g.restore(); };
+  const draw = () => { const wide = w >= 900, s = wide ? min(h / 1330, w / 1900) : max(w / 1080, h / 2350), cx = wide ? w * 0.7 : w / 2, cy = wide ? h * 0.56 : h * 0.465; g.setTransform(k, 0, 0, k, 0, 0); g.save(); g.translate(cx, cy); g.scale(s, s); g.translate(-540, -930); scene(g, act, now, false, 540 - cx / s - 40, 540 + (w - cx) / s + 40); g.restore(); };
   const size = () => { w = canvas.clientWidth || 390; h = canvas.clientHeight || 700; k = min(devicePixelRatio || 1, 2); canvas.width = Math.round(w * k); canvas.height = Math.round(h * k); draw(); };
   const loop = () => { raf = requestAnimationFrame(loop); if (frozen) return; now = 0.4 + (performance.now() - t0) / 1000; draw(); };
   const ro = new ResizeObserver(size); ro.observe(canvas); const io = new IntersectionObserver(([e]) => { cancelAnimationFrame(raf); if (e.isIntersecting && !still && !gone) loop(); }); io.observe(canvas); size();
