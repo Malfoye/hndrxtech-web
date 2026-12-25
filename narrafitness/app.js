@@ -9,7 +9,7 @@ const cap=s=>s[0].toUpperCase()+s.slice(1).toLowerCase(),join=a=>cap(a.join(', '
 const EQN={maq:'Máquina o polea',pesas:'Pesas',casa:'Sin equipo'};
 const secs=k=>/s$/.test(EX[k][1]),reps=k=>`${SETS} series de ${EX[k][1]}`;
 const img=(k,l=1)=>`<img src="img/${k}.webp" alt="" width="360" height="360"${l?' loading="lazy"':''}>`;
-const row=(k,a='')=>`<button class="row" data-ex="${k}"${a}>${img(k)}<span><b>${EX[k][0]}</b><span>${reps(k)}</span></span>${ic('go')}</button>`;
+const row=(k,a='')=>`<button class="row" data-ex="${k}"${a}>${img(k,0)}<span><b>${EX[k][0]}</b><span>${reps(k)}</span></span>${ic('go')}</button>`;
 const press=(el,f)=>[...el.children].forEach(b=>b.setAttribute('aria-pressed',!!f(b)));
 
 /* ---------- lo guardado en este dispositivo ---------- */
