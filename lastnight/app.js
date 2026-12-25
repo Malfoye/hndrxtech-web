@@ -1,4 +1,4 @@
-import { W } from "./words.js?v=1798167938"; import { API, API_KEY } from "./config.js?v=1798167938"; import qrcode from "./qrcode.js?v=1798167938"; import * as Q from "./queue.js?v=1798167938"; import { makePlayer } from "./movie.js?v=1798167938"; import { wildest } from "./wild.js?v=1798167938"; import { makeCamera } from "./camera.js?v=1798167938";
+import { W } from "./words.js?v=1798168433"; import { API, API_KEY } from "./config.js?v=1798168433"; import qrcode from "./qrcode.js?v=1798168433"; import * as Q from "./queue.js?v=1798168433"; import { makePlayer } from "./movie.js?v=1798168433"; import { wildest } from "./wild.js?v=1798168433"; import { makeCamera } from "./camera.js?v=1798168433";
 const app = document.getElementById("app"), MAX = 10000, TAP = 260;
 const store = { get() { try { return JSON.parse(localStorage.ln) || {}; } catch { return mem; } }, set(x) { mem = x; try { localStorage.ln = JSON.stringify(x); } catch {} } }; let mem = {};
 let S = { device: crypto.randomUUID(), parties: {}, ...store.get() }; store.set(S);
@@ -36,20 +36,14 @@ function home() {
   <div class="proof" hidden></div>
   <div class="deckline"><div class="pile" aria-hidden="true"></div><button class="snap" aria-label="${w.snap}"><span></span></button><p class="clock"><b>${w.clocks[0]}</b><small>${w.snap}</small></p></div>
   <div class="go">${mine.map(([c, p]) => `<button class="btn mine" data-c="${esc(c)}">${esc(p.title)}</button>`).join("")}<button class="btn" data-new>${w.start}</button><button class="link" id="code">${w.have}</button>${inApp ? `<a class="fine" style="text-align:center;padding:6px" href="privacy.html#${lang}">${w.rules}</a>` : ""}</div></div></section>
-  ${inApp ? "" : `<section class="story"><h2>${w.storyT}</h2><div class="reel"><video src="video/story-${lang}.mp4" poster="video/story-${lang}.jpg" playsinline muted loop preload="none" aria-label="${w.storyT}"></video><button class="pill" aria-pressed="false">${w.sound}</button></div></section>`}
   <section class="how">${[0, 2, 3].map((k, i) => `<div><b class="stamp">${w.clocks[k]}</b><p>${w.how[i]}</p></div>`).join("")}</section>
   <section class="noonpart"><div class="prints"><img src="img/p1.webp" width="480" height="600" loading="lazy" alt=""><img src="img/p2.webp" width="480" height="600" loading="lazy" alt=""></div>
   <div class="cost"><h2>${w.plansT}</h2><ul>${w.plans.map(([n, c, d]) => `<li><span><b>${n}</b><small>${d}</small></span><strong>${c}</strong></li>`).join("")}</ul><p>${w.small}</p><button class="btn" data-new>${w.start}</button><a href="privacy.html#${lang}">${w.rules}</a></div></section></div>`);
   $(".lang").onclick = () => { setLang((S.pick = lang === "en" ? "es" : "en")); store.set(S); home(); }; app.querySelectorAll("[data-new]").forEach((b) => (b.onclick = create)); $("#code").onclick = askCode;
   app.querySelectorAll("[data-c]").forEach((b) => (b.onclick = () => go(b.dataset.c)));
-  // The story plays by itself, silently, only while it's on screen. One tap turns on the sound and starts it over.
-  const film = $(".reel video"), noise = $(".reel button"); if (film) {
-    const seen = new IntersectionObserver(([e]) => { if (!film.isConnected) return seen.disconnect(); if (e.isIntersecting && (!film.muted || !matchMedia("(prefers-reduced-motion:reduce)").matches)) film.play().catch(() => {}); else film.pause(); }, { threshold: 0.45 }); seen.observe(film);
-    film.onclick = noise.onclick = () => { film.muted = !film.muted; if (!film.muted) film.currentTime = 0; film.play().catch(() => {}); noise.textContent = film.muted ? w.sound : w.mute; noise.setAttribute("aria-pressed", !film.muted); };
-  }
   // The front page is a tiny party: three photos you can't see, then it's noon.
   const root = $(".night"), cv = $("canvas"), snap = $(".snap"), pile = $(".pile"), proof = $(".proof"), clock = $(".clock"), h1 = $("h1"), calm = matchMedia("(prefers-reduced-motion:reduce)").matches, fl = $(".flash"), shots = []; let act = 0, wait = false; snap.disabled = true;
-  import("./party.js?v=1798167938").then((m) => { if ($("canvas") !== cv) return; stage = m.mount(cv, { still: calm }); root.classList.add("on"); snap.disabled = false; }).catch((e) => { console.warn(e); $(".deckline").hidden = true; });
+  import("./party.js?v=1798168433").then((m) => { if ($("canvas") !== cv) return; stage = m.mount(cv, { still: calm }); root.classList.add("on"); snap.disabled = false; }).catch((e) => { console.warn(e); $(".deckline").hidden = true; });
   const flash = () => fl.animate([{ opacity: 0.95 }, { opacity: 0 }], { duration: calm ? 1 : 420, easing: "ease-out" });
   const say = (i, t) => { clock.firstChild.textContent = w.clocks[i]; clock.lastChild.textContent = t; };
   const card = (src, i) => `<figure style="--i:${i}"><img src="${src}" alt=""><figcaption class="stamp">${w.clocks[i]}</figcaption></figure>`;
