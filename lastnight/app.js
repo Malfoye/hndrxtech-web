@@ -1,9 +1,13 @@
-import { W } from "./words.js?v=1798165201"; import { API, API_KEY } from "./config.js?v=1798165201"; import qrcode from "./qrcode.js?v=1798165201"; import * as Q from "./queue.js?v=1798165201"; import { makePlayer } from "./movie.js?v=1798165201"; import { wildest } from "./wild.js?v=1798165201"; import { makeCamera } from "./camera.js?v=1798165201";
+import { W } from "./words.js?v=1798165661"; import { API, API_KEY } from "./config.js?v=1798165661"; import qrcode from "./qrcode.js?v=1798165661"; import * as Q from "./queue.js?v=1798165661"; import { makePlayer } from "./movie.js?v=1798165661"; import { wildest } from "./wild.js?v=1798165661"; import { makeCamera } from "./camera.js?v=1798165661";
 const app = document.getElementById("app"), MAX = 10000, TAP = 260;
 const store = { get() { try { return JSON.parse(localStorage.ln) || {}; } catch { return mem; } }, set(x) { mem = x; try { localStorage.ln = JSON.stringify(x); } catch {} } }; let mem = {};
 let S = { device: crypto.randomUUID(), parties: {}, ...store.get() }; store.set(S);
-let lang = S.lang || (navigator.language?.startsWith("es") ? "es" : "en"), w = W[lang], timers = [], cam, player;
-const setLang = (l) => { lang = S.lang = l; w = W[l]; store.set(S); document.documentElement.lang = l; document.title = w.brand; };
+// Language follows the phone, every visit, unless someone taps the other language. Prices follow the country.
+const phone = () => (navigator.languages?.length ? navigator.languages : [navigator.language || "en"]).map((l) => l.slice(0, 2).toLowerCase()).find((l) => W[l]) || "en";
+const MX = /^America\/(Mexico_City|Cancun|Merida|Monterrey|Matamoros|Chihuahua|Ciudad_Juarez|Ojinaga|Mazatlan|Bahia_Banderas|Hermosillo|Tijuana|Ensenada|Santa_Isabel)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone), COST = MX ? { one: "$99 MXN", plan: "$199 MXN" } : { one: "$4.99", plan: "$9.99" };
+const cash = (s) => s.replace(/\$(4\.99|99)(?![\d.])/g, () => COST.one).replace(/\$(9\.99|199)(?![\d.])/g, () => COST.plan); for (const l in W) { W[l].price = cash(W[l].price); W[l].plans = W[l].plans.map((r) => r.map(cash)); }
+let lang = S.pick || phone(), w = W[lang], timers = [], cam, player;
+const setLang = (l) => { lang = l; w = W[l]; document.documentElement.lang = l; document.title = w.brand; };
 setLang(lang);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const $ = (q) => app.querySelector(q);
@@ -33,11 +37,11 @@ function home() {
   <section class="how">${[0, 2, 3].map((k, i) => `<div><b class="stamp">${w.clocks[k]}</b><p>${w.how[i]}</p></div>`).join("")}</section>
   <section class="noonpart"><div class="prints"><img src="img/p1.webp" width="480" height="600" loading="lazy" alt=""><img src="img/p2.webp" width="480" height="600" loading="lazy" alt=""></div>
   <div class="cost"><h2>${w.plansT}</h2><ul>${w.plans.map(([n, c, d]) => `<li><span><b>${n}</b><small>${d}</small></span><strong>${c}</strong></li>`).join("")}</ul><p>${w.small}</p><button class="btn" data-new>${w.start}</button><a href="privacy.html#${lang}">${w.rules}</a></div></section></div>`);
-  $(".lang").onclick = () => { setLang(lang === "en" ? "es" : "en"); home(); }; app.querySelectorAll("[data-new]").forEach((b) => (b.onclick = create)); $("#code").onclick = askCode;
+  $(".lang").onclick = () => { setLang((S.pick = lang === "en" ? "es" : "en")); store.set(S); home(); }; app.querySelectorAll("[data-new]").forEach((b) => (b.onclick = create)); $("#code").onclick = askCode;
   app.querySelectorAll("[data-c]").forEach((b) => (b.onclick = () => go(b.dataset.c)));
   // The front page is a tiny party: three photos you can't see, then it's noon.
   const root = $(".night"), cv = $("canvas"), snap = $(".snap"), pile = $(".pile"), proof = $(".proof"), clock = $(".clock"), h1 = $("h1"), calm = matchMedia("(prefers-reduced-motion:reduce)").matches, fl = $(".flash"), shots = []; let act = 0, wait = false; snap.disabled = true;
-  import("./party.js?v=1798165201").then((m) => { if ($("canvas") !== cv) return; stage = m.mount(cv, { still: calm }); root.classList.add("on"); snap.disabled = false; }).catch((e) => { console.warn(e); $(".deckline").hidden = true; });
+  import("./party.js?v=1798165661").then((m) => { if ($("canvas") !== cv) return; stage = m.mount(cv, { still: calm }); root.classList.add("on"); snap.disabled = false; }).catch((e) => { console.warn(e); $(".deckline").hidden = true; });
   const flash = () => fl.animate([{ opacity: 0.95 }, { opacity: 0 }], { duration: calm ? 1 : 420, easing: "ease-out" });
   const say = (i, t) => { clock.firstChild.textContent = w.clocks[i]; clock.lastChild.textContent = t; };
   const card = (src, i) => `<figure style="--i:${i}"><img src="${src}" alt=""><figcaption class="stamp">${w.clocks[i]}</figcaption></figure>`;
@@ -74,7 +78,7 @@ function join(p) {
   show(`<form class="page invited">${bar(`<button type="button" class="lang">${w.other}</button>`)}<p class="lede" style="margin-top:auto">${esc(w.joinTo(p.host))}</p><h1 style="font-size:clamp(42px,13vw,60px)">${esc(p.title)}</h1><p class="lede">${w.lede}</p>
   <label class="f">${w.yname}<input type="text" name="name" maxlength="24" autocomplete="given-name" value="${esc(S.name || "")}"></label>
   <label class="check"><input type="checkbox" name="adult"><span>${w.adult}</span></label><button class="btn">${w.join}</button><a class="fine" style="text-align:center" target="_blank" href="privacy.html#${lang}">${w.rules}</a></form>`);
-  $(".lang").onclick = () => { setLang(lang === "en" ? "es" : "en"); join(p); };
+  $(".lang").onclick = () => { setLang((S.pick = lang === "en" ? "es" : "en")); store.set(S); join(p); };
   $("form").onsubmit = (e) => { e.preventDefault(); const f = e.target; busy($(".btn"), async () => {
     const r = await call("join", { code: p.code, name: f.name.value, adult: f.adult.checked }); S.name = f.name.value; S.parties[p.code] = { key: r.guestKey, title: p.title, reveal: p.revealAt }; store.set(S); route(); }); };
 }
@@ -182,7 +186,7 @@ async function morning(p) {
   if (!c.clips) { show(`<div class="page">${bar()}<h1 class="hero">${w.nothing}</h1><button class="btn">${w.back}</button></div>`, 1); $(".btn").onclick = () => go(); return; }
   const names = c.cast.slice(0, 2).join(", ");
   show(`<div class="page">${bar(`<button class="lang">${w.back}</button>`)}<div class="poster">${c.tiny ? `<img src="${esc(c.tiny)}" alt="">` : ""}<h1>${esc(c.title)}</h1><p>${esc(w.starring(names, c.guests - Math.min(2, c.cast.length)))}</p><p class="late">${esc(w.facts(c.clips, time))}</p>${c.top ? `<p>${esc(w.top(c.top.name, c.top.n))}</p>` : ""}</div>
-  <button class="btn" id="un">${c.unlocked || c.free ? w.watch : w.unlock(c.price)}</button><p class="fine" style="text-align:center">${c.unlocked ? "" : c.free ? w.freeNote(c.price) : w.unlockNote}</p><p class="fine" style="text-align:center"><b>${w.goneOn(new Intl.DateTimeFormat(lang, { timeZone: c.tz, month: "long", day: "numeric", hour: "numeric", minute: "2-digit" }).format(c.goneAt))}</b></p><button class="link" id="tell">${w.tell}</button></div>`, 1);
+  <button class="btn" id="un">${c.unlocked || c.free ? w.watch : w.unlock(COST.one)}</button><p class="fine" style="text-align:center">${c.unlocked ? "" : c.free ? w.freeNote(COST.one) : w.unlockNote}</p><p class="fine" style="text-align:center"><b>${w.goneOn(new Intl.DateTimeFormat(lang, { timeZone: c.tz, month: "long", day: "numeric", hour: "numeric", minute: "2-digit" }).format(c.goneAt))}</b></p><button class="link" id="tell">${w.tell}</button></div>`, 1);
   $(".lang").onclick = () => go(); $("#tell").onclick = () => share(w.tellMsg(c.title, link(p.code)));
   $("#un").onclick = (e) => busy(e.currentTarget, async () => { const r = await call("unlock", auth(p.code)); if (!r.unlocked) return toast(w.soonPay); await watch(p); });
 }
@@ -190,7 +194,7 @@ async function watch(p) {
   const m = await call("movie", auth(p.code)); if (!m.clips.length) return morning(p);
   show(`<div class="stage"><canvas></canvas><button class="btn" id="play" style="position:absolute;width:auto;min-width:220px" disabled>${w.loading(0, m.clips.length)}</button><div class="ctl"><button class="pill" id="done">${w.done}</button><button class="pill" id="take" hidden>${w.take}</button><button class="pill" id="save" hidden></button></div></div>`);
   const b = $("#play"), save = $("#save"), take = $("#take"), cv = $("canvas"); let now = null, asking = false; $("#done").onclick = () => morning(p).catch(oops);
-  const pl = await makePlayer(cv, m, w, (a, n) => (b.textContent = w.loading(a, n))); if ($("canvas") !== cv) return pl.close(); player = pl; window.__player = pl;
+  m.lang = lang; const pl = await makePlayer(cv, m, w, (a, n) => (b.textContent = w.loading(a, n))); if ($("canvas") !== cv) return pl.close(); player = pl; window.__player = pl;
   b.disabled = false; b.textContent = w.play; b.onclick = () => { b.hidden = true; save.hidden = true; asking = false; pl.play(); };
   pl.onClip = (c) => { now = c; take.hidden = !c; take.textContent = w.take; }; pl.onEnd = () => { b.hidden = false; b.textContent = w.again; take.hidden = true; if (!pl.file) { save.hidden = false; save.disabled = true; save.textContent = w.preparing; } };
   pl.onFile = () => { save.hidden = false; save.disabled = false; save.textContent = w.save; };
