@@ -123,6 +123,11 @@ const STORIES=[
  d:{en:'The school bus is coming down the mountain when the driver passes out. There are stopped cars ahead, and you’re in the front seat, next to the brake.',es:'El camión de la escuela va bajando la montaña cuando el chofer se desmaya. Hay coches parados más adelante, y tú vas en el asiento de enfrente, junto al freno.'},
  eps:[{id:'real',num:1,msgs:[{en:'Save me the front seat. I get carsick.',es:'Apártame el asiento de enfrente. Me mareo.'}],v:'nd-1-v2.mp4',ask:[{en:'Sam. Do something.',es:'Sam. Haz algo.'}],
   opt:[{t:{en:'A. Pull the brake. Nico has nothing to hold on to',es:'A. Jalar el freno. Nico no tiene de dónde agarrarse'},to:'2A'},{t:{en:'B. Steer into the snow. Nobody can see what’s behind it',es:'B. Girar hacia la nieve. Nadie ve qué hay detrás'},to:'2B'}]}]},
+{id:'nd-style-test',n:{en:'Nobody’s Driving: new style test',es:'Nadie va manejando: prueba de estilo'},cat:'suspense',who:'Nico',cover:'nd-style.jpg',
+ d:{en:'A 25-second test of a new drawing style, with the same bus and the same choice as Nobody’s Driving.',es:'Una prueba de 25 segundos de un nuevo estilo de dibujo, con el mismo camión y la misma decisión de Nadie va manejando.'},
+ end:{en:'This was a short style test, so the story stops here.',es:'Esta fue una prueba corta de estilo, así que la historia termina aquí.'},
+ eps:[{id:'s1',num:1,msgs:[{en:'Stop saying it.',es:'Ya no lo digas.'}],v:'nd-style-1.mp4',ask:[{en:'Sam. Do something.',es:'Sam. Haz algo.'}],
+  opt:[{t:{en:'A. Pull the brake. Nico has nothing to hold on to',es:'A. Jalar el freno. Nico no tiene de dónde agarrarse'}},{t:{en:'B. Steer into the snow. Nobody can see what’s behind it',es:'B. Girar hacia la nieve. Nadie ve qué hay detrás'}}]}]},
 {id:'wrong-house',n:{en:'Wrong House',es:'Casa equivocada'},cat:'horror',who:{en:'Mom',es:'Mamá'},cover:'wh-v2.jpg',
  d:{en:'A normal Friday. Mom is making dinner when her lost phone calls you, and the voice on it is hers. She says she’s two minutes from home.',es:'Un viernes normal. Mamá está haciendo la cena cuando te llama su teléfono perdido, y la voz es la de ella. Dice que está a dos minutos de la casa.'},
  eps:[{id:'friday',num:1,msgs:[{en:'Hey, sweetie! I’m two minutes from home.',es:'¡Hola, mi amor! Estoy a dos minutos de la casa.'}],v:'wh-1-v2.mp4',ask:[{en:'Danny! That’s not me in there!',es:'¡Danny! ¡Esa de ahí adentro no soy yo!'}],
@@ -229,7 +234,7 @@ async function chat(k,fresh){leave();const id=++job,s=ST(k),x=st(k);if(x==='soon
 const other=(s,e,p)=>e.opt.findIndex((o,i)=>i!==p.pick&&o.to&&EP(s,o.to));
 async function answer(i){const id=++job,k=cur,[p,e]=lastEp(k),o=e.opt[i];p.pick=i;save();$('kb').innerHTML='<p class="hint">…</p>';el('b me',o.t);await wait(700);if(id!==job||!await say(o.r||[],id))return;
  if(st(k)==='ep'){await wait(700);if(id!==job)return;buzz();chat(k)}else after(k)}
-function after(k){const fin=!lastEp(k)[1].opt?.length;el('dy',fin?L.fin:L.saved);$('kb').innerHTML=`<div class="ops"><button data-x>${L.more}</button>${ready&&!me?`<button class="g" data-ma>${L.ac.prompt}</button>`:''}${fin?'':`<button class="g" data-re>${L.redo}</button>`}</div>`;down()}
+function after(k){const fin=!lastEp(k)[1].opt?.length;el('dy',fin?L.fin:ST(k).end||L.saved);$('kb').innerHTML=`<div class="ops"><button data-x>${L.more}</button>${ready&&!me?`<button class="g" data-ma>${L.ac.prompt}</button>`:''}${fin?'':`<button class="g" data-re>${L.redo}</button>`}</div>`;down()}
 /* ===== Reproductor ===== */
 function run(v){$('go').hidden=v;v?vd.play().catch(e=>{if(e.name!=='AbortError'&&!vd.error)$('go').hidden=false}):vd.pause()}
 let adN=0;
