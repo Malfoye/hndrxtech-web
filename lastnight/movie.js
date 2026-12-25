@@ -1,6 +1,6 @@
 // Cuts the party into one movie, in the browser: a case file of the night. Fast collages, the best seconds of each
 // clip, freeze frames marked as evidence, and a wall with everybody on it. The soundtrack is made here, so nothing to license.
-import qrcode from "./qrcode.js?v=1798184192"; import { goat } from "./toon.js?v=1798184192";
+import qrcode from "./qrcode.js?v=1798228927"; import { goat } from "./toon.js?v=1798228927";
 const SITE = "hndrxtech.com/lastnight";
 const BPM = 122, BEAT = 60 / BPM, WD = 720, HT = 1280;
 const RED = "#ff2d3f", YEL = "#ffd23a", BLUE = "#2f62ff", INK = "#0b0b0c", DESK = [RED, BLUE, YEL, "#fff"];
@@ -106,6 +106,7 @@ export async function makePlayer(canvas, m, words, onLoad, kit = makeKit()) {
   const clock = new Intl.DateTimeFormat(m.lang, { timeZone: m.tz, hour: "numeric", minute: "2-digit" }), stampT = (at) => clock.format(at).toUpperCase().replace(/[^0-9:APM]+/g, " ").replace(/P M|A M/, (x) => x[0] + "M").trim().replace(" ", "   ");
   const day = new Intl.DateTimeFormat(m.lang, { timeZone: m.tz, dateStyle: "long" }).format(list[0]?.at || Date.now());
   const code = qrcode(0, "M"); code.addData("https://" + SITE + "/"); code.make();
+  let mark = null; if (m.paid === false) { mark = new Image(); mark.src = new URL(`img/logo-${m.lang === "es" ? "es" : "en"}-s.webp`, import.meta.url).href; }
   let t0 = 0, cur = -2, raf = 0, src, mg, rec, self, chunks, going = false;
   const last = sheet(WD / 2, HT / 2), grain = (() => { const c = sheet(256, 256), x = c.getContext("2d"), d = x.createImageData(256, 256); for (let i = 0; i < d.data.length; i += 4) { d.data[i] = d.data[i + 1] = d.data[i + 2] = Math.random() * 255; d.data[i + 3] = 26; } x.putImageData(d, 0, 0); return g.createPattern(c, "repeat"); })();
   const rnd = (k) => { const s = Math.sin(k * 12.9898 + 4.1) * 43758.5453; return s - Math.floor(s); }, cap = (x) => Math.max(0, Math.min(1, x)), ease = (x) => 1 - (1 - cap(x)) ** 3;
@@ -184,6 +185,7 @@ export async function makePlayer(canvas, m, words, onLoad, kit = makeKit()) {
     if ((kind === 1 || kind === 3) && p < 0.2) { const X = kind === 1 ? WD * (1 - e) : 0, Y = kind === 3 ? HT * (1 - e) : 0; g.drawImage(last, X - (kind === 1 ? WD : 0), Y - (kind === 3 ? HT : 0), WD, HT); g.translate(X, Y); g.beginPath(); g.rect(0, 0, WD, HT); g.clip(); } else if (kind === 2 && p < 0.2) { g.translate(WD / 2, HT / 2); g.scale(1.35 - 0.35 * e, 1.35 - 0.35 * e); g.translate(-WD / 2, -HT / 2); }
     scene[x.type](x, c, p, q, t, live); g.restore(); if (kind === 0) flash(p, 0.7);
     if (c && x.type !== "freeze") { g.save(); g.globalCompositeOperation = "overlay"; g.translate(-Math.random() * 200, -Math.random() * 200); g.fillStyle = grain; g.fillRect(0, 0, WD + 200, HT + 200); g.restore(); }
+    if (mark?.naturalWidth) { const mw = 150, mh = (mw * mark.naturalHeight) / mark.naturalWidth; g.globalAlpha = 0.8; g.drawImage(mark, WD - mw - 24, 44, mw, mh); g.globalAlpha = 1; } // the free version carries the name
     self.onTick?.(t / pl.end); raf = requestAnimationFrame(draw);
   }
   function stop(done) { going = false; cancelAnimationFrame(raf); vids.forEach((v) => v.pause()); try { src?.stop(); } catch {} src = null; cur = -2; if (rec?.state === "recording" || rec?.state === "paused") { if (!done) chunks = null; rec.stop(); } if (done) self.onEnd?.(); }
@@ -193,7 +195,7 @@ export async function makePlayer(canvas, m, words, onLoad, kit = makeKit()) {
       stop(false); ears.gain.value = quiet ? 0 : 1; // the tap lets both players make sound later on
       vids.forEach((v, k) => { const r = reels.find((x) => x.v === k); if (!r) return; v.x = null; load(r); v.play().then(() => { if (pl.segs[cur] !== r) { v.pause(); v.currentTime = r.at; } }).catch(() => {}); });
       await ac.resume();
-      if (!self.file && canvas.captureStream && window.MediaRecorder) try {
+      if (m.save !== false && !self.file && canvas.captureStream && window.MediaRecorder) try { // no copy is made of a movie nobody has paid to save
         const type = ["video/mp4;codecs=avc1.42E01E,mp4a.40.2", "video/mp4", "video/webm;codecs=vp8,opus", "video/webm"].find((x) => MediaRecorder.isTypeSupported(x));
         const st = canvas.captureStream(30); dest.stream.getAudioTracks().forEach((a) => st.addTrack(a));
         const mine = (chunks = []); rec = new MediaRecorder(st, { mimeType: type, videoBitsPerSecond: 7e6 });
