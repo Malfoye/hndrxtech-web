@@ -1,4 +1,4 @@
-import { W } from "./words.js?v=1798170162"; import { API, API_KEY } from "./config.js?v=1798170162"; import qrcode from "./qrcode.js?v=1798170162"; import * as Q from "./queue.js?v=1798170162"; import { makePlayer } from "./movie.js?v=1798170162"; import { wildest } from "./wild.js?v=1798170162"; import { makeCamera } from "./camera.js?v=1798170162"; import { makeJam } from "./jam.js?v=1798170162";
+import { W } from "./words.js?v=1798170357"; import { API, API_KEY } from "./config.js?v=1798170357"; import qrcode from "./qrcode.js?v=1798170357"; import * as Q from "./queue.js?v=1798170357"; import { makePlayer } from "./movie.js?v=1798170357"; import { wildest } from "./wild.js?v=1798170357"; import { makeCamera } from "./camera.js?v=1798170357"; import { makeJam } from "./jam.js?v=1798170357";
 const app = document.getElementById("app"), MAX = 10000, TAP = 260;
 const store = { get() { try { return JSON.parse(localStorage.ln) || {}; } catch { return mem; } }, set(x) { mem = x; try { localStorage.ln = JSON.stringify(x); } catch {} } }; let mem = {};
 let S = { device: crypto.randomUUID(), parties: {}, ...store.get() }; store.set(S);
@@ -37,7 +37,7 @@ const face = (me, size = 40) => `<span class="face" style="--s:${size}px">${me?.
 function enter() {
   show(`<section class="night enter"><canvas aria-hidden="true"></canvas><div class="over">${bar(`<button class="lang">${w.other}</button>`)}<h1>${w.hero}</h1><p class="terms">${w.terms} <a href="privacy.html#${lang}">${w.rules}</a></p></div></section>`);
   $(".lang").onclick = () => { setLang((S.pick = lang === "en" ? "es" : "en")); store.set(S); enter(); }; const cv = $("canvas"); $(".night").classList.add("on");
-  import("./party.js?v=1798170162").then((m) => { if ($("canvas") !== cv) return; stage = m.mount(cv, {}); let a = 0; timers.push(setInterval(() => stage?.act((a = (a + 1) % 3)), 3600)); }).catch(console.warn);
+  import("./party.js?v=1798170357").then((m) => { if ($("canvas") !== cv) return; stage = m.mount(cv, {}); let a = 0; timers.push(setInterval(() => stage?.act((a = (a + 1) % 3)), 3600)); }).catch(console.warn);
   hears.signin = async (x) => { tellApp({ t: "auth", show: false }); try { const r = await call("signin", x); S.session = r.session; S.me = r.me; S.hint = x.name || ""; store.set(S); route(); } catch (e) { oops(e); tellApp({ t: "auth", show: true, lang }); } };
   tellApp({ t: "auth", show: true, lang });
 }
@@ -76,10 +76,11 @@ function home() {
   <div class="cost"><h2>${w.plansT}</h2><ul>${w.plans.map(([n, c, d]) => `<li><span><b>${n}</b><small>${d}</small></span><strong>${c}</strong></li>`).join("")}</ul><p>${w.small}</p><button class="btn" data-new>${w.start}</button><a href="privacy.html#${lang}">${w.rules}</a></div></section>
   <dialog class="sheet"><div class="page"><div class="top"><h2>${w.yours}</h2><button class="lang" id="shut">${w.close}</button></div><ul class="plist">${mine.map(([c, p]) => { const ms = p.reveal - Date.now(); return `<li><button data-c="${esc(c)}"><b>${esc(p.title)}</b><span${ms > 0 ? "" : ' class="hot"'}>${ms > 0 ? w.inHours(Math.ceil(ms / 36e5)) : w.ready}</span></button></li>`; }).join("")}</ul></div></dialog></div>`);
   $(".over .lang").onclick = inApp ? profile : () => { setLang((S.pick = lang === "en" ? "es" : "en")); store.set(S); home(); }; app.querySelectorAll("[data-new]").forEach((b) => (b.onclick = create)); $("#code").onclick = askCode;
-  app.querySelectorAll("[data-c]").forEach((b) => (b.onclick = () => go(b.dataset.c))); if ($("#mine")) $("#mine").onclick = () => $(".sheet").showModal(); $("#shut").onclick = () => $(".sheet").close(); $(".sheet").onclick = (e) => e.target === $(".sheet") && $(".sheet").close();
+  app.querySelectorAll("[data-c]").forEach((b) => (b.onclick = () => go(b.dataset.c))); if ($("#mine")) $("#mine").onclick = () => { $(".sheet").showModal(); // a host can move the time, so ask again; erased parties leave the list
+    mine.forEach(async ([c, p]) => { const b = $(`[data-c="${c}"]`); try { const n = await call("info", { code: c }), ms = n.revealAt - Date.now(), l = b.lastChild; p.reveal = n.revealAt; l.textContent = ms > 0 ? w.inHours(Math.ceil(ms / 36e5)) : w.ready; l.classList.toggle("hot", ms <= 0); } catch (e) { if (e.code !== "no_party") return; delete S.parties[c]; b.parentNode.remove(); } store.set(S); }); }; $("#shut").onclick = () => $(".sheet").close(); $(".sheet").onclick = (e) => e.target === $(".sheet") && $(".sheet").close();
   // The front page is a tiny party: three photos you can't see, then it's noon.
   const root = $(".night"), cv = $("canvas"), snap = $(".snap"), pile = $(".pile"), proof = $(".proof"), clock = $(".clock"), h1 = $("h1"), calm = matchMedia("(prefers-reduced-motion:reduce)").matches, fl = $(".flash"), shots = []; let act = 0, wait = false; snap.disabled = true;
-  import("./party.js?v=1798170162").then((m) => { if ($("canvas") !== cv) return; stage = m.mount(cv, { still: calm }); root.classList.add("on"); snap.disabled = false; }).catch((e) => { console.warn(e); $(".deckline").hidden = true; });
+  import("./party.js?v=1798170357").then((m) => { if ($("canvas") !== cv) return; stage = m.mount(cv, { still: calm }); root.classList.add("on"); snap.disabled = false; }).catch((e) => { console.warn(e); $(".deckline").hidden = true; });
   const flash = () => fl.animate([{ opacity: 0.95 }, { opacity: 0 }], { duration: calm ? 1 : 420, easing: "ease-out" });
   const say = (i, t) => { clock.firstChild.textContent = w.clocks[i]; clock.lastChild.textContent = t; };
   const card = (src, i) => `<figure style="--i:${i}"><img src="${src}" alt=""><figcaption class="stamp">${w.clocks[i]}</figcaption></figure>`;
@@ -247,7 +248,7 @@ async function watch(p) {
 async function route() {
   if (inApp && !S.session) return enter(); if (inApp && !S.me) return setup();
   const c = at; if (!c) return home();
-  try { const p = await call("info", S.parties[c] ? auth(c) : { code: c }); if (!S.parties[c]) { if (p.revealed) throw { code: "over" }; return join(p); } return await (p.revealed ? morning(p) : party(p)); }
+  try { const p = await call("info", S.parties[c] ? auth(c) : { code: c }); if (S.parties[c]) { S.parties[c].reveal = p.revealAt; store.set(S); } if (!S.parties[c]) { if (p.revealed) throw { code: "over" }; return join(p); } return await (p.revealed ? morning(p) : party(p)); }
   catch (e) { oops(e); if (e.code === "net" || e.code === "server") { show(`<div class="page">${bar()}<h1 class="hero">${w.err[e.code]}</h1><button class="btn">OK</button></div>`); $(".btn").onclick = route; } else { at = null; try { history.replaceState(null, "", location.pathname); } catch {} home(); } }
 }
 onpopstate = () => { at = fromUrl(); route(); }; addEventListener("online", () => Q.flush(call).catch(() => {}));
