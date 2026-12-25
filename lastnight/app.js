@@ -1,4 +1,4 @@
-import { W } from "./words.js?v=1798169137"; import { API, API_KEY } from "./config.js?v=1798169137"; import qrcode from "./qrcode.js?v=1798169137"; import * as Q from "./queue.js?v=1798169137"; import { makePlayer } from "./movie.js?v=1798169137"; import { wildest } from "./wild.js?v=1798169137"; import { makeCamera } from "./camera.js?v=1798169137";
+import { W } from "./words.js?v=1798169543"; import { API, API_KEY } from "./config.js?v=1798169543"; import qrcode from "./qrcode.js?v=1798169543"; import * as Q from "./queue.js?v=1798169543"; import { makePlayer } from "./movie.js?v=1798169543"; import { wildest } from "./wild.js?v=1798169543"; import { makeCamera } from "./camera.js?v=1798169543";
 const app = document.getElementById("app"), MAX = 10000, TAP = 260;
 const store = { get() { try { return JSON.parse(localStorage.ln) || {}; } catch { return mem; } }, set(x) { mem = x; try { localStorage.ln = JSON.stringify(x); } catch {} } }; let mem = {};
 let S = { device: crypto.randomUUID(), parties: {}, ...store.get() }; store.set(S);
@@ -16,7 +16,8 @@ async function call(action, body = {}) {
   const j = await r.json().catch(() => ({ error: "server" })); if (!r.ok) throw { code: j.error || "server" }; return j;
 }
 let tt; const toast = (m) => { const t = document.getElementById("toast"); t.textContent = m; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 2600); };
-const oops = (e) => { if (!e?.code) console.error(e); toast(w.err[e?.code] || w.err.x); };
+const AVATAR = API.replace(/api$/, "") + "avatar/";
+const oops = (e) => { if (e?.code === "signed_out" && S.session) { delete S.session; delete S.me; store.set(S); route(); } if (!e?.code) console.error(e); toast(w.err[e?.code] || w.err.x); };
 const link = (c) => `${location.origin}${location.pathname}?p=${c}`;
 const auth = (c) => ({ code: c, guestKey: S.parties[c]?.key });
 const show = (html, am) => { timers.forEach(clearInterval); timers = []; cam?.close(); cam = null; player?.close(); player = null; stage?.dispose(); stage = null; document.body.classList.toggle("am", !!am); app.innerHTML = html; scrollTo(0, 0); };
@@ -26,13 +27,46 @@ const fromUrl = () => new URLSearchParams(location.search).get("p")?.toUpperCase
 const go = (c) => { at = c; try { history.pushState(null, "", c ? `?p=${c}` : location.pathname); } catch {} route(); };
 // Inside the iPhone/Android app: the app shares, vibrates, saves to Photos and sets the "movie is ready" alert.
 const inApp = !!window.ReactNativeWebView, tellApp = (m) => { if (inApp) window.ReactNativeWebView.postMessage(JSON.stringify(m)); return inApp; }, buzz = (n) => tellApp({ t: "buzz", big: n > 20 }) || navigator.vibrate?.(n); if (inApp) document.documentElement.classList.add("app");
+const hears = {}; window.fromApp = (m) => { if (m.signin) hears.signin?.(m.signin); else hears.save?.(m); };
 const share = async (text) => { if (tellApp({ t: "share", text })) return; if (navigator.share) try { return await navigator.share({ text }); } catch (e) { if (e.name === "AbortError") return; } try { await navigator.clipboard.writeText(text); toast(w.copied); } catch { toast(text); } };
 
 let stage;
+const face = (me, size = 40) => `<span class="face" style="--s:${size}px">${me?.photo ? `<img src="${esc(me.photo)}" alt="">` : esc((me?.name || "?")[0].toUpperCase())}</span>`;
+// The app asks who you are first. The phone itself draws the Apple and Google buttons over the empty space at the bottom.
+function enter() {
+  show(`<section class="night enter"><canvas aria-hidden="true"></canvas><div class="over">${bar(`<button class="lang">${w.other}</button>`)}<h1>${w.hero}</h1><p class="terms">${w.terms} <a href="privacy.html#${lang}">${w.rules}</a></p></div></section>`);
+  $(".lang").onclick = () => { setLang((S.pick = lang === "en" ? "es" : "en")); store.set(S); enter(); }; const cv = $("canvas"); $(".night").classList.add("on");
+  import("./party.js?v=1798169543").then((m) => { if ($("canvas") !== cv) return; stage = m.mount(cv, {}); let a = 0; timers.push(setInterval(() => stage?.act((a = (a + 1) % 3)), 3600)); }).catch(console.warn);
+  hears.signin = async (x) => { tellApp({ t: "auth", show: false }); try { const r = await call("signin", x); S.session = r.session; S.me = r.me; S.hint = x.name || ""; store.set(S); route(); } catch (e) { oops(e); tellApp({ t: "auth", show: true, lang }); } };
+  tellApp({ t: "auth", show: true, lang });
+}
+function setup(edit) {
+  const me = S.me || {}; let photo;
+  show(`<form class="page setup">${bar(edit ? `<button type="button" class="lang" id="bk">${w.back}</button>` : "")}<h1 style="font-size:40px">${edit ? w.edit : w.profT}</h1>
+  <label class="pic">${face(me, 128)}<input type="file" accept="image/*" capture="user"><b>${w.addPic}</b></label>
+  <label class="f">${w.yname}<input type="text" name="name" maxlength="24" autocomplete="name" value="${esc(me.name || S.hint || "")}"></label>
+  <label class="f">${w.username}<input type="text" name="user" maxlength="20" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" value="${esc(me.username || "")}"></label>
+  ${edit ? "" : `<label class="f">${w.bday}<input type="date" name="bday" max="${new Date().toISOString().slice(0, 10)}"></label><p class="fine">${w.bdayWhy}</p>`}<button class="btn push">${w.save2}</button></form>`);
+  if (edit) $("#bk").onclick = profile;
+  $("input[type=file]").onchange = async (e) => { const f = e.target.files[0]; if (!f) return; try { const im = new Image(); im.src = URL.createObjectURL(f); await im.decode(); const c = document.createElement("canvas"), k = Math.max(192 / im.naturalWidth, 192 / im.naturalHeight), a = im.naturalWidth * k, b = im.naturalHeight * k; c.width = c.height = 192; c.getContext("2d").drawImage(im, (192 - a) / 2, (192 - b) / 2, a, b); let q = 0.85; do { photo = c.toDataURL("image/jpeg", q); q -= 0.15; } while (photo.length > 23000 && q > 0.2); $(".pic .face").innerHTML = `<img src="${photo}" alt="">`; URL.revokeObjectURL(im.src); } catch { toast(w.err.x); } };
+  $("form").onsubmit = (e) => { e.preventDefault(); const f = e.target; busy($(".btn"), async () => {
+    let adult = edit; if (!edit) { if (!f.bday.value) throw { code: "adult" }; const [y, m, d] = f.bday.value.split("-").map(Number); adult = new Date(y + 18, m - 1, d) <= new Date(); if (!adult) throw { code: "adult" }; }
+    S.me = (await call("profile", { session: S.session, name: f.name.value, username: f.user.value, adult, photo })).me; store.set(S); edit ? profile() : route(); }); };
+}
+async function profile() {
+  const a = await call("account", { session: S.session }).catch((e) => { oops(e); return null; }); if (!a) return; S.me = a.me; store.set(S);
+  show(`<div class="page prof">${bar(`<button class="lang" id="bk">${w.back}</button>`)}<div class="who">${face(a.me, 136)}<h1>${esc(a.me.name)}</h1><p>@${esc(a.me.username)}</p></div><ul class="stats">${[a.shots, a.hosted, a.joined].map((n, i) => `<li><b>${n}</b>${w.st[i]}</li>`).join("")}</ul>
+  <ul class="plist">${a.parties.map((p) => `<li><button data-c="${esc(p.code)}"><b>${esc(p.title)}</b><span${p.reveal > Date.now() ? "" : ' class="hot"'}>${p.reveal > Date.now() ? w.inHours(Math.ceil((p.reveal - Date.now()) / 36e5)) : w.ready}</span></button></li>`).join("")}</ul>
+  <button class="btn alt" id="ed">${w.edit}</button><div class="two"><button class="link" id="lg">${w.other}</button><button class="link" id="so">${w.outT}</button><button class="link" id="del">${w.delT}</button></div></div>`);
+  $("#bk").onclick = () => go(); $("#ed").onclick = () => setup(true); $("#lg").onclick = () => { setLang((S.pick = lang === "en" ? "es" : "en")); store.set(S); profile(); }; app.querySelectorAll("[data-c]").forEach((b) => (b.onclick = () => { const p = a.parties.find((x) => x.code === b.dataset.c); S.parties[p.code] ??= { key: S.session, title: p.title, reveal: p.reveal }; store.set(S); go(p.code); }));
+  const leave = () => { S = { device: crypto.randomUUID(), parties: {}, ...(S.pick && { pick: S.pick }) }; store.set(S); tellApp({ t: "signout" }); at = null; route(); };
+  $("#so").onclick = (e) => busy(e.currentTarget, async () => { await call("signout", { session: S.session }); leave(); });
+  $("#del").onclick = (e) => { const b = e.currentTarget; if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = w.delSure; return; } busy(b, async () => { await call("forget", { session: S.session }); leave(); }); };
+}
 function home() {
   const mine = Object.entries(S.parties).filter(([, p]) => p.reveal > Date.now() - 7 * 864e5).sort((a, b) => b[1].reveal - a[1].reveal);
   show(`<div class="land"><section class="night"><img class="still" src="img/night.webp" alt=""><canvas aria-hidden="true"></canvas><div class="flash"></div>
-  <div class="over">${bar(`<button class="lang">${w.other}</button>`)}<h1>${w.hero}</h1>
+  <div class="over">${bar(inApp ? `<button class="lang" id="me" aria-label="${w.prof}">${face(S.me, 42)}</button>` : `<button class="lang">${w.other}</button>`)}<h1>${w.hero}</h1>
   <div class="proof" hidden></div>
   <div class="deckline"><div class="pile" aria-hidden="true"></div><button class="snap" aria-label="${w.snap}"><span></span></button><p class="clock"><b>${w.clocks[0]}</b><small>${w.snap}</small></p></div>
   <div class="go"><button class="btn" data-new>${w.start}</button><div class="two"><button class="link" id="code">${w.have}</button>${mine.length ? `<button class="link" id="mine">${w.yours} <b>${mine.length}</b></button>` : ""}</div>${inApp ? `<a class="fine" style="text-align:center;padding:6px" href="privacy.html#${lang}">${w.rules}</a>` : ""}</div></div></section>
@@ -40,11 +74,11 @@ function home() {
   <section class="noonpart"><div class="prints"><img src="img/p1.webp" width="480" height="600" loading="lazy" alt=""><img src="img/p2.webp" width="480" height="600" loading="lazy" alt=""></div>
   <div class="cost"><h2>${w.plansT}</h2><ul>${w.plans.map(([n, c, d]) => `<li><span><b>${n}</b><small>${d}</small></span><strong>${c}</strong></li>`).join("")}</ul><p>${w.small}</p><button class="btn" data-new>${w.start}</button><a href="privacy.html#${lang}">${w.rules}</a></div></section>
   <dialog class="sheet"><div class="page"><div class="top"><h2>${w.yours}</h2><button class="lang" id="shut">${w.close}</button></div><ul class="plist">${mine.map(([c, p]) => { const ms = p.reveal - Date.now(); return `<li><button data-c="${esc(c)}"><b>${esc(p.title)}</b><span${ms > 0 ? "" : ' class="hot"'}>${ms > 0 ? w.inHours(Math.ceil(ms / 36e5)) : w.ready}</span></button></li>`; }).join("")}</ul></div></dialog></div>`);
-  $(".lang").onclick = () => { setLang((S.pick = lang === "en" ? "es" : "en")); store.set(S); home(); }; app.querySelectorAll("[data-new]").forEach((b) => (b.onclick = create)); $("#code").onclick = askCode;
+  $(".over .lang").onclick = inApp ? profile : () => { setLang((S.pick = lang === "en" ? "es" : "en")); store.set(S); home(); }; app.querySelectorAll("[data-new]").forEach((b) => (b.onclick = create)); $("#code").onclick = askCode;
   app.querySelectorAll("[data-c]").forEach((b) => (b.onclick = () => go(b.dataset.c))); if ($("#mine")) $("#mine").onclick = () => $(".sheet").showModal(); $("#shut").onclick = () => $(".sheet").close(); $(".sheet").onclick = (e) => e.target === $(".sheet") && $(".sheet").close();
   // The front page is a tiny party: three photos you can't see, then it's noon.
   const root = $(".night"), cv = $("canvas"), snap = $(".snap"), pile = $(".pile"), proof = $(".proof"), clock = $(".clock"), h1 = $("h1"), calm = matchMedia("(prefers-reduced-motion:reduce)").matches, fl = $(".flash"), shots = []; let act = 0, wait = false; snap.disabled = true;
-  import("./party.js?v=1798169137").then((m) => { if ($("canvas") !== cv) return; stage = m.mount(cv, { still: calm }); root.classList.add("on"); snap.disabled = false; }).catch((e) => { console.warn(e); $(".deckline").hidden = true; });
+  import("./party.js?v=1798169543").then((m) => { if ($("canvas") !== cv) return; stage = m.mount(cv, { still: calm }); root.classList.add("on"); snap.disabled = false; }).catch((e) => { console.warn(e); $(".deckline").hidden = true; });
   const flash = () => fl.animate([{ opacity: 0.95 }, { opacity: 0 }], { duration: calm ? 1 : 420, easing: "ease-out" });
   const say = (i, t) => { clock.firstChild.textContent = w.clocks[i]; clock.lastChild.textContent = t; };
   const card = (src, i) => `<figure style="--i:${i}"><img src="${src}" alt=""><figcaption class="stamp">${w.clocks[i]}</figcaption></figure>`;
@@ -61,16 +95,16 @@ function create() {
   const max = new Date(+d + 13 * 864e5);
   show(`<form class="page">${bar(`<button type="button" class="lang">${w.back}</button>`)}<h1 style="font-size:40px">${w.start}</h1>
   <label class="f">${w.ptitle}<input type="text" name="title" maxlength="40" placeholder="${w.ptitleEx}" autocomplete="off"></label>
-  <label class="f">${w.yname}<input type="text" name="name" maxlength="24" autocomplete="given-name" value="${esc(S.name || "")}"></label>
+  ${S.me ? "" : `<label class="f">${w.yname}<input type="text" name="name" maxlength="24" autocomplete="given-name" value="${esc(S.name || "")}"></label>`}
   <label class="f">${w.date}<input type="date" name="date" value="${iso(d)}" min="${iso(d)}" max="${iso(max)}"></label>
-  <label class="check"><input type="checkbox" name="adult"><span>${w.adult}</span></label>
+  ${S.me ? "" : `<label class="check"><input type="checkbox" name="adult"><span>${w.adult}</span></label>`}
   <button class="btn push">${w.make}</button>${inApp ? "" : `<p class="fine">${w.price}</p>`}</form>`);
   $(".lang").onclick = home;
   $("form").onsubmit = (e) => { e.preventDefault(); const f = e.target; busy($(".btn"), async () => {
     const [y, m, day] = f.date.value.split("-").map(Number), revealAt = +new Date(y, m - 1, day + 1, 12);
     if (!revealAt) throw { code: "bad_time" };
-    const r = await call("create", { title: f.title.value, name: f.name.value, adult: f.adult.checked, revealAt, tz: Intl.DateTimeFormat().resolvedOptions().timeZone, lang, device: S.device });
-    S.name = f.name.value; S.parties[r.code] = { key: r.guestKey, title: f.title.value, reveal: revealAt }; store.set(S); go(r.code);
+    const r = await call("create", { title: f.title.value, ...(S.me ? { session: S.session } : { name: f.name.value, adult: f.adult.checked }), revealAt, tz: Intl.DateTimeFormat().resolvedOptions().timeZone, lang, device: S.device });
+    if (!S.me) S.name = f.name.value; S.parties[r.code] = { key: r.guestKey || S.session, title: f.title.value, reveal: revealAt }; store.set(S); go(r.code);
   }); };
 }
 function askCode() {
@@ -79,11 +113,11 @@ function askCode() {
 }
 function join(p) {
   show(`<form class="page invited">${bar(`<button type="button" class="lang">${w.other}</button>`)}<p class="lede" style="margin-top:auto">${esc(w.joinTo(p.host))}</p><h1 style="font-size:clamp(42px,13vw,60px)">${esc(p.title)}</h1><p class="lede">${w.lede}</p>
-  <label class="f">${w.yname}<input type="text" name="name" maxlength="24" autocomplete="given-name" value="${esc(S.name || "")}"></label>
-  <label class="check"><input type="checkbox" name="adult"><span>${w.adult}</span></label><button class="btn">${w.join}</button><a class="fine" style="text-align:center" target="_blank" href="privacy.html#${lang}">${w.rules}</a></form>`);
+  ${S.me ? "" : `<label class="f">${w.yname}<input type="text" name="name" maxlength="24" autocomplete="given-name" value="${esc(S.name || "")}"></label>`}
+  ${S.me ? "" : `<label class="check"><input type="checkbox" name="adult"><span>${w.adult}</span></label>`}<button class="btn">${w.join}</button><a class="fine" style="text-align:center" target="_blank" href="privacy.html#${lang}">${w.rules}</a></form>`);
   $(".lang").onclick = () => { setLang((S.pick = lang === "en" ? "es" : "en")); store.set(S); join(p); };
   $("form").onsubmit = (e) => { e.preventDefault(); const f = e.target; busy($(".btn"), async () => {
-    const r = await call("join", { code: p.code, name: f.name.value, adult: f.adult.checked }); S.name = f.name.value; S.parties[p.code] = { key: r.guestKey, title: p.title, reveal: p.revealAt }; store.set(S); route(); }); };
+    const r = await call("join", { code: p.code, ...(S.me ? { session: S.session } : { name: f.name.value, adult: f.adult.checked }) }); if (!S.me) S.name = f.name.value; S.parties[p.code] = { key: r.guestKey || S.session, title: p.title, reveal: p.revealAt }; store.set(S); route(); }); };
 }
 const icon = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
 const flipIcon = icon("M4 9a8 8 0 0 1 14-3l2 2M20 4v4h-4M20 15a8 8 0 0 1-14 3l-2-2M4 20v-4h4"), roomIcon = icon("M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM2.5 20a6.5 6.5 0 0 1 13 0M16 4.3a3.5 3.5 0 0 1 0 6.4M18 14.2a6.5 6.5 0 0 1 3.5 5.8"), listIcon = icon("M7 4h13v13H7zM4 8v12h12"), boltIcon = icon("M13 3 5 14h6l-1 7 8-11h-6z"), lockIcon = icon("M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"), swapIcon = icon("M4 8h13l-3-3M20 16H7l3 3");
@@ -115,7 +149,7 @@ async function party(p) {
     $(".shutter span").textContent = Math.max(0, left()); $(".shutter").disabled = left() <= 0;
     const rows = [...mine(), ...unsent().map((x) => ({ id: x.id, at: x.takenAt, dare: x.dare, wait: true }))].sort((a, b) => b.at - a.at);
     $(".shots").innerHTML = rows.map((r) => `<li><span><b>${time.format(r.at)}</b> <small>${r.gone ? w.gone : r.wait || waiting.some((x) => x.id === r.id) ? w.sending : w.saved}</small>${r.dare != null ? `<br><small>${esc(w.dares[r.dare] || "")}</small>` : ""}</span></li>`).join("") || `<li><small>${w.mineNone}</small></li>`;
-    $(".cast").innerHTML = (p.cast || []).map((x) => `<li>${esc(x.name)} <b>${x.n}</b></li>`).join("");
+    $(".cast").innerHTML = (p.cast || []).map((x) => `<li>${x.pic ? `<img class="mini" src="${AVATAR}${x.id}" alt="" onerror="this.remove()">` : ""}${esc(x.name)} <b>${x.n}</b></li>`).join("");
     $(".feed").innerHTML = (p.feed || []).map((x) => `<li${x.dare != null || x.wild ? ' class="hot"' : ""}><span>${esc(line(x))}${x.dare != null ? `<small>${esc(w.dares[x.dare] || "")}</small>` : ""}</span><time>${time.format(x.at)}</time></li>`).join("") || `<li>${w.quiet}</li>`;
     ask(); drawDare();
   };
@@ -203,12 +237,13 @@ async function watch(p) {
   cv.onclick = () => { if (asking) { asking = false; take.textContent = w.take; pl.resume(); } };
   take.onclick = async () => { if (!now) return; if (!asking) { asking = true; await pl.pause(); take.textContent = w.takeSure; return; } busy(take, async () => { await call("remove", { ...auth(p.code), clipId: now.id }); await watch(p); }); };
   save.onclick = async () => {
-    if (inApp) { save.disabled = true; const f = pl.file, size = 6e5; window.fromApp = (r) => { save.disabled = false; toast(r.text); }; tellApp({ t: "save-start", mp4: f.type.includes("mp4") });
+    if (inApp) { save.disabled = true; const f = pl.file, size = 6e5; hears.save = (r) => { save.disabled = false; toast(r.text); }; tellApp({ t: "save-start", mp4: f.type.includes("mp4") });
       for (let i = 0; i < f.size; i += size) { const b = new Uint8Array(await f.slice(i, i + size).arrayBuffer()); let s = ""; for (let k = 0; k < b.length; k += 32768) s += String.fromCharCode(...b.subarray(k, k + 32768)); tellApp({ t: "save-part", data: btoa(s) }); await new Promise((ok) => setTimeout(ok, 0)); }
       return tellApp({ t: "save-end" }); }
     if (navigator.canShare?.({ files: [pl.file] })) try { return await navigator.share({ files: [pl.file] }); } catch (e) { if (e.name === "AbortError") return; } const a = document.createElement("a"); a.href = URL.createObjectURL(pl.file); a.download = pl.file.name; a.click(); };
 }
 async function route() {
+  if (inApp && !S.session) return enter(); if (inApp && !S.me) return setup();
   const c = at; if (!c) return home();
   try { const p = await call("info", S.parties[c] ? auth(c) : { code: c }); if (!S.parties[c]) { if (p.revealed) throw { code: "over" }; return join(p); } return await (p.revealed ? morning(p) : party(p)); }
   catch (e) { oops(e); if (e.code === "net" || e.code === "server") { show(`<div class="page">${bar()}<h1 class="hero">${w.err[e.code]}</h1><button class="btn">OK</button></div>`); $(".btn").onclick = route; } else { at = null; try { history.replaceState(null, "", location.pathname); } catch {} home(); } }
