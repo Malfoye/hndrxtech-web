@@ -19,7 +19,7 @@ export async function flush(call, onChange) {
         const who = { code: c.code, guestKey: c.guestKey, clipId: c.id };
         // iPhones can lose a stored Blob, so the clip is kept as raw bytes.
         const blob = new Blob([c.bytes], { type: c.mime });
-        const r = await call("shot", { ...who, takenAt: c.takenAt, mime: c.mime, tiny: c.tiny, dur: c.dur, peak: c.peak, wild: c.wild, bytes: blob.size });
+        const r = await call("shot", { ...who, takenAt: c.takenAt, mime: c.mime, tiny: c.tiny, dur: c.dur, peak: c.peak, wild: c.wild, dare: c.dare, bytes: blob.size });
         if (!r.done) {
           const u = await fetch(r.upload, { method: "PUT", body: blob, headers: { "content-type": r.mime } });
           if (!u.ok) throw { code: "net" };

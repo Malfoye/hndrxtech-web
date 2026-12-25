@@ -1,14 +1,15 @@
 // Cuts the clips to a beat, in the browser. The soundtrack is generated here, so there is no music to license.
-const BPM = 122, BEAT = 60 / BPM, WD = 720, HT = 1280, TITLE = 4, CREDITS = 10;
+const BPM = 122, BEAT = 60 / BPM, WD = 720, HT = 1280, TITLE = 4, AWARD = 5, CREDITS = 10;
 // Fewer shots means longer looks. Photos stay up briefly. A long clip is trimmed to its wildest moment, and the wildest shots get the most time.
-export function plan(list) {
+export function plan(list, awards = 0) {
   let t = TITLE; const cuts = [], n = list.length, rank = [...list].sort((a, b) => (b.wild ?? 30) - (a.wild ?? 30));
   list.forEach((c, i) => {
     const room = n <= 6 ? 16 : n <= 12 ? 8 : [5, 3, 2][Math.min(2, Math.floor((rank.indexOf(c) / n) * 3))], dur = c.photo ? 0 : c.dur / 1000;
     const b = c.photo ? Math.min(room, 3) : Math.max(1, Math.min(room, Math.floor(dur / BEAT))), len = b * BEAT;
     cuts.push({ from: t * BEAT, to: (t + b) * BEAT, at: c.photo ? 0 : Math.max(0, Math.min(c.peak / 1000 - len / 2, dur - len - 0.05)) }); t += b;
   });
-  return { cuts, end: (t + CREDITS) * BEAT, credits: t * BEAT };
+  const prizes = t * BEAT; t += awards * AWARD;
+  return { cuts, prizes, end: (t + CREDITS) * BEAT, credits: t * BEAT };
 }
 async function track(len) {
   const A = window.OfflineAudioContext || window.webkitOfflineAudioContext, sr = 44100, c = new A(1, Math.ceil(sr * (len + 0.5)), sr);
@@ -31,20 +32,20 @@ async function track(len) {
 }
 export async function makePlayer(canvas, m, words, onLoad) {
   const g = canvas.getContext("2d"); canvas.width = WD; canvas.height = HT;
-  await Promise.all([document.fonts.load("60px Dela"), document.fonts.load("600 30px Instrument")]).catch(() => {});
+  await Promise.all([document.fonts.load("700 60px Instrument"), document.fonts.load("60px Stamp"), document.fonts.load("600 30px Instrument")]).catch(() => {});
   const clips = []; let got = 0;
   await Promise.all([0, 1, 2, 3].map(async (w) => { for (let i = w; i < m.clips.length; i += 4) {
     try { const r = await fetch(m.clips[i].url); if (!r.ok) throw 0; const src = URL.createObjectURL(await r.blob()); let img; if (m.clips[i].photo) { img = new Image(); img.src = src; await img.decode(); } clips[i] = { ...m.clips[i], src, img }; } catch {}
     onLoad?.(++got, m.clips.length); } }));
-  const list = clips.filter(Boolean), pl = plan(list), music = await track(pl.end);
+  const list = clips.filter(Boolean), prizes = m.awards || [], pl = plan(list, prizes.length), music = await track(pl.end);
   const ac = new (window.AudioContext || window.webkitAudioContext)(), bus = ac.createGain(), dest = ac.createMediaStreamDestination();
   bus.connect(ac.destination); bus.connect(dest);
   const vids = [0, 1].map(() => { const v = document.createElement("video"); v.playsInline = true; v.preload = "auto"; const s = ac.createMediaElementSource(v), vg = ac.createGain(); vg.gain.value = 0; s.connect(vg); vg.connect(bus); v.g = vg; return v; });
   const clock = new Intl.DateTimeFormat(m.lang, { timeZone: m.tz, hour: "numeric", minute: "2-digit" });
   let t0 = 0, cur = -2, raf = 0, src, rec, self, chunks;
-  const fit = (s, max, lines) => { let z = max; do { g.font = `${z}px Dela`; z -= 4; } while (z > 30 && lines.some((l) => g.measureText(l).width > WD - 110)); return z + 4; };
+  const fit = (lines, max) => { let z = max; do { g.font = `700 ${z}px Instrument`; z -= 4; } while (z > 30 && lines.some((l) => g.measureText(l).width > WD - 110)); return z + 4; };
   const wrap = (t, w) => { const o = [""]; for (const x of t.split(" ")) { const l = o.at(-1); if (l && g.measureText(l + " " + x).width > w) o.push(x); else o[o.length - 1] = l ? l + " " + x : x; } return o; };
-  const card = (big, small) => { g.fillStyle = "#231942"; g.fillRect(0, 0, WD, HT); g.fillStyle = "#fff4e4"; g.textAlign = "left"; g.font = "92px Dela"; const L = wrap(big, WD - 110), z = fit(big, 92, L); g.font = `${z}px Dela`; let y = HT / 2 - (L.length * z) / 2 + z * .8; for (const l of L) { g.fillText(l, 55, y); y += z * 1.08; } g.font = "600 34px Instrument"; g.fillStyle = "#ffd9b0"; g.fillText(small, 55, y + 14); };
+  const card = (big, small) => { g.fillStyle = "#000"; g.fillRect(0, 0, WD, HT); g.fillStyle = "#fff"; g.textAlign = "left"; g.font = "700 92px Instrument"; const L = wrap(big, WD - 110), z = fit(L, 92); g.font = `700 ${z}px Instrument`; let y = HT / 2 - (L.length * z) / 2 + z * .8; for (const l of L) { g.fillText(l, 55, y); y += z * 1.08; } g.font = "600 34px Instrument"; g.fillStyle = "#a5a5aa"; g.fillText(small, 55, y + 14); };
   function load(v, i) { if (list[i] && !list[i].img && v.i !== i) { v.i = i; v.src = list[i].src; v.load(); const at = pl.cuts[i].at; if (at > 0.05) v.addEventListener("loadedmetadata", () => { if (v.i === i) v.currentTime = at; }, { once: true }); } }
   function draw() {
     const t = ac.currentTime - t0;
@@ -60,12 +61,18 @@ export async function makePlayer(canvas, m, words, onLoad) {
       const v = vids[i % 2], c = pl.cuts[i], p = (t - c.from) / (c.to - c.from);
       const pic = list[i].img || v, pw = list[i].img ? pic.naturalWidth : v.videoWidth, ph = list[i].img ? pic.naturalHeight : v.videoHeight;
       if (pw && (list[i].img || (v.readyState >= 2 && !v.seeking))) { const k = Math.max(WD / pw, HT / ph) * (1 + (list[i].img ? 0.1 : 0.05) * p), w = pw * k, h = ph * k; g.drawImage(pic, (WD - w) / 2, (HT - h) / 2, w, h); }
-      const gr = g.createLinearGradient(0, HT - 330, 0, HT); gr.addColorStop(0, "#23194200"); gr.addColorStop(1, "#231942cc"); g.fillStyle = gr; g.fillRect(0, HT - 330, WD, 330);
-      g.textAlign = "left"; g.fillStyle = "#fff4e4"; g.font = "78px Dela"; g.fillText(clock.format(list[i].at), 44, HT - 150); g.font = "600 34px Instrument"; g.fillStyle = "#ffd9b0"; g.fillText(list[i].by, 48, HT - 98);
+      const gr = g.createLinearGradient(0, HT - 330, 0, HT); gr.addColorStop(0, "#0000"); gr.addColorStop(1, "#000a"); g.fillStyle = gr; g.fillRect(0, HT - 330, WD, 330);
+      // the time is burned in like an old film camera did it
+      g.textAlign = "right"; g.font = "50px Stamp"; g.shadowColor = "#ff5a00"; g.shadowBlur = 16; g.fillStyle = "#ffb03a"; g.fillText(clock.format(list[i].at).toUpperCase().replace(/[^0-9:APM]+/g, " ").replace(/P M|A M/, (x) => x[0] + "M").trim().replace(" ", "   "), WD - 48, HT - 70); g.shadowBlur = 0; g.textAlign = "left"; g.font = "700 38px Instrument"; g.fillStyle = "#fff"; g.fillText(list[i].by, 48, HT - 72);
+      const dare = list[i].dare != null && words.dares[list[i].dare]; if (dare) { g.font = "700 38px Instrument"; const L = wrap(dare, WD - 170); g.fillStyle = "#fff"; g.fillRect(0, 96, Math.max(...L.map((l) => g.measureText(l).width)) + 92, L.length * 48 + 34); g.fillStyle = "#000"; L.forEach((l, k) => g.fillText(l, 44, 150 + k * 48)); }
       const fl = t - c.from; if (fl < 0.09) { g.fillStyle = `rgba(255,244,228,${0.75 * (1 - fl / 0.09)})`; g.fillRect(0, 0, WD, HT); }
+    } else if (t < pl.credits) { // who won each vote
+      const len = AWARD * BEAT, k = Math.min(prizes.length - 1, Math.floor((t - pl.prizes) / len)), a = prizes[k], p = t - pl.prizes - k * len; g.fillStyle = "#fff"; g.fillRect(0, 0, WD, HT); g.textAlign = "left"; g.fillStyle = "#000"; g.fillStyle = "#6b6b70"; g.font = "600 40px Instrument"; g.fillText(words.likely, 55, 400);
+      g.fillStyle = "#6b6b70"; g.font = "700 66px Instrument"; const L = wrap(words.asks[a.q], WD - 110), z = fit(L, 66); g.font = `700 ${z}px Instrument`; L.forEach((l, j) => g.fillText(l, 55, 480 + j * z * 1.1));
+      if (p > BEAT * 2) { const y = 480 + L.length * z * 1.1 + 70; g.fillStyle = "#000"; a.names.forEach((n, j) => { const q = fit([n], 110); g.font = `700 ${q}px Instrument`; g.fillText(n, 55, y + 60 + j * 124); }); }
     } else {
-      const p = t - pl.credits; g.fillStyle = "#ffd9b0"; g.fillRect(0, 0, WD, HT); g.textAlign = "left"; g.fillStyle = "#231942"; g.font = "600 36px Instrument"; g.fillText(words.credits, 55, 190);
-      const names = m.cast.slice(0, 14), z = Math.min(76, 900 / names.length / 1.15); names.forEach((n, j) => { if (p > j * 0.13) { g.font = `${z}px Dela`; let q = z; while (g.measureText(n).width > WD - 110 && q > 20) g.font = `${(q -= 3)}px Dela`; g.fillText(n, 55, 270 + j * z * 1.15); } });
+      const p = t - pl.credits; g.fillStyle = "#000"; g.fillRect(0, 0, WD, HT); g.textAlign = "left"; g.fillStyle = "#fff"; g.font = "600 36px Instrument"; g.fillText(words.credits, 55, 190);
+      const names = m.cast.slice(0, 14), z = Math.min(76, 900 / names.length / 1.15); names.forEach((n, j) => { if (p > j * 0.13) { g.font = `700 ${z}px Instrument`; let q = z; while (g.measureText(n).width > WD - 110 && q > 20) g.font = `700 ${(q -= 3)}px Instrument`; g.fillText(n, 55, 270 + j * z * 1.15); } });
       g.font = "600 32px Instrument"; g.fillText(words.brand, 55, HT - 90);
     }
     raf = requestAnimationFrame(draw);
