@@ -1,4 +1,4 @@
-import { W } from "./words.js?v=1798168433"; import { API, API_KEY } from "./config.js?v=1798168433"; import qrcode from "./qrcode.js?v=1798168433"; import * as Q from "./queue.js?v=1798168433"; import { makePlayer } from "./movie.js?v=1798168433"; import { wildest } from "./wild.js?v=1798168433"; import { makeCamera } from "./camera.js?v=1798168433";
+import { W } from "./words.js?v=1798168836"; import { API, API_KEY } from "./config.js?v=1798168836"; import qrcode from "./qrcode.js?v=1798168836"; import * as Q from "./queue.js?v=1798168836"; import { makePlayer } from "./movie.js?v=1798168836"; import { wildest } from "./wild.js?v=1798168836"; import { makeCamera } from "./camera.js?v=1798168836";
 const app = document.getElementById("app"), MAX = 10000, TAP = 260;
 const store = { get() { try { return JSON.parse(localStorage.ln) || {}; } catch { return mem; } }, set(x) { mem = x; try { localStorage.ln = JSON.stringify(x); } catch {} } }; let mem = {};
 let S = { device: crypto.randomUUID(), parties: {}, ...store.get() }; store.set(S);
@@ -30,20 +30,21 @@ const share = async (text) => { if (tellApp({ t: "share", text })) return; if (n
 
 let stage;
 function home() {
-  const mine = Object.entries(S.parties).sort((a, b) => b[1].reveal - a[1].reveal).slice(0, 2);
+  const mine = Object.entries(S.parties).filter(([, p]) => p.reveal > Date.now() - 7 * 864e5).sort((a, b) => b[1].reveal - a[1].reveal);
   show(`<div class="land"><section class="night"><img class="still" src="img/night.webp" alt=""><canvas aria-hidden="true"></canvas><div class="flash"></div>
   <div class="over">${bar(`<button class="lang">${w.other}</button>`)}<h1>${w.hero}</h1>
   <div class="proof" hidden></div>
   <div class="deckline"><div class="pile" aria-hidden="true"></div><button class="snap" aria-label="${w.snap}"><span></span></button><p class="clock"><b>${w.clocks[0]}</b><small>${w.snap}</small></p></div>
-  <div class="go">${mine.map(([c, p]) => `<button class="btn mine" data-c="${esc(c)}">${esc(p.title)}</button>`).join("")}<button class="btn" data-new>${w.start}</button><button class="link" id="code">${w.have}</button>${inApp ? `<a class="fine" style="text-align:center;padding:6px" href="privacy.html#${lang}">${w.rules}</a>` : ""}</div></div></section>
+  <div class="go"><button class="btn" data-new>${w.start}</button><div class="two"><button class="link" id="code">${w.have}</button>${mine.length ? `<button class="link" id="mine">${w.yours} <b>${mine.length}</b></button>` : ""}</div>${inApp ? `<a class="fine" style="text-align:center;padding:6px" href="privacy.html#${lang}">${w.rules}</a>` : ""}</div></div></section>
   <section class="how">${[0, 2, 3].map((k, i) => `<div><b class="stamp">${w.clocks[k]}</b><p>${w.how[i]}</p></div>`).join("")}</section>
   <section class="noonpart"><div class="prints"><img src="img/p1.webp" width="480" height="600" loading="lazy" alt=""><img src="img/p2.webp" width="480" height="600" loading="lazy" alt=""></div>
-  <div class="cost"><h2>${w.plansT}</h2><ul>${w.plans.map(([n, c, d]) => `<li><span><b>${n}</b><small>${d}</small></span><strong>${c}</strong></li>`).join("")}</ul><p>${w.small}</p><button class="btn" data-new>${w.start}</button><a href="privacy.html#${lang}">${w.rules}</a></div></section></div>`);
+  <div class="cost"><h2>${w.plansT}</h2><ul>${w.plans.map(([n, c, d]) => `<li><span><b>${n}</b><small>${d}</small></span><strong>${c}</strong></li>`).join("")}</ul><p>${w.small}</p><button class="btn" data-new>${w.start}</button><a href="privacy.html#${lang}">${w.rules}</a></div></section>
+  <dialog class="sheet"><div class="page"><div class="top"><h2>${w.yours}</h2><button class="lang" id="shut">${w.close}</button></div><ul class="plist">${mine.map(([c, p]) => { const ms = p.reveal - Date.now(); return `<li><button data-c="${esc(c)}"><b>${esc(p.title)}</b><span${ms > 0 ? "" : ' class="hot"'}>${ms > 0 ? w.inHours(Math.ceil(ms / 36e5)) : w.ready}</span></button></li>`; }).join("")}</ul></div></dialog></div>`);
   $(".lang").onclick = () => { setLang((S.pick = lang === "en" ? "es" : "en")); store.set(S); home(); }; app.querySelectorAll("[data-new]").forEach((b) => (b.onclick = create)); $("#code").onclick = askCode;
-  app.querySelectorAll("[data-c]").forEach((b) => (b.onclick = () => go(b.dataset.c)));
+  app.querySelectorAll("[data-c]").forEach((b) => (b.onclick = () => go(b.dataset.c))); if ($("#mine")) $("#mine").onclick = () => $(".sheet").showModal(); $("#shut").onclick = () => $(".sheet").close(); $(".sheet").onclick = (e) => e.target === $(".sheet") && $(".sheet").close();
   // The front page is a tiny party: three photos you can't see, then it's noon.
   const root = $(".night"), cv = $("canvas"), snap = $(".snap"), pile = $(".pile"), proof = $(".proof"), clock = $(".clock"), h1 = $("h1"), calm = matchMedia("(prefers-reduced-motion:reduce)").matches, fl = $(".flash"), shots = []; let act = 0, wait = false; snap.disabled = true;
-  import("./party.js?v=1798168433").then((m) => { if ($("canvas") !== cv) return; stage = m.mount(cv, { still: calm }); root.classList.add("on"); snap.disabled = false; }).catch((e) => { console.warn(e); $(".deckline").hidden = true; });
+  import("./party.js?v=1798168836").then((m) => { if ($("canvas") !== cv) return; stage = m.mount(cv, { still: calm }); root.classList.add("on"); snap.disabled = false; }).catch((e) => { console.warn(e); $(".deckline").hidden = true; });
   const flash = () => fl.animate([{ opacity: 0.95 }, { opacity: 0 }], { duration: calm ? 1 : 420, easing: "ease-out" });
   const say = (i, t) => { clock.firstChild.textContent = w.clocks[i]; clock.lastChild.textContent = t; };
   const card = (src, i) => `<figure style="--i:${i}"><img src="${src}" alt=""><figcaption class="stamp">${w.clocks[i]}</figcaption></figure>`;
@@ -106,22 +107,20 @@ async function party(p) {
   const unsent = () => waiting.filter((x) => !mine().some((m) => m.id === x.id)), left = () => p.shots - mine().length - unsent().length;
   // ---- the party screen
   const ask = () => { const others = (p.cast || []).filter((x) => x.id !== p.me.id), box = $(".ask"), q = w.asks.findIndex((_, i) => p.votes?.[i] == null && !skip.has(i));
-    const html = others.length < 2 ? `<p>${w.voteWait}</p>` : q < 0 ? `<p>${w.voted}</p>` : `<small>${w.likely}</small><h2>${w.asks[q]}</h2><div class="names">${others.map((x) => `<button data-v="${x.id}">${esc(x.name)}</button>`).join("")}</div>`;
+    const html = others.length < 2 ? `<small>${w.likely}</small><h2>${w.asks[2]}</h2><p>${w.voteWait}</p>` : q < 0 ? `<p>${w.voted}</p>` : `<small>${w.likely}</small><h2>${w.asks[q]}</h2><div class="names">${others.map((x) => `<button data-v="${x.id}">${esc(x.name)}</button>`).join("")}</div><p class="why">${w.voteWhy}</p>`;
     if (box.dataset.h === html) return; box.dataset.h = html; box.innerHTML = html;
     box.querySelectorAll("[data-v]").forEach((b) => (b.onclick = () => busy(b, async () => { await call("vote", { ...auth(code), q, target: b.dataset.v }); p.votes = { ...p.votes, [q]: b.dataset.v }; buzz(15); ask(); if (!calm) box.animate([{ transform: "rotate(-2deg) scale(.96)" }, { transform: "none" }], { duration: 260, easing: "ease-out" }); }))); };
   const line = (x) => w.did(x.me ? w.you : x.by, x);
   const paint = () => {
     $(".shutter span").textContent = Math.max(0, left()); $(".shutter").disabled = left() <= 0;
     const rows = [...mine(), ...unsent().map((x) => ({ id: x.id, at: x.takenAt, dare: x.dare, wait: true }))].sort((a, b) => b.at - a.at);
-    $(".shots").innerHTML = rows.map((r) => `<li><span><b>${time.format(r.at)}</b> <small>${r.gone ? w.gone : r.wait || waiting.some((x) => x.id === r.id) ? w.sending : w.saved}</small>${r.dare != null ? `<br><small>${esc(w.dares[r.dare] || "")}</small>` : ""}</span>${r.gone ? "" : `<button data-del="${r.id}">${w.del}</button>`}</li>`).join("") || `<li><small>${w.mineNone}</small></li>`;
+    $(".shots").innerHTML = rows.map((r) => `<li><span><b>${time.format(r.at)}</b> <small>${r.gone ? w.gone : r.wait || waiting.some((x) => x.id === r.id) ? w.sending : w.saved}</small>${r.dare != null ? `<br><small>${esc(w.dares[r.dare] || "")}</small>` : ""}</span></li>`).join("") || `<li><small>${w.mineNone}</small></li>`;
     $(".cast").innerHTML = (p.cast || []).map((x) => `<li>${esc(x.name)} <b>${x.n}</b></li>`).join("");
     $(".feed").innerHTML = (p.feed || []).map((x) => `<li${x.dare != null || x.wild ? ' class="hot"' : ""}><span>${esc(line(x))}${x.dare != null ? `<small>${esc(w.dares[x.dare] || "")}</small>` : ""}</span><time>${time.format(x.at)}</time></li>`).join("") || `<li>${w.quiet}</li>`;
     ask(); drawDare();
   };
   const drawDare = () => { const b = $(".do"); b.firstChild.textContent = onDare ? w.dareOn : w.dare; b.lastChild.textContent = w.dares[dare]; b.classList.toggle("on", onDare); b.setAttribute("aria-pressed", onDare); };
   $(".do").onclick = () => { onDare = !onDare; drawDare(); }; $(".other").onclick = () => { dare = (dare + 1 + Math.floor(Math.random() * (w.dares.length - 1))) % w.dares.length; onDare = false; drawDare(); };
-  $(".shots").onclick = (e) => { const b = e.target.closest("[data-del]"); if (!b) return; if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = w.sure; return; }
-    busy(b, async () => { const id = b.dataset.del; if (mine().some((m) => m.id === id)) await call("remove", { ...auth(code), clipId: id }); await Q.del(id); await sync(); }); };
   let last = 0; const sync = async () => { last = Date.now(); waiting = (await Q.all().catch(() => [])).filter((x) => x.code === code); try { const n = await call("info", auth(code)); if (n.revealAt !== p.revealAt) tellApp({ t: "party", code, title: p.title, at: n.revealAt }); Object.assign(p, { mine: n.mine, guests: n.guests, revealAt: n.revealAt, cast: n.cast, feed: n.feed, votes: { ...n.votes } }); } catch {} if ($(".deck") !== deck) return; paint();
     const fresh = (p.feed || []).filter((x) => !seen.has(x.id)); fresh.forEach((x) => seen.add(x.id)); const x = fresh.find((y) => !y.me); if (x) { const k = $(".tick"); k.textContent = line(x); if (!calm) k.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none", offset: 0.06 }, { opacity: 1, offset: 0.9 }, { opacity: 0 }], 6000).onfinish = () => (k.textContent = ""); else setTimeout(() => (k.textContent = ""), 6000); } };
   // Ask the server often while someone is looking at the party, rarely otherwise, never with the phone put away.
@@ -199,7 +198,7 @@ async function watch(p) {
   m.lang = lang; const pl = await makePlayer(cv, m, w, (a, n) => (b.textContent = w.loading(a, n))); if ($("canvas") !== cv) return pl.close(); player = pl; window.__player = pl;
   b.disabled = false; b.textContent = w.play; b.onclick = () => { b.hidden = true; save.hidden = true; asking = false; pl.play(); };
   const flag = $("#flag"); flag.onclick = () => { if (now) location.href = `mailto:info@hndrxtech.com?subject=${encodeURIComponent(`${w.flag}: ${p.code}`)}&body=${encodeURIComponent(w.flagMsg(p.code, now.id))}`; };
-  pl.onClip = (c) => { now = c; take.hidden = flag.hidden = !c; take.textContent = w.take; }; pl.onEnd = () => { b.hidden = false; b.textContent = w.again; take.hidden = flag.hidden = true; if (!pl.file) { save.hidden = false; save.disabled = true; save.textContent = w.preparing; } };
+  pl.onClip = (c) => { now = c; flag.hidden = !c; take.hidden = !c || !p.me?.isHost; take.textContent = w.take; }; pl.onEnd = () => { b.hidden = false; b.textContent = w.again; take.hidden = flag.hidden = true; if (!pl.file) { save.hidden = false; save.disabled = true; save.textContent = w.preparing; } };
   pl.onFile = () => { save.hidden = false; save.disabled = false; save.textContent = w.save; };
   cv.onclick = () => { if (asking) { asking = false; take.textContent = w.take; pl.resume(); } };
   take.onclick = async () => { if (!now) return; if (!asking) { asking = true; await pl.pause(); take.textContent = w.takeSure; return; } busy(take, async () => { await call("remove", { ...auth(p.code), clipId: now.id }); await watch(p); }); };

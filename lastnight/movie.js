@@ -1,5 +1,5 @@
 // Cuts the clips to a beat, in the browser. The soundtrack is generated here, so there is no music to license.
-import qrcode from "./qrcode.js?v=1798168433";
+import qrcode from "./qrcode.js?v=1798168836";
 const SITE = "hndrxtech.com/lastnight";
 const BPM = 122, BEAT = 60 / BPM, WD = 720, HT = 1280, TITLE = 4, AWARD = 5, CREDITS = 13;
 // Fewer shots means longer looks. Photos stay up briefly. A long clip is trimmed to its wildest moment, and the wildest shots get the most time.
