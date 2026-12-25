@@ -139,3 +139,4 @@ body.am{background:#fff}
 .proof{position:absolute;right:4vw;top:0;bottom:0;width:50vw}.proof figure,.proof figure:nth-child(n){height:min(52vh,440px);--x:calc((var(--i) - 1)*15.5vw);--y:calc((var(--i) - 1)*(var(--i) - 1)*20px);rotate:calc((var(--i) - 1)*5deg)}.proof figcaption{font-size:18px;right:22px;bottom:24px}
 .how{grid-template-columns:repeat(3,1fr);padding:130px clamp(28px,5vw,80px)}.how .stamp{font-size:36px}
 .noonpart{grid-template-columns:1fr 1fr;align-items:center;padding:120px clamp(28px,6vw,110px);gap:7vw}.prints{height:min(46vw,620px)}.cost .btn{max-width:300px}.cost a{text-align:left}}
+.app .how,.app .noonpart{display:none}

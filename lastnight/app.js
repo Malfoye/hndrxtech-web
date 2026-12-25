@@ -1,4 +1,4 @@
-import { W } from "./words.js?v=1798165947"; import { API, API_KEY } from "./config.js?v=1798165947"; import qrcode from "./qrcode.js?v=1798165947"; import * as Q from "./queue.js?v=1798165947"; import { makePlayer } from "./movie.js?v=1798165947"; import { wildest } from "./wild.js?v=1798165947"; import { makeCamera } from "./camera.js?v=1798165947";
+import { W } from "./words.js?v=1798166309"; import { API, API_KEY } from "./config.js?v=1798166309"; import qrcode from "./qrcode.js?v=1798166309"; import * as Q from "./queue.js?v=1798166309"; import { makePlayer } from "./movie.js?v=1798166309"; import { wildest } from "./wild.js?v=1798166309"; import { makeCamera } from "./camera.js?v=1798166309";
 const app = document.getElementById("app"), MAX = 10000, TAP = 260;
 const store = { get() { try { return JSON.parse(localStorage.ln) || {}; } catch { return mem; } }, set(x) { mem = x; try { localStorage.ln = JSON.stringify(x); } catch {} } }; let mem = {};
 let S = { device: crypto.randomUUID(), parties: {}, ...store.get() }; store.set(S);
@@ -24,7 +24,9 @@ const bar = (right = "") => `<div class="top"><span class="brand">${w.brand}</sp
 const busy = async (b, f) => { b.disabled = true; try { await f(); } catch (e) { oops(e); } finally { b.disabled = false; } };
 const fromUrl = () => new URLSearchParams(location.search).get("p")?.toUpperCase(); let at = fromUrl();
 const go = (c) => { at = c; try { history.pushState(null, "", c ? `?p=${c}` : location.pathname); } catch {} route(); };
-const share = async (text) => { if (navigator.share) try { return await navigator.share({ text }); } catch (e) { if (e.name === "AbortError") return; } try { await navigator.clipboard.writeText(text); toast(w.copied); } catch { toast(text); } };
+// Inside the iPhone/Android app: the app shares, vibrates, saves to Photos and sets the "movie is ready" alert.
+const inApp = !!window.ReactNativeWebView, tellApp = (m) => { if (inApp) window.ReactNativeWebView.postMessage(JSON.stringify(m)); return inApp; }, buzz = (n) => tellApp({ t: "buzz", big: n > 20 }) || navigator.vibrate?.(n); if (inApp) document.documentElement.classList.add("app");
+const share = async (text) => { if (tellApp({ t: "share", text })) return; if (navigator.share) try { return await navigator.share({ text }); } catch (e) { if (e.name === "AbortError") return; } try { await navigator.clipboard.writeText(text); toast(w.copied); } catch { toast(text); } };
 
 let stage;
 function home() {
@@ -33,7 +35,7 @@ function home() {
   <div class="over">${bar(`<button class="lang">${w.other}</button>`)}<h1>${w.hero}</h1>
   <div class="proof" hidden></div>
   <div class="deckline"><div class="pile" aria-hidden="true"></div><button class="snap" aria-label="${w.snap}"><span></span></button><p class="clock"><b>${w.clocks[0]}</b><small>${w.snap}</small></p></div>
-  <div class="go">${mine.map(([c, p]) => `<button class="btn mine" data-c="${esc(c)}">${esc(p.title)}</button>`).join("")}<button class="btn" data-new>${w.start}</button><button class="link" id="code">${w.have}</button></div></div></section>
+  <div class="go">${mine.map(([c, p]) => `<button class="btn mine" data-c="${esc(c)}">${esc(p.title)}</button>`).join("")}<button class="btn" data-new>${w.start}</button><button class="link" id="code">${w.have}</button>${inApp ? `<a class="fine" style="text-align:center;padding:6px" href="privacy.html#${lang}">${w.rules}</a>` : ""}</div></div></section>
   <section class="how">${[0, 2, 3].map((k, i) => `<div><b class="stamp">${w.clocks[k]}</b><p>${w.how[i]}</p></div>`).join("")}</section>
   <section class="noonpart"><div class="prints"><img src="img/p1.webp" width="480" height="600" loading="lazy" alt=""><img src="img/p2.webp" width="480" height="600" loading="lazy" alt=""></div>
   <div class="cost"><h2>${w.plansT}</h2><ul>${w.plans.map(([n, c, d]) => `<li><span><b>${n}</b><small>${d}</small></span><strong>${c}</strong></li>`).join("")}</ul><p>${w.small}</p><button class="btn" data-new>${w.start}</button><a href="privacy.html#${lang}">${w.rules}</a></div></section></div>`);
@@ -41,14 +43,14 @@ function home() {
   app.querySelectorAll("[data-c]").forEach((b) => (b.onclick = () => go(b.dataset.c)));
   // The front page is a tiny party: three photos you can't see, then it's noon.
   const root = $(".night"), cv = $("canvas"), snap = $(".snap"), pile = $(".pile"), proof = $(".proof"), clock = $(".clock"), h1 = $("h1"), calm = matchMedia("(prefers-reduced-motion:reduce)").matches, fl = $(".flash"), shots = []; let act = 0, wait = false; snap.disabled = true;
-  import("./party.js?v=1798165947").then((m) => { if ($("canvas") !== cv) return; stage = m.mount(cv, { still: calm }); root.classList.add("on"); snap.disabled = false; }).catch((e) => { console.warn(e); $(".deckline").hidden = true; });
+  import("./party.js?v=1798166309").then((m) => { if ($("canvas") !== cv) return; stage = m.mount(cv, { still: calm }); root.classList.add("on"); snap.disabled = false; }).catch((e) => { console.warn(e); $(".deckline").hidden = true; });
   const flash = () => fl.animate([{ opacity: 0.95 }, { opacity: 0 }], { duration: calm ? 1 : 420, easing: "ease-out" });
   const say = (i, t) => { clock.firstChild.textContent = w.clocks[i]; clock.lastChild.textContent = t; };
   const card = (src, i) => `<figure style="--i:${i}"><img src="${src}" alt=""><figcaption class="stamp">${w.clocks[i]}</figcaption></figure>`;
   snap.onclick = () => {
     if (wait || !stage) return;
     if (act === 3) { act = 0; shots.length = 0; stage.act(0); pile.innerHTML = proof.innerHTML = ""; proof.hidden = true; h1.textContent = w.hero; root.classList.remove("noon"); say(0, w.snap); snap.ariaLabel = w.snap; return; }
-    shots.push(stage.shoot()); flash(); navigator.vibrate?.(15); pile.insertAdjacentHTML("beforeend", `<img src="${shots.at(-1)}" style="--i:${act}" alt="">`);
+    shots.push(stage.shoot()); flash(); buzz(15); pile.insertAdjacentHTML("beforeend", `<img src="${shots.at(-1)}" style="--i:${act}" alt="">`);
     if (act < 2) { stage.act(++act); return say(act, act === 1 ? w.locked : w.snap2); }
     wait = true; say(2, w.locked); setTimeout(() => { if ($("canvas") !== cv) return; wait = false; act = 3; stage.act(3); flash(); root.classList.add("noon"); h1.textContent = w.this; proof.innerHTML = shots.map(card).join(""); proof.hidden = false; pile.innerHTML = ""; say(3, w.redo); snap.ariaLabel = w.redo; }, 900);
   };
@@ -61,7 +63,7 @@ function create() {
   <label class="f">${w.yname}<input type="text" name="name" maxlength="24" autocomplete="given-name" value="${esc(S.name || "")}"></label>
   <label class="f">${w.date}<input type="date" name="date" value="${iso(d)}" min="${iso(d)}" max="${iso(max)}"></label>
   <label class="check"><input type="checkbox" name="adult"><span>${w.adult}</span></label>
-  <button class="btn push">${w.make}</button><p class="fine">${w.price}</p></form>`);
+  <button class="btn push">${w.make}</button>${inApp ? "" : `<p class="fine">${w.price}</p>`}</form>`);
   $(".lang").onclick = home;
   $("form").onsubmit = (e) => { e.preventDefault(); const f = e.target; busy($(".btn"), async () => {
     const [y, m, day] = f.date.value.split("-").map(Number), revealAt = +new Date(y, m - 1, day + 1, 12);
@@ -106,7 +108,7 @@ async function party(p) {
   const ask = () => { const others = (p.cast || []).filter((x) => x.id !== p.me.id), box = $(".ask"), q = w.asks.findIndex((_, i) => p.votes?.[i] == null && !skip.has(i));
     const html = others.length < 2 ? `<p>${w.voteWait}</p>` : q < 0 ? `<p>${w.voted}</p>` : `<small>${w.likely}</small><h2>${w.asks[q]}</h2><div class="names">${others.map((x) => `<button data-v="${x.id}">${esc(x.name)}</button>`).join("")}</div>`;
     if (box.dataset.h === html) return; box.dataset.h = html; box.innerHTML = html;
-    box.querySelectorAll("[data-v]").forEach((b) => (b.onclick = () => busy(b, async () => { await call("vote", { ...auth(code), q, target: b.dataset.v }); p.votes = { ...p.votes, [q]: b.dataset.v }; navigator.vibrate?.(15); ask(); if (!calm) box.animate([{ transform: "rotate(-2deg) scale(.96)" }, { transform: "none" }], { duration: 260, easing: "ease-out" }); }))); };
+    box.querySelectorAll("[data-v]").forEach((b) => (b.onclick = () => busy(b, async () => { await call("vote", { ...auth(code), q, target: b.dataset.v }); p.votes = { ...p.votes, [q]: b.dataset.v }; buzz(15); ask(); if (!calm) box.animate([{ transform: "rotate(-2deg) scale(.96)" }, { transform: "none" }], { duration: 260, easing: "ease-out" }); }))); };
   const line = (x) => w.did(x.me ? w.you : x.by, x);
   const paint = () => {
     $(".shutter span").textContent = Math.max(0, left()); $(".shutter").disabled = left() <= 0;
@@ -120,7 +122,7 @@ async function party(p) {
   $(".do").onclick = () => { onDare = !onDare; drawDare(); }; $(".other").onclick = () => { dare = (dare + 1 + Math.floor(Math.random() * (w.dares.length - 1))) % w.dares.length; onDare = false; drawDare(); };
   $(".shots").onclick = (e) => { const b = e.target.closest("[data-del]"); if (!b) return; if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = w.sure; return; }
     busy(b, async () => { const id = b.dataset.del; if (mine().some((m) => m.id === id)) await call("remove", { ...auth(code), clipId: id }); await Q.del(id); await sync(); }); };
-  let last = 0; const sync = async () => { last = Date.now(); waiting = (await Q.all().catch(() => [])).filter((x) => x.code === code); try { const n = await call("info", auth(code)); Object.assign(p, { mine: n.mine, guests: n.guests, revealAt: n.revealAt, cast: n.cast, feed: n.feed, votes: { ...n.votes } }); } catch {} if ($(".deck") !== deck) return; paint();
+  let last = 0; const sync = async () => { last = Date.now(); waiting = (await Q.all().catch(() => [])).filter((x) => x.code === code); try { const n = await call("info", auth(code)); if (n.revealAt !== p.revealAt) tellApp({ t: "party", code, title: p.title, at: n.revealAt }); Object.assign(p, { mine: n.mine, guests: n.guests, revealAt: n.revealAt, cast: n.cast, feed: n.feed, votes: { ...n.votes } }); } catch {} if ($(".deck") !== deck) return; paint();
     const fresh = (p.feed || []).filter((x) => !seen.has(x.id)); fresh.forEach((x) => seen.add(x.id)); const x = fresh.find((y) => !y.me); if (x) { const k = $(".tick"); k.textContent = line(x); if (!calm) k.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none", offset: 0.06 }, { opacity: 1, offset: 0.9 }, { opacity: 0 }], 6000).onfinish = () => (k.textContent = ""); else setTimeout(() => (k.textContent = ""), 6000); } };
   // Ask the server often while someone is looking at the party, rarely otherwise, never with the phone put away.
   const poll = () => { if (!document.hidden && Date.now() - last > (where === 0 ? 12e3 : 4e4)) sync(); }; deck.onscroll = () => { const n = Math.round(deck.scrollLeft / deck.clientWidth); if (n !== where) { where = n; if (n === 0) poll(); } };
@@ -155,11 +157,11 @@ async function party(p) {
       await Promise.race([lifted, wait(TAP)]);
       if (up) {
         r.stop(); await over; if (flash) { glow(true, true); await wait(350); }
-        const shot = eye.photo(), small = eye.still(24, 32); glow(false); sh.animate([{ transform: "scale(.88)" }, { transform: "none" }], 180); $(".glow").animate([{ opacity: 0.85 }, { opacity: 0 }], 200); navigator.vibrate?.(15);
+        const shot = eye.photo(), small = eye.still(24, 32); glow(false); sh.animate([{ transform: "scale(.88)" }, { transform: "none" }], 180); $(".glow").animate([{ opacity: 0.85 }, { opacity: 0 }], 200); buzz(15);
         const jpg = await new Promise((ok) => shot.toBlob(ok, "image/jpeg", 0.86)); if (!jpg) throw { code: "x" };
         return await keep({ takenAt, mime: "image/jpeg", dur: 0, peak: 0, wild: 30, tiny: small.toDataURL("image/jpeg", 0.7), bytes: await jpg.arrayBuffer() });
       }
-      sh.classList.add("rec"); foot.classList.add("rolling"); $(".hint").textContent = w.tips[0]; if (flash) glow(true); navigator.vibrate?.(30); anim = ring.animate([{ strokeDashoffset: 283 }, { strokeDashoffset: 0 }], { duration: MAX - TAP, fill: "forwards" });
+      sh.classList.add("rec"); foot.classList.add("rolling"); $(".hint").textContent = w.tips[0]; if (flash) glow(true); buzz(30); anim = ring.animate([{ strokeDashoffset: 283 }, { strokeDashoffset: 0 }], { duration: MAX - TAP, fill: "forwards" });
       try { ear = new (window.AudioContext || window.webkitAudioContext)(); ear.resume?.(); const an = ear.createAnalyser(); an.fftSize = 1024; ear.createMediaStreamSource(new MediaStream([eye.mic])).connect(an); const d = new Uint8Array(1024), peek = document.createElement("canvas").getContext("2d", { willReadFrequently: true }); peek.canvas.width = 24; peek.canvas.height = 32; let last;
         meter = setInterval(() => { an.getByteTimeDomainData(d); let e = 0; for (const v of d) e += (v - 128) ** 2; peek.drawImage(view, 0, 0, 24, 32); const px = peek.getImageData(0, 0, 24, 32).data; let mv = 0; if (last) for (let i = 1; i < px.length; i += 4) mv += Math.abs(px[i] - last[i]); last = px; loud.push([performance.now() - t0, Math.sqrt(e / 1024), mv / 768]); }, 100); } catch {}
       let tiny = null; try { tiny = eye.still(24, 32).toDataURL("image/jpeg", 0.7); } catch {}
@@ -174,11 +176,11 @@ async function party(p) {
   let sx = 0, sy = 0, held = false;
   sh.onpointerdown = (e) => { if (e.button) return; e.preventDefault(); if (locked) return release?.(); try { sh.setPointerCapture(e.pointerId); } catch {} sx = e.clientX; sy = e.clientY; base = eye.zoom; held = true; press(); };
   sh.onpointermove = (e) => { if (!held || !rec || locked) return; const up = sy - e.clientY; if (Math.abs(up) > 18) { eye.setZoom(base * 2 ** ((up - 18 * Math.sign(up)) / 90)); zoomed(); }
-    if (sh.classList.contains("rec")) { const dx = Math.min(0, e.clientX - sx); sh.style.transform = `translateX(${Math.max(-60, dx * 0.6)}px)`; if (dx < -80 && Math.abs(up) < 90) { locked = true; held = false; sh.style.transform = ""; foot.classList.add("locked"); navigator.vibrate?.([15, 40, 15]); } } };
+    if (sh.classList.contains("rec")) { const dx = Math.min(0, e.clientX - sx); sh.style.transform = `translateX(${Math.max(-60, dx * 0.6)}px)`; if (dx < -80 && Math.abs(up) < 90) { locked = true; held = false; sh.style.transform = ""; foot.classList.add("locked"); buzz(30); } } };
   sh.onpointerup = sh.onpointercancel = () => { held = false; if (!locked) release?.(); }; sh.oncontextmenu = (e) => e.preventDefault();
   sh.onkeydown = (e) => { if ((e.key === " " || e.key === "Enter") && !e.repeat) { e.preventDefault(); press(); } }; sh.onkeyup = (e) => { if (e.key === " " || e.key === "Enter") release?.(); };
   document.onvisibilitychange = () => { if (document.hidden) return release?.(); if ($(".deck") !== deck) return; poll(); if (!$(".gate") && !eye.on && !rec) wake(); };
-  paint(); tick(); sync(); flush(); timers.push(setInterval(tick, 1000), setInterval(poll, 3000), setInterval(flush, 8000));
+  tellApp({ t: "party", code, title: p.title, at: p.revealAt }); paint(); tick(); sync(); flush(); timers.push(setInterval(tick, 1000), setInterval(poll, 3000), setInterval(flush, 8000));
 }
 async function morning(p) {
   await Q.flush(call).catch(() => {});
@@ -186,7 +188,7 @@ async function morning(p) {
   if (!c.clips) { show(`<div class="page">${bar()}<h1 class="hero">${w.nothing}</h1><button class="btn">${w.back}</button></div>`, 1); $(".btn").onclick = () => go(); return; }
   const names = c.cast.slice(0, 2).join(", ");
   show(`<div class="page">${bar(`<button class="lang">${w.back}</button>`)}<div class="poster">${c.tiny ? `<img src="${esc(c.tiny)}" alt="">` : ""}<h1>${esc(c.title)}</h1><p>${esc(w.starring(names, c.guests - Math.min(2, c.cast.length)))}</p><p class="late">${esc(w.facts(c.clips, time))}</p>${c.top ? `<p>${esc(w.top(c.top.name, c.top.n))}</p>` : ""}</div>
-  <button class="btn" id="un">${c.unlocked || c.free ? w.watch : w.unlock(COST.one)}</button><p class="fine" style="text-align:center">${c.unlocked ? "" : c.free ? w.freeNote(COST.one) : w.unlockNote}</p><p class="fine" style="text-align:center"><b>${w.goneOn(new Intl.DateTimeFormat(lang, { timeZone: c.tz, month: "long", day: "numeric", hour: "numeric", minute: "2-digit" }).format(c.goneAt))}</b></p><button class="link" id="tell">${w.tell}</button></div>`, 1);
+  <button class="btn" id="un">${c.unlocked || c.free ? w.watch : w.unlock(COST.one)}</button><p class="fine" style="text-align:center">${c.unlocked ? "" : c.free ? (inApp ? "" : w.freeNote(COST.one)) : w.unlockNote}</p><p class="fine" style="text-align:center"><b>${w.goneOn(new Intl.DateTimeFormat(lang, { timeZone: c.tz, month: "long", day: "numeric", hour: "numeric", minute: "2-digit" }).format(c.goneAt))}</b></p><button class="link" id="tell">${w.tell}</button></div>`, 1);
   $(".lang").onclick = () => go(); $("#tell").onclick = () => share(w.tellMsg(c.title, link(p.code)));
   $("#un").onclick = (e) => busy(e.currentTarget, async () => { const r = await call("unlock", auth(p.code)); if (!r.unlocked) return toast(w.soonPay); await watch(p); });
 }
@@ -200,7 +202,11 @@ async function watch(p) {
   pl.onFile = () => { save.hidden = false; save.disabled = false; save.textContent = w.save; };
   cv.onclick = () => { if (asking) { asking = false; take.textContent = w.take; pl.resume(); } };
   take.onclick = async () => { if (!now) return; if (!asking) { asking = true; await pl.pause(); take.textContent = w.takeSure; return; } busy(take, async () => { await call("remove", { ...auth(p.code), clipId: now.id }); await watch(p); }); };
-  save.onclick = async () => { if (navigator.canShare?.({ files: [pl.file] })) try { return await navigator.share({ files: [pl.file] }); } catch (e) { if (e.name === "AbortError") return; } const a = document.createElement("a"); a.href = URL.createObjectURL(pl.file); a.download = pl.file.name; a.click(); };
+  save.onclick = async () => {
+    if (inApp) { save.disabled = true; const f = pl.file, size = 6e5; window.fromApp = (r) => { save.disabled = false; toast(r.text); }; tellApp({ t: "save-start", mp4: f.type.includes("mp4") });
+      for (let i = 0; i < f.size; i += size) { const b = new Uint8Array(await f.slice(i, i + size).arrayBuffer()); let s = ""; for (let k = 0; k < b.length; k += 32768) s += String.fromCharCode(...b.subarray(k, k + 32768)); tellApp({ t: "save-part", data: btoa(s) }); await new Promise((ok) => setTimeout(ok, 0)); }
+      return tellApp({ t: "save-end" }); }
+    if (navigator.canShare?.({ files: [pl.file] })) try { return await navigator.share({ files: [pl.file] }); } catch (e) { if (e.name === "AbortError") return; } const a = document.createElement("a"); a.href = URL.createObjectURL(pl.file); a.download = pl.file.name; a.click(); };
 }
 async function route() {
   const c = at; if (!c) return home();
