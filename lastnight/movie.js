@@ -1,5 +1,7 @@
 // Cuts the clips to a beat, in the browser. The soundtrack is generated here, so there is no music to license.
-const BPM = 122, BEAT = 60 / BPM, WD = 720, HT = 1280, TITLE = 4, AWARD = 5, CREDITS = 10;
+import qrcode from "./qrcode.js?v=1798165129";
+const SITE = "hndrxtech.com/lastnight";
+const BPM = 122, BEAT = 60 / BPM, WD = 720, HT = 1280, TITLE = 4, AWARD = 5, CREDITS = 13;
 // Fewer shots means longer looks. Photos stay up briefly. A long clip is trimmed to its wildest moment, and the wildest shots get the most time.
 export function plan(list, awards = 0) {
   let t = TITLE; const cuts = [], n = list.length, rank = [...list].sort((a, b) => (b.wild ?? 30) - (a.wild ?? 30));
@@ -42,6 +44,7 @@ export async function makePlayer(canvas, m, words, onLoad) {
   bus.connect(ac.destination); bus.connect(dest);
   const vids = [0, 1].map(() => { const v = document.createElement("video"); v.playsInline = true; v.preload = "auto"; const s = ac.createMediaElementSource(v), vg = ac.createGain(); vg.gain.value = 0; s.connect(vg); vg.connect(bus); v.g = vg; return v; });
   const clock = new Intl.DateTimeFormat(m.lang, { timeZone: m.tz, hour: "numeric", minute: "2-digit" });
+  const code = qrcode(0, "M"); code.addData("https://" + SITE + "/"); code.make();
   let t0 = 0, cur = -2, raf = 0, src, rec, self, chunks;
   const fit = (lines, max) => { let z = max; do { g.font = `700 ${z}px Instrument`; z -= 4; } while (z > 30 && lines.some((l) => g.measureText(l).width > WD - 110)); return z + 4; };
   const wrap = (t, w) => { const o = [""]; for (const x of t.split(" ")) { const l = o.at(-1); if (l && g.measureText(l + " " + x).width > w) o.push(x); else o[o.length - 1] = l ? l + " " + x : x; } return o; };
@@ -72,8 +75,10 @@ export async function makePlayer(canvas, m, words, onLoad) {
       if (p > BEAT * 2) { const y = 480 + L.length * z * 1.1 + 70; g.fillStyle = "#000"; a.names.forEach((n, j) => { const q = fit([n], 110); g.font = `700 ${q}px Instrument`; g.fillText(n, 55, y + 60 + j * 124); }); }
     } else {
       const p = t - pl.credits; g.fillStyle = "#000"; g.fillRect(0, 0, WD, HT); g.textAlign = "left"; g.fillStyle = "#fff"; g.font = "600 36px Instrument"; g.fillText(words.credits, 55, 190);
-      const names = m.cast.slice(0, 14), z = Math.min(76, 900 / names.length / 1.15); names.forEach((n, j) => { if (p > j * 0.13) { g.font = `700 ${z}px Instrument`; let q = z; while (g.measureText(n).width > WD - 110 && q > 20) g.font = `700 ${(q -= 3)}px Instrument`; g.fillText(n, 55, 270 + j * z * 1.15); } });
-      g.font = "600 32px Instrument"; g.fillText(words.brand, 55, HT - 90);
+      const names = m.cast.slice(0, 14), z = Math.min(76, 560 / names.length / 1.15); names.forEach((n, j) => { if (p > j * 0.13) { g.font = `700 ${z}px Instrument`; let q = z; while (g.measureText(n).width > WD - 110 && q > 20) g.font = `700 ${(q -= 3)}px Instrument`; g.fillText(n, 55, 270 + j * z * 1.15); } });
+      // whoever sees the movie can start their own party
+      const Q = 270, qx = 55, qy = HT - 90 - Q, n = code.getModuleCount(), m = (Q - 36) / n; g.fillStyle = "#fff"; g.beginPath(); g.roundRect ? g.roundRect(qx, qy, Q, Q, 22) : g.rect(qx, qy, Q, Q); g.fill(); g.fillStyle = "#000"; for (let a = 0; a < n; a++) for (let b = 0; b < n; b++) if (code.isDark(a, b)) g.fillRect(qx + 18 + b * m, qy + 18 + a * m, m + 0.6, m + 0.6);
+      g.fillStyle = "#fff"; g.font = "700 46px Instrument"; const own = wrap(words.own, WD - qx - Q - 90); own.forEach((l, j) => g.fillText(l, qx + Q + 36, qy + 48 + j * 52)); g.fillStyle = "#a5a5aa"; g.font = "600 25px Instrument"; g.fillText(SITE, qx + Q + 36, qy + Q - 10);
     }
     raf = requestAnimationFrame(draw);
   }
