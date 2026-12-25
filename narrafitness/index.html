@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<title>Narra Fitness</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Mira cada ejercicio en 3D, aprende a usar las máquinas y lleva tu rutina del gym. Gratis y en español.">
+<meta property="og:title" content="Narra Fitness"><meta property="og:description" content="Mira cada ejercicio en 3D, aprende a usar las máquinas y lleva tu rutina del gym.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://hndrxtech.com/narrafitness/"><meta property="og:image" content="https://hndrxtech.com/narrafitness/img/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#131118" media="(prefers-color-scheme:dark)">
+<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="img/icon-192.png"><link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..900&family=Figtree:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top"><a id="brand" href="#inicio"><img src="logo.svg" alt="" width="40" height="40">Narra Fitness</a>
+<nav id="nav" aria-label="Principal"></nav><button id="topgo" class="btn"></button></header>
+
+<main>
+<section id="v-inicio" class="view">
+ <div id="hero" class="stage">
+  <div id="say"><h1>¿Qué quieres entrenar hoy?</h1><p>Toca un músculo y mira cómo se trabaja.</p>
+   <div class="seg" id="side" role="group" aria-label="Lado del cuerpo"><button id="s0">Frente</button><button id="s1">Espalda</button></div>
+   <div id="chips" role="group" aria-label="Músculos"></div></div>
+  <div class="slot" id="home"><p id="wait">Cargando el personaje…</p><canvas id="cv" tabindex="0" aria-label="Personaje en 3D. Tócalo para elegir un músculo. Arrástralo o usa las flechas para girarlo."></canvas><div id="tag" hidden><i></i><span></span></div></div>
+  <section id="card" class="card" aria-live="polite"></section>
+ </div>
+ <div class="wrap" id="hoy"></div>
+ <div class="wrap" id="homema"><div class="head"><h2>¿No sabes usar una máquina?</h2><a href="#maquinas">Ver todas</a></div><p class="sub">Cómo ajustarla y qué se hace en ella.</p><div class="rail" id="mrail"></div></div>
+ <div class="wrap" id="videos" hidden><div class="head"><h2>Videos</h2></div><div class="rail" id="vrail"></div></div>
+</section>
+
+<section id="v-ejercicios" class="view wrap" hidden>
+ <h1>Ejercicios</h1>
+ <div class="tools"><div class="seg" id="what" role="group" aria-label="Qué ver"><button data-w="ej">Ejercicios</button><button data-w="ma">Máquinas</button></div>
+ <label id="find"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Buscar" aria-label="Buscar ejercicio o máquina" autocomplete="off"></label></div>
+ <div id="filters"><div class="scroll" id="fm" role="group" aria-label="Músculo"></div><div class="scroll" id="fe" role="group" aria-label="Equipo"></div></div>
+ <div id="grid" class="grid" aria-live="polite"></div>
+</section>
+
+<section id="v-rutinas" class="view wrap" hidden></section>
+<section id="v-rutina" class="view wrap" hidden></section>
+<section id="v-progreso" class="view wrap" hidden></section>
+</main>
+
+<footer><div class="wrap"><img src="logo.svg" alt="" width="52" height="52"><p><b>Narra Fitness</b>Es información general y no reemplaza a un entrenador ni a un médico. Si algo te duele, para.</p><div id="soc"></div></div></footer>
+<nav id="tabs" aria-label="Secciones"></nav>
+
+<dialog id="sheet" aria-labelledby="sh"><div class="in"><button class="x" id="sx" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+ <div class="stage slot" id="sfig"><button class="play" id="splay"></button></div><div id="sbody"></div></div></dialog>
+
+<dialog id="gym" aria-labelledby="gn"><div class="in">
+ <div id="gtop"><button class="x" id="gx" aria-label="Pausar y salir"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><div id="gbar"></div><button id="gend">Terminar</button></div>
+ <div class="stage slot" id="gfig"><button class="play" id="gplay"></button></div>
+ <div id="gbody"></div>
+ <div id="gfoot"><div id="rest" hidden><div id="rfill"></div><span>Descansa</span><b id="rt" role="timer"></b><button id="rm" aria-label="Quitar 15 segundos">−15</button><button id="rp" aria-label="Agregar 15 segundos">+15</button><button id="rs">Saltar</button></div>
+ <div id="gnav"><button class="btn ghost" id="gp">Anterior</button><button class="btn" id="gnx">Siguiente</button></div></div></div></dialog>
+<div id="toast" role="status" popover="manual"></div>
+<noscript><p style="padding:20px">Narra Fitness necesita JavaScript para funcionar.</p></noscript>
+<script src="data.js"></script><script src="moves.js"></script>
+<script src="three.min.js"></script><script src="guy.js"></script><script src="guy3d.js"></script><script src="app.js"></script>
+</body></html>
