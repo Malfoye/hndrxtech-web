@@ -1,5 +1,5 @@
 // Cuts the clips to a beat, in the browser. The soundtrack is generated here, so there is no music to license.
-import qrcode from "./qrcode.js?v=1798171881"; import { Pen, goat } from "./party.js?v=1798171881";
+import qrcode from "./qrcode.js?v=1798172034"; import { Pen, goat } from "./party.js?v=1798172034";
 const SITE = "hndrxtech.com/lastnight";
 const BPM = 122, BEAT = 60 / BPM, WD = 720, HT = 1280;
 // The director. It has to make a good movie out of a boring night, so it leans on rhythm and jokes, not on the footage.

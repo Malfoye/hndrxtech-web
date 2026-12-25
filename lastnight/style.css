@@ -18,7 +18,7 @@ button{cursor:pointer;border:0;background:none}
 .hero{margin-top:auto;font-size:clamp(46px,14.5vw,66px)}
 .lede{color:var(--lilac);font-size:18px;max-width:32ch}
 .btn{display:block;width:100%;min-height:58px;padding:14px 20px;border-radius:29px;background:#fff;color:#000;font-weight:700;font-size:18px;letter-spacing:-.01em;text-align:center;text-decoration:none}
-.btn.alt{background:#2c2c2e;color:#fff}
+a.btn{display:grid;place-items:center}.btn.alt{background:#2c2c2e;color:#fff}
 .btn:active{transform:translateY(2px)} .btn[disabled]{opacity:.45}
 .link{min-height:44px;color:var(--lilac);text-decoration:underline;text-underline-offset:4px}
 label.f{display:grid;gap:6px;color:var(--lilac);font-size:15px}
