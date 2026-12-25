@@ -1,4 +1,4 @@
-import { W } from "./words.js?v=1798170357"; import { API, API_KEY } from "./config.js?v=1798170357"; import qrcode from "./qrcode.js?v=1798170357"; import * as Q from "./queue.js?v=1798170357"; import { makePlayer } from "./movie.js?v=1798170357"; import { wildest } from "./wild.js?v=1798170357"; import { makeCamera } from "./camera.js?v=1798170357"; import { makeJam } from "./jam.js?v=1798170357";
+import { W } from "./words.js?v=1798170679"; import { API, API_KEY } from "./config.js?v=1798170679"; import qrcode from "./qrcode.js?v=1798170679"; import * as Q from "./queue.js?v=1798170679"; import { makePlayer } from "./movie.js?v=1798170679"; import { wildest } from "./wild.js?v=1798170679"; import { makeCamera } from "./camera.js?v=1798170679"; import { makeJam } from "./jam.js?v=1798170679";
 const app = document.getElementById("app"), MAX = 10000, TAP = 260;
 const store = { get() { try { return JSON.parse(localStorage.ln) || {}; } catch { return mem; } }, set(x) { mem = x; try { localStorage.ln = JSON.stringify(x); } catch {} } }; let mem = {};
 let S = { device: crypto.randomUUID(), parties: {}, ...store.get() }; store.set(S);
@@ -6,6 +6,8 @@ let S = { device: crypto.randomUUID(), parties: {}, ...store.get() }; store.set(
 const phone = () => (navigator.languages?.length ? navigator.languages : [navigator.language || "en"]).map((l) => l.slice(0, 2).toLowerCase()).find((l) => W[l]) || "en";
 const MX = /^America\/(Mexico_City|Cancun|Merida|Monterrey|Matamoros|Chihuahua|Ciudad_Juarez|Ojinaga|Mazatlan|Bahia_Banderas|Hermosillo|Tijuana|Ensenada|Santa_Isabel)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone), COST = MX ? { one: "$99 MXN", plan: "$199 MXN" } : { one: "$4.99", plan: "$9.99" };
 const cash = (s) => s.replace(/\$(4\.99|99)(?![\d.])/g, () => COST.one).replace(/\$(9\.99|199)(?![\d.])/g, () => COST.plan); for (const l in W) { W[l].price = cash(W[l].price); W[l].plans = W[l].plans.map((r) => r.map(cash)); }
+// Two front pages to compare: ?look=1 is the balloon room, ?look=2 the story characters
+const look = +(new URLSearchParams(location.search).get("look") || S.look || 2); if (new URLSearchParams(location.search).has("look")) { S.look = look; store.set(S); }
 let lang = S.pick || phone(), w = W[lang], timers = [], cam, player;
 const setLang = (l) => { lang = l; w = W[l]; document.documentElement.lang = l; document.title = w.brand; };
 setLang(lang);
@@ -37,7 +39,7 @@ const face = (me, size = 40) => `<span class="face" style="--s:${size}px">${me?.
 function enter() {
   show(`<section class="night enter"><canvas aria-hidden="true"></canvas><div class="over">${bar(`<button class="lang">${w.other}</button>`)}<h1>${w.hero}</h1><p class="terms">${w.terms} <a href="privacy.html#${lang}">${w.rules}</a></p></div></section>`);
   $(".lang").onclick = () => { setLang((S.pick = lang === "en" ? "es" : "en")); store.set(S); enter(); }; const cv = $("canvas"); $(".night").classList.add("on");
-  import("./party.js?v=1798170357").then((m) => { if ($("canvas") !== cv) return; stage = m.mount(cv, {}); let a = 0; timers.push(setInterval(() => stage?.act((a = (a + 1) % 3)), 3600)); }).catch(console.warn);
+  import("./party.js?v=1798170679").then((m) => { if ($("canvas") !== cv) return; stage = m.mount(cv, {}); let a = 0; timers.push(setInterval(() => stage?.act((a = (a + 1) % 3)), 3600)); }).catch(console.warn);
   hears.signin = async (x) => { tellApp({ t: "auth", show: false }); try { const r = await call("signin", x); S.session = r.session; S.me = r.me; S.hint = x.name || ""; store.set(S); route(); } catch (e) { oops(e); tellApp({ t: "auth", show: true, lang }); } };
   tellApp({ t: "auth", show: true, lang });
 }
@@ -66,13 +68,13 @@ async function profile() {
 }
 function home() {
   const mine = Object.entries(S.parties).filter(([, p]) => p.reveal > Date.now() - 7 * 864e5).sort((a, b) => b[1].reveal - a[1].reveal);
-  show(`<div class="land"><section class="night"><img class="still" src="img/night.webp" alt=""><canvas aria-hidden="true"></canvas><div class="flash"></div>
+  show(`<div class="land"><section class="night"><img class="still" src="img/${look === 1 ? "room" : "night"}.webp" alt=""><canvas aria-hidden="true"></canvas><div class="flash"></div>
   <div class="over">${bar(inApp ? `<button class="lang" id="me" aria-label="${w.prof}">${face(S.me, 42)}</button>` : `<button class="lang">${w.other}</button>`)}<h1>${w.hero}</h1>
   <button class="vol" aria-label="${w.music}" aria-pressed="${!S.quiet}" hidden>${loud}</button><div class="proof" hidden></div>
   <div class="deckline"><div class="pile" aria-hidden="true"></div><button class="snap" aria-label="${w.snap}"><span></span></button><p class="clock"><b>${w.clocks[0]}</b><small>${w.snap}</small></p></div>
   <div class="go"><button class="btn" data-new>${w.start}</button><div class="two"><button class="link" id="code">${w.have}</button>${mine.length ? `<button class="link" id="mine">${w.yours} <b>${mine.length}</b></button>` : ""}</div>${inApp ? `<a class="fine" style="text-align:center;padding:6px" href="privacy.html#${lang}">${w.rules}</a>` : ""}</div></div></section>
   <section class="how">${[0, 2, 3].map((k, i) => `<div><b class="stamp">${w.clocks[k]}</b><p>${w.how[i]}</p></div>`).join("")}</section>
-  <section class="noonpart"><div class="prints"><img src="img/p1.webp" width="480" height="600" loading="lazy" alt=""><img src="img/p2.webp" width="480" height="600" loading="lazy" alt=""></div>
+  <section class="noonpart"><div class="prints"><img src="img/${look === 1 ? "a" : "p"}1.webp" width="480" height="600" loading="lazy" alt=""><img src="img/${look === 1 ? "a" : "p"}2.webp" width="480" height="600" loading="lazy" alt=""></div>
   <div class="cost"><h2>${w.plansT}</h2><ul>${w.plans.map(([n, c, d]) => `<li><span><b>${n}</b><small>${d}</small></span><strong>${c}</strong></li>`).join("")}</ul><p>${w.small}</p><button class="btn" data-new>${w.start}</button><a href="privacy.html#${lang}">${w.rules}</a></div></section>
   <dialog class="sheet"><div class="page"><div class="top"><h2>${w.yours}</h2><button class="lang" id="shut">${w.close}</button></div><ul class="plist">${mine.map(([c, p]) => { const ms = p.reveal - Date.now(); return `<li><button data-c="${esc(c)}"><b>${esc(p.title)}</b><span${ms > 0 ? "" : ' class="hot"'}>${ms > 0 ? w.inHours(Math.ceil(ms / 36e5)) : w.ready}</span></button></li>`; }).join("")}</ul></div></dialog></div>`);
   $(".over .lang").onclick = inApp ? profile : () => { setLang((S.pick = lang === "en" ? "es" : "en")); store.set(S); home(); }; app.querySelectorAll("[data-new]").forEach((b) => (b.onclick = create)); $("#code").onclick = askCode;
@@ -80,7 +82,7 @@ function home() {
     mine.forEach(async ([c, p]) => { const b = $(`[data-c="${c}"]`); try { const n = await call("info", { code: c }), ms = n.revealAt - Date.now(), l = b.lastChild; p.reveal = n.revealAt; l.textContent = ms > 0 ? w.inHours(Math.ceil(ms / 36e5)) : w.ready; l.classList.toggle("hot", ms <= 0); } catch (e) { if (e.code !== "no_party") return; delete S.parties[c]; b.parentNode.remove(); } store.set(S); }); }; $("#shut").onclick = () => $(".sheet").close(); $(".sheet").onclick = (e) => e.target === $(".sheet") && $(".sheet").close();
   // The front page is a tiny party: three photos you can't see, then it's noon.
   const root = $(".night"), cv = $("canvas"), snap = $(".snap"), pile = $(".pile"), proof = $(".proof"), clock = $(".clock"), h1 = $("h1"), calm = matchMedia("(prefers-reduced-motion:reduce)").matches, fl = $(".flash"), shots = []; let act = 0, wait = false; snap.disabled = true;
-  import("./party.js?v=1798170357").then((m) => { if ($("canvas") !== cv) return; stage = m.mount(cv, { still: calm }); root.classList.add("on"); snap.disabled = false; }).catch((e) => { console.warn(e); $(".deckline").hidden = true; });
+  (look === 1 ? import("./room.js?v=1798170679") : import("./party.js?v=1798170679")).then((m) => { if ($("canvas") !== cv) return; stage = m.mount(cv, { still: calm, words: lang === "es" ? ["PERDÓN", "MÁ"] : ["SORRY", "MOM"] }); root.classList.add("on"); snap.disabled = false; }).catch((e) => { console.warn(e); $(".deckline").hidden = true; });
   const flash = () => fl.animate([{ opacity: 0.95 }, { opacity: 0 }], { duration: calm ? 1 : 420, easing: "ease-out" });
   const say = (i, t) => { clock.firstChild.textContent = w.clocks[i]; clock.lastChild.textContent = t; };
   const card = (src, i) => `<figure style="--i:${i}"><img src="${src}" alt=""><figcaption class="stamp">${w.clocks[i]}</figcaption></figure>`;
