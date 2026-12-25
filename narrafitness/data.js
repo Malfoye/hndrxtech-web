@@ -2,7 +2,8 @@
 // Redes: pon el link y aparece solo al final de la página
 const SOCIAL={Instagram:'',TikTok:'',YouTube:''};
 // Videos: {t:'título', src:'videos/push.mp4', cover:'videos/push.jpg', r:'push'}. La sección aparece sola con el primero.
-const VIDEOS=[];
+const VIDEOS=[
+ {t:'Un día de PUSH de verdad',src:'videos/push-1.mp4',cover:'videos/push-1.jpg',r:'push'}];
 // Músculos: 1 pecho alto,2 pecho,3 hombro enfrente,4 hombro lado,5 hombro atrás,6 tríceps,7 bíceps,8 antebrazo,9 trapecio,10 dorsales,11 espalda baja,12 abdomen,13 glúteo,14 cuádriceps,15 femoral,16 pantorrilla
 const MU={
  pecho:['Pecho',[2,1],'Empuja el brazo hacia el frente. La parte de arriba se trabaja con la banca inclinada.',0],

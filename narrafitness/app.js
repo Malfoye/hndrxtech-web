@@ -157,7 +157,7 @@ function draw(){let h=location.hash.slice(1),r=h.match(/^rutina-(\w+)$/)?.[1];if
 addEventListener('hashchange',()=>{for(const d of[$('sheet'),$('gym')])if(d.open)d.close();if(draw())scrollTo(0,0)});
 
 $('mrail').innerHTML=MA.map(maTile).join('');
-if(VIDEOS.length){$('videos').hidden=false;$('vrail').innerHTML=VIDEOS.map(v=>`<article class="tile"><video src="${v.src}" poster="${v.cover}" controls playsinline preload="none" style="width:100%;aspect-ratio:9/16;object-fit:cover"></video><div><b>${v.t}</b>${v.r?`<a class="sub" href="#rutina-${v.r}">Ver la rutina</a>`:''}</div></article>`).join('')}
+if(VIDEOS.length){$('videos').hidden=false;$('vrail').classList.toggle('one',VIDEOS.length==1);$('vrail').innerHTML=VIDEOS.map(v=>`<article class="tile"><video src="${v.src}" poster="${v.cover}" controls playsinline preload="none" aria-label="${v.t}" style="width:100%;aspect-ratio:9/16;object-fit:cover"></video><div><b>${v.t}</b>${v.r?`<p class="sub">${RU[v.r][1]}, ${RU[v.r][2].length} ejercicios.</p><a class="btn ghost" href="#rutina-${v.r}">Ver la rutina</a>`:''}</div></article>`).join('')}
 for(const n in SOCIAL)if(SOCIAL[n]){const a=document.createElement('a');a.href=SOCIAL[n];a.textContent=n;$('soc').append(a)}
 draw();
 if(location.hostname=='hndrxtech.com'&&'serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
