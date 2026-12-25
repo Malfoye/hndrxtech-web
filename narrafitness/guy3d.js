@@ -23,6 +23,18 @@ window.makeGuy=function(cv,o={}){
  const inv=N.map(n=>new T.Matrix4().makeTranslation(...H(n).negate().toArray()));
  const skel=new T.Skeleton(bones,inv),pick=[],eyes=[];
  const A={p:new Int16Array(bin(GUY.p)),n:new Int8Array(bin(GUY.n)),w:new Uint8Array(bin(GUY.w)),j:new Uint8Array(bin(GUY.j)),s:new Uint8Array(bin(GUY.s)),c:new Uint8Array(bin(GUY.c)),f:new Int16Array(bin(GUY.f)),i:new Uint16Array(bin(GUY.i))};
+ const cut={value:1},forms=[],SIZE=[0,.013,.016,.013,.017,.013,.013,.017,.009,.012,.018,.007,.004,.012,.017,.013,.013];
+ // guarda la forma original, una versión lisa y cuánto crece cada punto
+ function morph(G,n){const p=G.attributes.position.array.slice(),c=p.length/3,I=G.index.array,W=G.attributes.aM.array,nb=Array.from({length:c},()=>new Set());
+  for(let i=0;i<I.length;i+=3)for(const[a,b]of[[0,1],[1,2],[2,0]]){nb[I[i+a]].add(I[i+b]);nb[I[i+b]].add(I[i+a])}
+  const flat=[],at=new Uint32Array(c+1);nb.forEach((s,i)=>{for(const x of s)flat.push(x);at[i+1]=flat.length});
+  const blur=(a,q,t)=>{for(;t--;){const b=a.slice();for(let i=0;i<c;i++){const m=at[i+1]-at[i];if(!m)continue;for(let j=0;j<q;j++){let s=0;for(let k=at[i];k<at[i+1];k++)s+=b[flat[k]*q+j];a[i*q+j]=(b[i*q+j]+s/m)/2}}}return a};
+  const g=new Float32Array(c*2),k=new Float32Array(c),d=blur(p.slice(),3,26);for(let i=0;i<c;i++){g[i*2]=W[i*4+1]/255;g[i*2+1]=W[i*4+3]/255;k[i]=min(1,g[i*2]+g[i*2+1])}
+  blur(k,1,14);for(let i=0;i<d.length;i++)d[i]-=p[i];
+  const nn=G.attributes.normal.array.slice(),m=blur(nn.slice(),3,14);G.computeVertexNormals();const n0=G.attributes.normal.array.slice();G.attributes.normal.array.set(nn);
+  let on=null;if(n=='shorts'){on=new Uint32Array(c);const o=forms[0].b,near=[];for(let i=0;i<o.p.length/3;i++)if(o.p[i*3+1]>.6&&o.p[i*3+1]<1.12&&abs(o.p[i*3])<.32)near.push(i);
+   for(let i=0;i<c;i++){let bd=9;for(const j of near){const e=(p[i*3]-o.p[j*3])**2+(p[i*3+1]-o.p[j*3+1])**2+(p[i*3+2]-o.p[j*3+2])**2;if(e<bd){bd=e;on[i]=j}}for(let j=0;j<3;j++)m[i*3+j]=o.m[on[i]*3+j]}}
+  forms.push({G,n,b:{p,d,m,n:nn,n0,g,k,on,h:new Float32Array(c),blur}})}
  const col={body:'#8b91a8',egg:'#8b91a8',eye:'#17131f','eye.001':'#17131f','shoe.L':'#e2402f','shoe.R':'#e2402f',shorts:'#1f1a2a'};let io=0;
  for(const[n,of,ic,vc]of GUY.parts){
   const G=new T.BufferGeometry(),S=(k,q,C,m)=>C.from(A[k].subarray(of*q,(of+vc)*q),m||(x=>x));
@@ -32,12 +44,21 @@ window.makeGuy=function(cv,o={}){
   G.setAttribute('aM',new T.BufferAttribute(S('w',4,Float32Array),4));G.setAttribute('aF',new T.BufferAttribute(Float32Array.from({length:vc},(_,i)=>A.f[of+i]/100),1));G.setAttribute('aC',new T.BufferAttribute(Float32Array.from({length:vc},(_,i)=>A.c[of+i]/255),1));
   G.setIndex(new T.BufferAttribute(A.i.slice(io,io+ic),1));io+=ic;
   const eye=n.startsWith('eye'),m=new T.MeshStandardMaterial({color:col[n],roughness:eye?.12:n=='shorts'?.85:.48});
-  if(n=='body'||n=='shorts')m.onBeforeCompile=s=>{s.uniforms.uA=uAct;
+  if(n=='body'||n=='shorts')m.onBeforeCompile=s=>{s.uniforms.uA=uAct;s.uniforms.uC=cut;
    s.vertexShader='attribute vec4 aM;attribute float aF,aC;uniform float uA[17];varying float vL,vF,vC;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvL=max(aM.y/255.*uA[int(aM.x+.5)],aM.w/255.*uA[int(aM.z+.5)]);vF=aF;vC=aC;');
-   s.fragmentShader='varying float vL,vF,vC;\n'+s.fragmentShader.replace('#include <color_fragment>','diffuseColor.rgb*=1.-.55*vC;float st=mix(.7,.5+.5*sin(vF),smoothstep(.35,.85,vL));vec3 hot=mix(vec3(.62,.03,.016),vec3(1.,.13,.055),smoothstep(.1,.75,st));diffuseColor.rgb=mix(diffuseColor.rgb,hot*(1.-.4*vC),smoothstep(0.,.85,vL));').replace('#include <emissivemap_fragment>','totalEmissiveRadiance+=vec3(.55,.05,.02)*smoothstep(.2,1.,vL)*.55;')};
+   s.fragmentShader='uniform float uC;varying float vL,vF,vC;\n'+s.fragmentShader.replace('#include <color_fragment>','diffuseColor.rgb*=1.-min(.8,.55*uC)*vC;float st=mix(.7,.5+.5*sin(vF),smoothstep(.35,.85,vL));vec3 hot=mix(vec3(.62,.03,.016),vec3(1.,.13,.055),smoothstep(.1,.75,st));diffuseColor.rgb=mix(diffuseColor.rgb,hot*(1.-.4*vC),smoothstep(0.,.85,vL));').replace('#include <emissivemap_fragment>','totalEmissiveRadiance+=vec3(.55,.05,.02)*smoothstep(.2,1.,vL)*.55;')};
   const M=new T.SkinnedMesh(G,m);M.frustumCulled=false;M.castShadow=true;M.receiveShadow=n=='body'||n=='shorts';g.add(M);M.bind(skel,new T.Matrix4());
-  if(n=='body'||n=='shorts')pick.push({G,n,M});if(eye)eyes.push(M);
+  if(n=='body'||n=='shorts'){pick.push({G,n,M});morph(G,n)}if(eye)eyes.push(M);
  }
+ /* qué tan fuerte está: 1 es el modelo original, menos es más delgado y liso, más es más grande y marcado */
+ function shape(l,by){for(const{G,n,b}of forms){const P=G.attributes.position,Q=G.attributes.normal,p=P.array,q=Q.array,W=G.attributes.aM.array;
+  for(let i=0;i<P.count;i++){const a=W[i*4]|0,c=W[i*4+2]|0;b.h[i]=(b.g[i*2]*(by[a]-1)*SIZE[a]+b.g[i*2+1]*(by[c]-1)*SIZE[c])}
+  b.blur(b.h,1,12);if(b.on)for(let i=0;i<P.count;i++)b.h[i]=forms[0].b.h[b.on[i]]+.012*max(0,l-1); // el short crece con la pierna que tapa
+
+  for(let i=0;i<P.count;i++){const k=b.k[i],g=b.h[i],s=n=='shorts'?0:k*(l<1?(1-l)*.95:(1-l)*.8);
+   for(let j=0;j<3;j++)p[i*3+j]=b.p[i*3+j]+b.d[i*3+j]*s+b.m[i*3+j]*g}
+  G.computeVertexNormals();for(let i=0;i<q.length;i++)q[i]=b.n[i]+q[i]-b.n0[i];Q.needsUpdate=P.needsUpdate=true;G.normalizeNormals()}
+ cut.value=l;for(const k in cen)delete cen[k];dirty=1;go()}
  /* medidas del esqueleto */
  const len=n=>H(n).distanceTo(E(n)),L={ua:H('uarm.L').distanceTo(H('farm.L')),fa:H('farm.L').distanceTo(H('hand.L')),th:H('thigh.L').distanceTo(H('shin.L')),sh:H('shin.L').distanceTo(H('foot.L'))};
  const bind={};for(const s of'LR'){const u=H('farm.'+s).sub(H('uarm.'+s)),f=H('hand.'+s).sub(H('farm.'+s)),h=E('hand.'+s).sub(H('hand.'+s));
@@ -48,7 +69,7 @@ window.makeGuy=function(cv,o={}){
  const set=(n,p,q)=>{const b=bones[N.indexOf(n)];b.position.copy(p);b.quaternion.copy(q);return b};
  const rel=(n,m,p,q)=>H(n).sub(H(m)).applyQuaternion(q).add(p); // dónde queda el inicio de n si cuelga de m
  const ik=(a,c,l1,l2,pole)=>{const d=c.clone().sub(a);let L0=d.length();const mx=(l1+l2)*.998;if(L0>mx){d.multiplyScalar(mx/L0);L0=mx}const x=(l1*l1-l2*l2+L0*L0)/(2*L0),h=Math.sqrt(max(0,l1*l1-x*x)),e=d.clone().normalize(),p=pole.clone().addScaledVector(e,-pole.dot(e)).normalize();return{k:a.clone().addScaledVector(e,x).addScaledVector(p,h),e:a.clone().add(d)}};
- const out={};
+ const out={},cen={};
  function solve(M,t){
   const q=k=>mixN(M.a[k],M.b[k],t),th=q('th')||0,pc=M.a.pc===undefined&&M.b.pc===undefined?th:q('pc')??th,hd=q('hd')??(pc*.85),sh=q('sh')||0;
   const hp=v(q('hip')),Qh=rx(th),Qc=rx(pc),Qb=rx((th+pc)/2);
@@ -191,9 +212,9 @@ window.makeGuy=function(cv,o={}){
  cv.addEventListener('keydown',e=>{const d={ArrowLeft:-.4,ArrowRight:.4}[e.key];if(d){e.preventDefault();to+=d;api.onturn&&api.onturn();go()}});
  new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;if(seen)go()}).observe(cv);document.addEventListener('visibilitychange',()=>document.hidden||go());
  // punto del músculo en pantalla, para la etiqueta
- const cen={};const anchor=id=>{if(!cen[id]){let bw=0,s=V(),n=0;for(const{G}of pick){const P=G.attributes.position,W=G.attributes.aM.array;for(let i=0;i<P.count;i++)for(const j of[0,2])if(W[i*4+j]==id&&P.getX(i)>.0){const w=W[i*4+j+1];s.addScaledVector(pv.fromBufferAttribute(P,i),w);n+=w}}cen[id]=s.multiplyScalar(1/n)}
+ const anchor=id=>{if(!cen[id]){let bw=0,s=V(),n=0;for(const{G}of pick){const P=G.attributes.position,W=G.attributes.aM.array;for(let i=0;i<P.count;i++)for(const j of[0,2])if(W[i*4+j]==id&&P.getX(i)>.0){const w=W[i*4+j+1];s.addScaledVector(pv.fromBufferAttribute(P,i),w);n+=w}}cen[id]=s.multiplyScalar(1/n)}
   pv.copy(cen[id]).applyMatrix4(g.matrixWorld).project(cam);return[(pv.x+1)/2*cv.clientWidth,(1-pv.y)/2*cv.clientHeight]};
- const api={light(a,b=[]){goal.fill(0);b.forEach(i=>goal[i]=.34);a.forEach(i=>goal[i]=1);go()},heat(a){for(let i=0;i<17;i++)goal[i]=a[i]||0;go()},face(a){to=a+Math.round((ry-a)/(2*PI))*2*PI;api.onturn&&api.onturn();go()},back:()=>cos(to)<0,move:setMove,place(el){el.append(cv);ro.disconnect();ro.observe(el);cv._w=0;view()},play(s){speed=s;go()},playing:()=>!!speed,anchor,hit,
+ let form={l:1,m:Array(17).fill(1)},fa=0;const api={shape(f,ms){f=f||{l:1,m:Array(17).fill(1)};const a=form,t1=performance.now();cancelAnimationFrame(fa);if(a===f||(a.l==f.l&&a.m.every((x,i)=>x==f.m[i])))return;const st=()=>{const k=ms&&!still?min(1,(performance.now()-t1)/ms):1,e=k*k*(3-2*k);form={l:a.l+(f.l-a.l)*e,m:a.m.map((x,i)=>x+(f.m[i]-x)*e)};shape(form.l,form.m);if(k<1)fa=requestAnimationFrame(st)};st()},light(a,b=[]){goal.fill(0);b.forEach(i=>goal[i]=.34);a.forEach(i=>goal[i]=1);go()},heat(a){for(let i=0;i<17;i++)goal[i]=a[i]||0;go()},face(a){to=a+Math.round((ry-a)/(2*PI))*2*PI;api.onturn&&api.onturn();go()},back:()=>cos(to)<0,move:setMove,place(el){el.append(cv);ro.disconnect();ro.observe(el);cv._w=0;view()},play(s){speed=s;go()},playing:()=>!!speed,anchor,hit,
   shot(t,y,w,h,bg){act.set(goal);r.setPixelRatio(1);cv.style.width=w+'px';cv.style.height=h+'px';cv._w=0;view();ry=to=y;run(t);g.rotation.y=y;const c=box3.c;g.position.set(-(c.x*cos(y)+c.z*sin(y)),0,-(-c.x*sin(y)+c.z*cos(y)));if(bg)r.setClearColor(bg,1);r.render(sc,cam);return cv.toDataURL('image/webp',.86)}};
  setMove(null);return api}
 }

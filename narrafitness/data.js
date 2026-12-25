@@ -1,3 +1,5 @@
+// Cuentas y ranking. null los apaga. google:false deja solo correo y contraseña.
+const ACC=null;
 /* ===== Todo lo que se edita está aquí ===== */
 // Redes: pon el link y aparece solo al final de la página
 const SOCIAL={Instagram:'',TikTok:'',YouTube:''};
@@ -87,12 +89,13 @@ const MA=[
  ['Pantorrilla sentado','La parte profunda de la pantorrilla.',['Cojín sobre los muslos, cerca de la rodilla.','Sube los talones para quitar el seguro.','Pon el seguro antes de levantarte.'],['pantsent']],
  ['Banco de extensión','Espalda baja, glúteo y femoral.',['El cojín va justo debajo de la cadera.','Talones firmes contra el rodillo.','Empieza sin peso.'],['hiper']]];
 const RU={
- push:['Push','Pecho, hombro y tríceps',['inclinado','cruce','militar','lateral','triarriba','tripolea']],
- pull:['Pull','Espalda, hombro de atrás y bíceps',['jalon','remo','remop','facepull','curlinc','martillo']],
- pierna:['Pierna','Cuádriceps, femoral, glúteo y pantorrilla',['sentadilla','rumano','prensa','femoral','extension','pantorrilla']],
- completo:['Cuerpo completo','Todo en un día',['sentadilla','pressmaq','jalon','rumano','lateral','crunch']],
+ push:['Pecho, hombro y tríceps','También le dicen día de push',['inclinado','cruce','militar','lateral','triarriba','tripolea']],
+ pull:['Espalda y bíceps','También le dicen día de pull',['jalon','remo','remop','facepull','curlinc','martillo']],
+ pierna:['Pierna y glúteo','Cuádriceps, femoral, glúteo y pantorrilla',['sentadilla','rumano','prensa','femoral','extension','pantorrilla']],
+ completo:['Todo el cuerpo','Un poco de cada músculo',['sentadilla','pressmaq','jalon','rumano','lateral','crunch']],
  hombro:['Hombro','De frente, de lado y de atrás',['militar','lateral','pajaros','lateralp','facepull','encoge']],
  brazo:['Brazo','Bíceps, tríceps y antebrazo',['curlbarra','triarriba','curlinc','tripolea','martillo','caminata']],
- maquinas:['Solo máquinas','Para empezar sin complicarte',['pressmaq','jalon','prensa','hombromaq','femoral','remop']],
+ maquinas:['Máquinas, día 1','La más fácil para empezar',['pressmaq','jalon','prensa','hombromaq','femoral','remop']],
+ maquinas2:['Máquinas, día 2','Para alternar con el día 1',['extension','pecdeck','remop','abductora','tripolea','crunch']],
  casa:['En casa','Sin equipo',['libre','lagartijas','puente','plancha','pantcasa']]};
 const PLAN={2:['completo','completo'],3:['push','pull','pierna'],4:['push','pierna','pull','completo'],5:['push','pull','pierna','hombro','brazo'],6:['push','pull','pierna','push','pull','pierna']};
