@@ -1,3 +1,4 @@
+@font-face{font-family:Marker;src:url(fonts/marker.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Stamp;src:url(fonts/stamp.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Instrument;src:url(fonts/instrument.woff2) format("woff2");font-weight:400 700;font-display:swap}
 :root{--night:#000;--night2:#1c1c1e;--ink:#000;--cream:#fff;--hot:#ff3b30;--lilac:#a5a5aa;--dawn:#ffb03a}
@@ -151,3 +152,6 @@ body.am{background:#fff}
 .stats{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);text-align:center;color:var(--lilac);font-size:15px}.stats b{display:block;font-size:30px;letter-spacing:-.03em;color:#fff}
 .vol{position:absolute;right:14px;top:calc(60px + env(safe-area-inset-top));width:46px;height:46px;display:grid;place-items:center;color:#fff}.vol svg{width:27px}.noon .vol{color:#000}.vol[aria-pressed=true] .cross,.vol[aria-pressed=false] .waves{display:none}
 @media (min-width:900px){.vol{top:26px;right:auto;left:50%}}
+
+.making{position:absolute;left:22px;right:22px;bottom:calc(110px + env(safe-area-inset-bottom));background:#000;border-radius:22px;padding:20px;display:grid;gap:12px;text-align:center}.making[hidden]{display:none}.making b{font-size:22px}.making i{height:8px;border-radius:4px;background:#3a3a3c;overflow:hidden}.making s{display:block;height:100%;width:0;background:var(--hot);border-radius:4px}.making span{color:var(--lilac);font-size:15px}
+.am .page>.btn.alt{background:#e9e9ec;color:#000}

@@ -1,4 +1,4 @@
-import { W } from "./words.js?v=1798172159"; import { API, API_KEY } from "./config.js?v=1798172159"; import qrcode from "./qrcode.js?v=1798172159"; import * as Q from "./queue.js?v=1798172159"; import { makePlayer } from "./movie.js?v=1798172159"; import { wildest } from "./wild.js?v=1798172159"; import { makeCamera } from "./camera.js?v=1798172159"; import { makeJam } from "./jam.js?v=1798172159";
+import { W } from "./words.js?v=1798173280"; import { API, API_KEY } from "./config.js?v=1798173280"; import qrcode from "./qrcode.js?v=1798173280"; import * as Q from "./queue.js?v=1798173280"; import { makePlayer, makeKit } from "./movie.js?v=1798173280"; import { wildest } from "./wild.js?v=1798173280"; import { makeCamera } from "./camera.js?v=1798173280"; import { makeJam } from "./jam.js?v=1798173280";
 const app = document.getElementById("app"), MAX = 10000, TAP = 260;
 const store = { get() { try { return JSON.parse(localStorage.ln) || {}; } catch { return mem; } }, set(x) { mem = x; try { localStorage.ln = JSON.stringify(x); } catch {} } }; let mem = {};
 let S = { device: crypto.randomUUID(), parties: {}, ...store.get() }; store.set(S);
@@ -39,7 +39,7 @@ const face = (me, size = 40) => `<span class="face" style="--s:${size}px">${me?.
 function enter() {
   show(`<section class="night enter"><canvas aria-hidden="true"></canvas><div class="over">${bar(`<button class="lang">${w.other}</button>`)}<h1>${w.hero}</h1><p class="terms">${w.terms} <a href="privacy.html#${lang}">${w.rules}</a></p></div></section>`);
   $(".lang").onclick = () => { setLang((S.pick = lang === "en" ? "es" : "en")); store.set(S); enter(); }; const cv = $("canvas"); $(".night").classList.add("on");
-  import("./party.js?v=1798172159").then((m) => { if ($("canvas") !== cv) return; stage = m.mount(cv, {}); let a = 0; timers.push(setInterval(() => stage?.act((a = (a + 1) % 3)), 3600)); }).catch(console.warn);
+  import("./party.js?v=1798173280").then((m) => { if ($("canvas") !== cv) return; stage = m.mount(cv, {}); let a = 0; timers.push(setInterval(() => stage?.act((a = (a + 1) % 3)), 3600)); }).catch(console.warn);
   hears.signin = async (x) => { tellApp({ t: "auth", show: false }); try { const r = await call("signin", x); S.session = r.session; S.me = r.me; S.hint = x.name || ""; store.set(S); route(); } catch (e) { oops(e); tellApp({ t: "auth", show: true, lang }); } };
   tellApp({ t: "auth", show: true, lang });
 }
@@ -82,7 +82,7 @@ function home() {
     mine.forEach(async ([c, p]) => { const b = $(`[data-c="${c}"]`); try { const n = await call("info", { code: c }), ms = n.revealAt - Date.now(), l = b.lastChild; p.reveal = n.revealAt; l.textContent = ms > 0 ? w.inHours(Math.ceil(ms / 36e5)) : w.ready; l.classList.toggle("hot", ms <= 0); } catch (e) { if (e.code !== "no_party") return; delete S.parties[c]; b.parentNode.remove(); } store.set(S); }); }; $("#shut").onclick = () => $(".sheet").close(); $(".sheet").onclick = (e) => e.target === $(".sheet") && $(".sheet").close();
   // The front page is a tiny party: three photos you can't see, then it's noon.
   const root = $(".night"), cv = $("canvas"), snap = $(".snap"), pile = $(".pile"), proof = $(".proof"), clock = $(".clock"), h1 = $("h1"), calm = matchMedia("(prefers-reduced-motion:reduce)").matches, fl = $(".flash"), shots = []; let act = 0, wait = false; snap.disabled = true;
-  (look === 1 ? import("./room.js?v=1798172159") : import("./party.js?v=1798172159")).then((m) => { if ($("canvas") !== cv) return; stage = m.mount(cv, { still: calm, words: lang === "es" ? ["PERDÓN", "MÁ"] : ["SORRY", "MOM"] }); root.classList.add("on"); snap.disabled = false; }).catch((e) => { console.warn(e); $(".deckline").hidden = true; });
+  (look === 1 ? import("./room.js?v=1798173280") : import("./party.js?v=1798173280")).then((m) => { if ($("canvas") !== cv) return; stage = m.mount(cv, { still: calm, words: lang === "es" ? ["PERDÓN", "MÁ"] : ["SORRY", "MOM"] }); root.classList.add("on"); snap.disabled = false; }).catch((e) => { console.warn(e); $(".deckline").hidden = true; });
   const flash = () => fl.animate([{ opacity: 0.95 }, { opacity: 0 }], { duration: calm ? 1 : 420, easing: "ease-out" });
   const say = (i, t) => { clock.firstChild.textContent = w.clocks[i]; clock.lastChild.textContent = t; };
   const card = (src, i) => `<figure style="--i:${i}"><img src="${src}" alt=""><figcaption class="stamp">${w.clocks[i]}</figcaption></figure>`;
@@ -236,26 +236,37 @@ async function morning(p) {
   if (!c.clips) { show(`<div class="page">${bar()}<h1 class="hero">${w.nothing}</h1><button class="btn">${w.back}</button></div>`, 1); $(".btn").onclick = () => go(); return; }
   const names = c.cast.slice(0, 2).join(", ");
   show(`<div class="page">${bar(`<button class="lang">${w.back}</button>`)}<div class="poster">${c.tiny ? `<img src="${esc(c.tiny)}" alt="">` : ""}<h1>${esc(c.title)}</h1><p>${esc(w.starring(names, c.guests - Math.min(2, c.cast.length)))}</p><p class="late">${esc(w.facts(c.clips, time))}</p>${c.top ? `<p>${esc(w.top(c.top.name, c.top.n))}</p>` : ""}</div>
-  <button class="btn" id="un">${c.unlocked || c.free ? w.watch : w.unlock(COST.one)}</button><p class="fine" style="text-align:center">${c.unlocked ? "" : c.free ? (inApp ? "" : w.freeNote(COST.one)) : w.unlockNote}</p><p class="fine" style="text-align:center"><b>${w.goneOn(new Intl.DateTimeFormat(lang, { timeZone: c.tz, month: "long", day: "numeric", hour: "numeric", minute: "2-digit" }).format(c.goneAt))}</b></p><button class="link" id="tell">${w.tell}</button></div>`, 1);
+  <button class="btn" id="un">${c.unlocked || c.free ? w.watch : w.unlock(COST.one)}</button><button class="btn alt" id="keep">${w.save}</button><p class="fine" style="text-align:center">${c.unlocked ? "" : c.free ? (inApp ? "" : w.freeNote(COST.one)) : w.unlockNote}</p><p class="fine" style="text-align:center"><b>${w.goneOn(new Intl.DateTimeFormat(lang, { timeZone: c.tz, month: "long", day: "numeric", hour: "numeric", minute: "2-digit" }).format(c.goneAt))}</b></p><button class="link" id="tell">${w.tell}</button></div>`, 1);
   $(".lang").onclick = () => go(); $("#tell").onclick = () => share(w.tellMsg(c.title, link(p.code)));
-  $("#un").onclick = (e) => busy(e.currentTarget, async () => { const r = await call("unlock", auth(p.code)); if (!r.unlocked) return toast(w.soonPay); await watch(p); });
+  // The sound has to start inside the tap, so the kit is made before anything loads
+  const start = (keep) => (e) => { if (keep && films[p.code]) return handOver(films[p.code]); const kit = makeKit(); busy(e.currentTarget, async () => { const r = await call("unlock", auth(p.code)); if (!r.unlocked) { kit.ac.close(); return toast(w.soonPay); } await watch(p, kit, keep); }); };
+  $("#un").onclick = start(false); $("#keep").onclick = start(true);
 }
-async function watch(p) {
+const films = {}; // finished movies, so saving twice doesn't mean making it twice
+async function handOver(f) {
+  if (inApp) { const size = 6e5; hears.save = (r) => toast(r.text); tellApp({ t: "save-start", mp4: f.type.includes("mp4") });
+    for (let i = 0; i < f.size; i += size) { const b = new Uint8Array(await f.slice(i, i + size).arrayBuffer()); let s = ""; for (let k = 0; k < b.length; k += 32768) s += String.fromCharCode(...b.subarray(k, k + 32768)); tellApp({ t: "save-part", data: btoa(s) }); await new Promise((ok) => setTimeout(ok, 0)); }
+    return tellApp({ t: "save-end" }); }
+  if (navigator.canShare?.({ files: [f] })) try { return await navigator.share({ files: [f] }); } catch (e) { if (e.name === "AbortError") return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(f); a.download = f.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4);
+}
+async function watch(p, kit, keep) {
   const m = await call("movie", auth(p.code)); if (!m.clips.length) return morning(p);
-  show(`<div class="stage"><canvas></canvas><button class="btn" id="play" style="position:absolute;width:auto;min-width:220px" disabled>${w.loading(0, m.clips.length)}</button><div class="ctl"><button class="pill" id="done">${w.done}</button><button class="pill" id="flag" hidden>${w.flag}</button><button class="pill" id="take" hidden>${w.take}</button><button class="pill" id="save" hidden></button></div></div>`);
-  const b = $("#play"), save = $("#save"), take = $("#take"), cv = $("canvas"); let now = null, asking = false; $("#done").onclick = () => morning(p).catch(oops);
-  m.lang = lang; const pl = await makePlayer(cv, m, w, (a, n) => (b.textContent = w.loading(a, n))); if ($("canvas") !== cv) return pl.close(); player = pl; window.__player = pl;
-  b.disabled = false; b.textContent = w.play; b.onclick = () => { b.hidden = true; save.hidden = true; asking = false; pl.play(); };
+  show(`<div class="stage"><canvas></canvas><button class="btn" id="play" style="position:absolute;width:auto;min-width:220px" disabled>${w.loading(0, m.clips.length)}</button><div class="making" hidden><b></b><i><s></s></i><span>${w.makingWhy}</span></div><div class="ctl"><button class="pill" id="done">${w.done}</button><button class="pill" id="flag" hidden>${w.flag}</button><button class="pill" id="save" hidden></button></div></div>`);
+  const b = $("#play"), save = $("#save"), cv = $("canvas"), bar = $(".making"); let now = null, lock = null; $("#done").onclick = () => morning(p).catch(oops);
+  m.lang = lang; const pl = await makePlayer(cv, m, w, (a, n) => (b.textContent = a < 0 ? w.editing : w.loading(a, n)), kit); if ($("canvas") !== cv) return pl.close(); player = pl; window.__player = pl;
   const flag = $("#flag"); flag.onclick = () => { if (now) location.href = `mailto:info@hndrxtech.com?subject=${encodeURIComponent(`${w.flag}: ${p.code}`)}&body=${encodeURIComponent(w.flagMsg(p.code, now.id))}`; };
-  pl.onClip = (c) => { now = c; flag.hidden = !c; take.hidden = !c || !p.me?.isHost; take.textContent = w.take; }; pl.onEnd = () => { b.hidden = false; b.textContent = w.again; take.hidden = flag.hidden = true; if (!pl.file) { save.hidden = false; save.disabled = true; save.textContent = w.preparing; } };
-  pl.onFile = () => { save.hidden = false; save.disabled = false; save.textContent = w.save; };
-  cv.onclick = () => { if (asking) { asking = false; take.textContent = w.take; pl.resume(); } };
-  take.onclick = async () => { if (!now) return; if (!asking) { asking = true; await pl.pause(); take.textContent = w.takeSure; return; } busy(take, async () => { await call("remove", { ...auth(p.code), clipId: now.id }); await watch(p); }); };
-  save.onclick = async () => {
-    if (inApp) { save.disabled = true; const f = pl.file, size = 6e5; hears.save = (r) => { save.disabled = false; toast(r.text); }; tellApp({ t: "save-start", mp4: f.type.includes("mp4") });
-      for (let i = 0; i < f.size; i += size) { const b = new Uint8Array(await f.slice(i, i + size).arrayBuffer()); let s = ""; for (let k = 0; k < b.length; k += 32768) s += String.fromCharCode(...b.subarray(k, k + 32768)); tellApp({ t: "save-part", data: btoa(s) }); await new Promise((ok) => setTimeout(ok, 0)); }
-      return tellApp({ t: "save-end" }); }
-    if (navigator.canShare?.({ files: [pl.file] })) try { return await navigator.share({ files: [pl.file] }); } catch (e) { if (e.name === "AbortError") return; } const a = document.createElement("a"); a.href = URL.createObjectURL(pl.file); a.download = pl.file.name; a.click(); };
+  // Put the phone away and the movie waits for you
+  let away = false; document.onvisibilitychange = () => { if ($("canvas") !== cv) return; if (document.hidden) { if (pl.going) { away = true; pl.pause(); } } else if (away) { away = false; pl.resume(); } };
+  const roll = (quiet) => { b.hidden = save.hidden = true; bar.hidden = !quiet; pl.play({ quiet }); navigator.wakeLock?.request("screen").then((l) => (lock = l)).catch(() => {}); };
+  b.disabled = false; b.textContent = w.play; b.onclick = () => roll(false); save.onclick = () => handOver(films[p.code]);
+  pl.onTick = (q) => { if (bar.hidden) return; bar.firstChild.textContent = w.making(Math.floor(q * 100)); bar.querySelector("s").style.width = `${q * 100}%`; };
+  pl.onClip = (c) => { now = c; flag.hidden = !c || !bar.hidden; };
+  pl.onEnd = () => { lock?.release().catch(() => {}); flag.hidden = true; if (!bar.hidden) return; b.hidden = false; b.textContent = w.again; save.hidden = false; if (!pl.file) { save.disabled = true; save.textContent = w.preparing; } };
+  pl.onFile = () => { films[p.code] = pl.file; save.disabled = false; save.textContent = w.save; if (bar.hidden) { save.hidden = false; return; }
+    // Phones want a fresh tap before they'll save a file. Computers and the app don't.
+    bar.hidden = true; b.hidden = false; b.textContent = inApp || matchMedia("(pointer:coarse)").matches ? w.keepIt : w.save; b.onclick = () => handOver(pl.file); toast(w.ready); if (inApp || !matchMedia("(pointer:coarse)").matches) handOver(pl.file); };
+  if (keep) roll(true);
 }
 async function route() {
   if (inApp && !S.session) return enter(); if (inApp && !S.me) return setup();
