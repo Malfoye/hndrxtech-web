@@ -137,3 +137,6 @@ body:has(dialog[open]){overflow:hidden}
  .set input,.set .ck{height:46px}.set{margin-top:6px}.set.hd{margin-top:10px}.two{margin:12px 0}#toast{border-radius:18px}html{scrollbar-gutter:auto}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.bdg{width:1.5em;height:1.5em;stroke-width:1.500;vertical-align:-.36em;margin-right:.3em;display:inline-block}.bdg text{font:800 15px var(--disp);fill:#fff;stroke:none}.bds{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:16px;justify-items:center}.bds .bdg{width:min(64px,100%);height:auto;margin:0}.bdg.off{opacity:.28;filter:grayscale(1)}#lvbox .btn{width:100%;margin-top:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two .btn{padding:0 10px}

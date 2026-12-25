@@ -21,7 +21,7 @@ window.makeGuy=function(cv,o={}){
  const act=new Float32Array(17),goal=new Float32Array(17),uAct={value:act};
  const bones=N.map(()=>new T.Bone());bones.forEach(b=>g.add(b));
  const inv=N.map(n=>new T.Matrix4().makeTranslation(...H(n).negate().toArray()));
- const skel=new T.Skeleton(bones,inv),pick=[],eyes=[];
+ const skel=new T.Skeleton(bones,inv),pick=[],eyes=[],shoes=[];
  const A={p:new Int16Array(bin(GUY.p)),n:new Int8Array(bin(GUY.n)),w:new Uint8Array(bin(GUY.w)),j:new Uint8Array(bin(GUY.j)),s:new Uint8Array(bin(GUY.s)),c:new Uint8Array(bin(GUY.c)),f:new Int16Array(bin(GUY.f)),u:new Uint16Array(bin(GUY.u)),k:new Uint16Array(bin(GUY.k)),i:new Uint16Array(bin(GUY.i))};
  const nrel=new T.Vector2(1,1),map=new T.TextureLoader().load((o.base||'')+'img/guy-map.jpg',()=>{dirty=1;go();o.onmap&&o.onmap()});map.flipY=false;map.colorSpace=T.NoColorSpace;map.anisotropy=4;
  const cut={value:1},forms=[],SIZE=[0,.013,.016,.013,.017,.013,.013,.017,.009,.012,.018,.007,.004,.012,.017,.013,.013].map(x=>x*1.7);
@@ -51,7 +51,7 @@ window.makeGuy=function(cv,o={}){
    s.vertexShader='attribute vec4 aM;attribute float aF,aC;uniform float uA[17];varying float vL,vF,vC;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvL=max(aM.y/255.*uA[int(aM.x+.5)],aM.w/255.*uA[int(aM.z+.5)]);vF=aF;vC=aC;');
    s.fragmentShader='uniform float uC;varying float vL,vF,vC;\n'+(B?s.fragmentShader.replace('#include <normal_fragment_maps>','vec3 mapN=vec3(texture2D(normalMap,vNormalMapUv).xy*2.-1.,0.);mapN.z=sqrt(max(.02,1.-dot(mapN.xy,mapN.xy)));mapN.xy*=normalScale;normal=normalize(tbn*mapN);'):s.fragmentShader).replace('#include <color_fragment>',(B?'float cv=texture2D(normalMap,vNormalMapUv).z;':'float cv=vC;')+'diffuseColor.rgb*=1.-min(.85,.75*uC)*cv;float st=mix(.7,.5+.5*sin(vF),smoothstep(.35,.85,vL));vec3 hot=mix(vec3(.62,.03,.016),vec3(1.,.13,.055),smoothstep(.1,.75,st));diffuseColor.rgb=mix(diffuseColor.rgb,hot*(1.-.5*cv),smoothstep(0.,.85,vL));').replace('#include <emissivemap_fragment>','totalEmissiveRadiance+=vec3(.55,.05,.02)*smoothstep(.2,1.,vL)*.55;')};
   const M=new T.SkinnedMesh(G,m);M.frustumCulled=false;M.castShadow=true;M.receiveShadow=n=='body'||n=='shorts';g.add(M);M.bind(skel,new T.Matrix4());
-  if(n=='body'||n=='shorts'){pick.push({G,n,M});morph(G,n,A.k.subarray(of,of+vc))}if(eye)eyes.push(M);
+  if(n.startsWith('shoe'))shoes.push(m);if(n=='body'||n=='shorts'){pick.push({G,n,M});morph(G,n,A.k.subarray(of,of+vc))}if(eye)eyes.push(M);
  }
  /* qué tan fuerte está: 1 es el modelo original, menos es más delgado y liso, más es más grande y marcado */
  function shape(l,by){for(const{G,n,b}of forms){const P=G.attributes.position,Q=G.attributes.normal,p=P.array,q=Q.array,W=G.attributes.aM.array;
@@ -217,7 +217,7 @@ window.makeGuy=function(cv,o={}){
  // punto del músculo en pantalla, para la etiqueta
  const anchor=id=>{if(!cen[id]){let bw=0,s=V(),n=0;for(const{G}of pick){const P=G.attributes.position,W=G.attributes.aM.array;for(let i=0;i<P.count;i++)for(const j of[0,2])if(W[i*4+j]==id&&P.getX(i)>.0){const w=W[i*4+j+1];s.addScaledVector(pv.fromBufferAttribute(P,i),w);n+=w}}cen[id]=s.multiplyScalar(1/n)}
   pv.copy(cen[id]).applyMatrix4(g.matrixWorld).project(cam);return[(pv.x+1)/2*cv.clientWidth,(1-pv.y)/2*cv.clientHeight]};
- let form={l:1,m:Array(17).fill(1)},fa=0;const api={shape(f,ms){f=f||{l:1,m:Array(17).fill(1)};const a=form,t1=performance.now();cancelAnimationFrame(fa);if(a===f||(a.l==f.l&&a.m.every((x,i)=>x==f.m[i])))return;const st=()=>{const k=ms&&!still?min(1,(performance.now()-t1)/ms):1,e=k*k*(3-2*k);form={l:a.l+(f.l-a.l)*e,m:a.m.map((x,i)=>x+(f.m[i]-x)*e)};shape(form.l,form.m);if(k<1)fa=requestAnimationFrame(st)};st()},light(a,b=[]){goal.fill(0);b.forEach(i=>goal[i]=.34);a.forEach(i=>goal[i]=1);go()},heat(a){for(let i=0;i<17;i++)goal[i]=a[i]||0;go()},face(a){to=a+Math.round((ry-a)/(2*PI))*2*PI;api.onturn&&api.onturn();go()},back:()=>cos(to)<0,move:setMove,place(el){el.append(cv);ro.disconnect();ro.observe(el);cv._w=0;view()},play(s){speed=s;go()},playing:()=>!!speed,anchor,hit,
+ let form={l:1,m:Array(17).fill(1)},fa=0;const api={wear(c){for(const m of shoes)m.color.set(c);dirty=1;go()},shape(f,ms){f=f||{l:1,m:Array(17).fill(1)};const a=form,t1=performance.now();cancelAnimationFrame(fa);if(a===f||(a.l==f.l&&a.m.every((x,i)=>x==f.m[i])))return;const st=()=>{const k=ms&&!still?min(1,(performance.now()-t1)/ms):1,e=k*k*(3-2*k);form={l:a.l+(f.l-a.l)*e,m:a.m.map((x,i)=>x+(f.m[i]-x)*e)};shape(form.l,form.m);if(k<1)fa=requestAnimationFrame(st)};st()},light(a,b=[]){goal.fill(0);b.forEach(i=>goal[i]=.34);a.forEach(i=>goal[i]=1);go()},heat(a){for(let i=0;i<17;i++)goal[i]=a[i]||0;go()},face(a){to=a+Math.round((ry-a)/(2*PI))*2*PI;api.onturn&&api.onturn();go()},back:()=>cos(to)<0,move:setMove,place(el){el.append(cv);ro.disconnect();ro.observe(el);cv._w=0;view()},play(s){speed=s;go()},playing:()=>!!speed,anchor,hit,
   shot(t,y,w,h,bg){act.set(goal);r.setPixelRatio(1);cv.style.width=w+'px';cv.style.height=h+'px';cv._w=0;view();ry=to=y;run(t);g.rotation.y=y;const c=box3.c;g.position.set(-(c.x*cos(y)+c.z*sin(y)),0,-(-c.x*sin(y)+c.z*cos(y)));if(bg)r.setClearColor(bg,1);r.render(sc,cam);return cv.toDataURL('image/webp',.86)}};
  setMove(null);return api}
 }
