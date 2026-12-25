@@ -1,4 +1,4 @@
-import { W } from "./words.js?v=1798178129"; import { API, API_KEY } from "./config.js?v=1798178129"; import qrcode from "./qrcode.js?v=1798178129"; import * as Q from "./queue.js?v=1798178129"; import { makePlayer, makeKit } from "./movie.js?v=1798178129"; import { wildest } from "./wild.js?v=1798178129"; import { makeCamera } from "./camera.js?v=1798178129"; import { makeJam } from "./jam.js?v=1798178129";
+import { W } from "./words.js?v=1798178393"; import { API, API_KEY } from "./config.js?v=1798178393"; import qrcode from "./qrcode.js?v=1798178393"; import * as Q from "./queue.js?v=1798178393"; import { makePlayer, makeKit } from "./movie.js?v=1798178393"; import { wildest } from "./wild.js?v=1798178393"; import { makeCamera } from "./camera.js?v=1798178393"; import { makeJam } from "./jam.js?v=1798178393";
 // Browsers can hold on to an old copy for ten minutes. If there's a newer one, load it, once, and never in the middle of a party.
 const fresh = async () => { const mine = new URL(import.meta.url).searchParams.get("v"); if (!mine || new URLSearchParams(location.search).has("p")) return; try { const v = (await (await fetch("v.txt?" + Date.now(), { cache: "no-store" })).text()).trim(); if (/^\d+$/.test(v) && +v > +mine && sessionStorage.getItem("ln-v") !== v) { sessionStorage.setItem("ln-v", v); await fetch(location.pathname, { cache: "reload" }); location.reload(); } } catch {} }; fresh(); document.addEventListener("visibilitychange", () => { if (!document.hidden && document.querySelector(".night")) fresh(); });
 const app = document.getElementById("app"), MAX = 10000, TAP = 260;
@@ -25,7 +25,7 @@ const oops = (e) => { if (e?.code === "signed_out" && S.session) { delete S.sess
 const link = (c) => `${location.origin}${location.pathname}?p=${c}`;
 const auth = (c) => ({ code: c, guestKey: S.parties[c]?.key });
 const show = (html, am) => { timers.forEach(clearInterval); timers = []; cam?.close(); cam = null; player?.close(); player = null; stage?.dispose(); stage = null; jam?.close(); jam = null; document.body.classList.toggle("am", !!am); app.innerHTML = html; scrollTo(0, 0); };
-const bar = (right = "") => `<div class="top"><span class="brand">${w.brand}</span>${right}</div>`;
+const bar = (right = "") => `<div class="top"><img class="brand" src="img/logo-${lang}-s.webp" alt="${w.brand}">${right}</div>`;
 const busy = async (b, f) => { b.disabled = true; try { await f(); } catch (e) { oops(e); } finally { b.disabled = false; } };
 const fromUrl = () => new URLSearchParams(location.search).get("p")?.toUpperCase(); let at = fromUrl();
 const go = (c) => { at = c; try { history.pushState(null, "", c ? `?p=${c}` : location.pathname); } catch {} route(); };
@@ -39,9 +39,9 @@ const loud = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 const face = (me, size = 40) => `<span class="face" style="--s:${size}px">${me?.photo ? `<img src="${esc(me.photo)}" alt="">` : esc((me?.name || "?")[0].toUpperCase())}</span>`;
 // The app asks who you are first. The phone itself draws the Apple and Google buttons over the empty space at the bottom.
 function enter() {
-  show(`<section class="night enter"><canvas aria-hidden="true"></canvas><div class="over">${bar(`<button class="lang">${w.other}</button>`)}<h1 class="sticker"><span>${w.hero}</span></h1><p class="terms">${w.terms} <a href="privacy.html#${lang}">${w.rules}</a></p></div></section>`);
+  show(`<section class="night enter"><canvas aria-hidden="true"></canvas><div class="over">${bar(`<button class="lang">${w.other}</button>`)}<h1><img src="img/logo-${lang}.webp" alt="${w.brand}"><span>${w.hero}</span></h1><p class="terms">${w.terms} <a href="privacy.html#${lang}">${w.rules}</a></p></div></section>`);
   $(".lang").onclick = () => { setLang((S.pick = lang === "en" ? "es" : "en")); store.set(S); enter(); }; const cv = $("canvas"); $(".night").classList.add("on");
-  import("./toon.js?v=1798178129").then(async (m) => { await m.load(lang); if ($("canvas") !== cv) return; stage = m.mount(cv, { lang, below: () => $("h1 span").getBoundingClientRect().bottom - cv.getBoundingClientRect().top }); let a = 0; timers.push(setInterval(() => stage?.act((a = (a + 1) % 3)), 3600)); }).catch(console.warn);
+  import("./toon.js?v=1798178393").then(async (m) => { await m.load(lang); if ($("canvas") !== cv) return; stage = m.mount(cv, { lang, below: () => $("h1 span").getBoundingClientRect().bottom - cv.getBoundingClientRect().top }); let a = 0; timers.push(setInterval(() => stage?.act((a = (a + 1) % 3)), 3600)); }).catch(console.warn);
   hears.signin = async (x) => { tellApp({ t: "auth", show: false }); try { const r = await call("signin", x); S.session = r.session; S.me = r.me; S.hint = x.name || ""; store.set(S); route(); } catch (e) { oops(e); tellApp({ t: "auth", show: true, lang }); } };
   tellApp({ t: "auth", show: true, lang });
 }
@@ -71,7 +71,7 @@ async function profile() {
 function home() {
   const mine = Object.entries(S.parties).filter(([, p]) => p.reveal > Date.now() - 7 * 864e5).sort((a, b) => b[1].reveal - a[1].reveal);
   show(`<div class="land"><section class="night"><img class="still" src="img/${look === 1 ? "night" : "room"}.webp" alt=""><canvas aria-hidden="true"></canvas><div class="flash"></div>
-  <div class="over">${bar(inApp ? `<button class="lang" id="me" aria-label="${w.prof}">${face(S.me, 42)}</button>` : `<button class="lang">${w.other}</button>`)}<h1 class="sticker"><span>${w.hero}</span></h1>
+  <div class="over">${bar(inApp ? `<button class="lang" id="me" aria-label="${w.prof}">${face(S.me, 42)}</button>` : `<button class="lang">${w.other}</button>`)}<h1><img src="img/logo-${lang}.webp" alt="${w.brand}"><span>${w.hero}</span></h1>
   <button class="vol" aria-label="${w.music}" aria-pressed="${!S.quiet}" hidden>${loud}</button><div class="proof" hidden></div>
   <div class="deckline"><div class="pile" aria-hidden="true"></div><button class="snap" aria-label="${w.snap}"><span></span></button><p class="clock"><b>${w.clocks[0]}</b><small>${w.snap}</small></p></div>
   <div class="go"><button class="btn" data-new>${w.start}</button><div class="two"><button class="link" id="code">${w.have}</button>${mine.length ? `<button class="link" id="mine">${w.yours} <b>${mine.length}</b></button>` : ""}</div>${inApp ? `<a class="fine" style="text-align:center;padding:6px" href="privacy.html#${lang}">${w.rules}</a>` : ""}</div></div></section>
@@ -84,7 +84,7 @@ function home() {
     mine.forEach(async ([c, p]) => { const b = $(`[data-c="${c}"]`); try { const n = await call("info", { code: c }), ms = n.revealAt - Date.now(), l = b.lastChild; p.reveal = n.revealAt; l.textContent = ms > 0 ? w.inHours(Math.ceil(ms / 36e5)) : w.ready; l.classList.toggle("hot", ms <= 0); } catch (e) { if (e.code !== "no_party") return; delete S.parties[c]; b.parentNode.remove(); } store.set(S); }); }; $("#shut").onclick = () => $(".sheet").close(); $(".sheet").onclick = (e) => e.target === $(".sheet") && $(".sheet").close();
   // The front page is a tiny party: three photos you can't see, then it's noon.
   const root = $(".night"), cv = $("canvas"), snap = $(".snap"), pile = $(".pile"), proof = $(".proof"), clock = $(".clock"), h1 = $("h1 span"), calm = matchMedia("(prefers-reduced-motion:reduce)").matches, fl = $(".flash"), shots = []; let act = 0, wait = false; snap.disabled = true;
-  (look === 1 ? import("./toon.js?v=1798178129") : import("./room.js?v=1798178129")).then(async (m) => { await m.load?.(lang); if ($("canvas") !== cv) return; stage = m.mount(cv, { still: calm, lang, below: () => h1.getBoundingClientRect().bottom - cv.getBoundingClientRect().top, above: () => snap.getBoundingClientRect().top - cv.getBoundingClientRect().top, words: lang === "es" ? ["PERDÓN", "MÁ"] : ["SORRY", "MOM"] }); root.classList.add("on"); snap.disabled = false; }).catch((e) => { console.warn(e); $(".deckline").hidden = true; });
+  (look === 1 ? import("./toon.js?v=1798178393") : import("./room.js?v=1798178393")).then(async (m) => { await m.load?.(lang); if ($("canvas") !== cv) return; stage = m.mount(cv, { still: calm, lang, below: () => h1.getBoundingClientRect().bottom - cv.getBoundingClientRect().top, above: () => snap.getBoundingClientRect().top - cv.getBoundingClientRect().top, words: lang === "es" ? ["PERDÓN", "MÁ"] : ["SORRY", "MOM"] }); root.classList.add("on"); snap.disabled = false; }).catch((e) => { console.warn(e); $(".deckline").hidden = true; });
   const flash = () => fl.animate([{ opacity: 0.95 }, { opacity: 0 }], { duration: calm ? 1 : 420, easing: "ease-out" });
   const say = (i, t) => { clock.firstChild.textContent = w.clocks[i]; clock.lastChild.textContent = t; };
   const card = (src, i) => `<figure style="--i:${i}"><img src="${src}" alt=""><figcaption class="stamp">${w.clocks[i]}</figcaption></figure>`;
