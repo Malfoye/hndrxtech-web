@@ -1,4 +1,4 @@
-import { W } from "./words.js?v=1798167208"; import { API, API_KEY } from "./config.js?v=1798167208"; import qrcode from "./qrcode.js?v=1798167208"; import * as Q from "./queue.js?v=1798167208"; import { makePlayer } from "./movie.js?v=1798167208"; import { wildest } from "./wild.js?v=1798167208"; import { makeCamera } from "./camera.js?v=1798167208";
+import { W } from "./words.js?v=1798167938"; import { API, API_KEY } from "./config.js?v=1798167938"; import qrcode from "./qrcode.js?v=1798167938"; import * as Q from "./queue.js?v=1798167938"; import { makePlayer } from "./movie.js?v=1798167938"; import { wildest } from "./wild.js?v=1798167938"; import { makeCamera } from "./camera.js?v=1798167938";
 const app = document.getElementById("app"), MAX = 10000, TAP = 260;
 const store = { get() { try { return JSON.parse(localStorage.ln) || {}; } catch { return mem; } }, set(x) { mem = x; try { localStorage.ln = JSON.stringify(x); } catch {} } }; let mem = {};
 let S = { device: crypto.randomUUID(), parties: {}, ...store.get() }; store.set(S);
@@ -49,7 +49,7 @@ function home() {
   }
   // The front page is a tiny party: three photos you can't see, then it's noon.
   const root = $(".night"), cv = $("canvas"), snap = $(".snap"), pile = $(".pile"), proof = $(".proof"), clock = $(".clock"), h1 = $("h1"), calm = matchMedia("(prefers-reduced-motion:reduce)").matches, fl = $(".flash"), shots = []; let act = 0, wait = false; snap.disabled = true;
-  import("./party.js?v=1798167208").then((m) => { if ($("canvas") !== cv) return; stage = m.mount(cv, { still: calm }); root.classList.add("on"); snap.disabled = false; }).catch((e) => { console.warn(e); $(".deckline").hidden = true; });
+  import("./party.js?v=1798167938").then((m) => { if ($("canvas") !== cv) return; stage = m.mount(cv, { still: calm }); root.classList.add("on"); snap.disabled = false; }).catch((e) => { console.warn(e); $(".deckline").hidden = true; });
   const flash = () => fl.animate([{ opacity: 0.95 }, { opacity: 0 }], { duration: calm ? 1 : 420, easing: "ease-out" });
   const say = (i, t) => { clock.firstChild.textContent = w.clocks[i]; clock.lastChild.textContent = t; };
   const card = (src, i) => `<figure style="--i:${i}"><img src="${src}" alt=""><figcaption class="stamp">${w.clocks[i]}</figcaption></figure>`;
@@ -200,11 +200,12 @@ async function morning(p) {
 }
 async function watch(p) {
   const m = await call("movie", auth(p.code)); if (!m.clips.length) return morning(p);
-  show(`<div class="stage"><canvas></canvas><button class="btn" id="play" style="position:absolute;width:auto;min-width:220px" disabled>${w.loading(0, m.clips.length)}</button><div class="ctl"><button class="pill" id="done">${w.done}</button><button class="pill" id="take" hidden>${w.take}</button><button class="pill" id="save" hidden></button></div></div>`);
+  show(`<div class="stage"><canvas></canvas><button class="btn" id="play" style="position:absolute;width:auto;min-width:220px" disabled>${w.loading(0, m.clips.length)}</button><div class="ctl"><button class="pill" id="done">${w.done}</button><button class="pill" id="flag" hidden>${w.flag}</button><button class="pill" id="take" hidden>${w.take}</button><button class="pill" id="save" hidden></button></div></div>`);
   const b = $("#play"), save = $("#save"), take = $("#take"), cv = $("canvas"); let now = null, asking = false; $("#done").onclick = () => morning(p).catch(oops);
   m.lang = lang; const pl = await makePlayer(cv, m, w, (a, n) => (b.textContent = w.loading(a, n))); if ($("canvas") !== cv) return pl.close(); player = pl; window.__player = pl;
   b.disabled = false; b.textContent = w.play; b.onclick = () => { b.hidden = true; save.hidden = true; asking = false; pl.play(); };
-  pl.onClip = (c) => { now = c; take.hidden = !c; take.textContent = w.take; }; pl.onEnd = () => { b.hidden = false; b.textContent = w.again; take.hidden = true; if (!pl.file) { save.hidden = false; save.disabled = true; save.textContent = w.preparing; } };
+  const flag = $("#flag"); flag.onclick = () => { if (now) location.href = `mailto:info@hndrxtech.com?subject=${encodeURIComponent(`${w.flag}: ${p.code}`)}&body=${encodeURIComponent(w.flagMsg(p.code, now.id))}`; };
+  pl.onClip = (c) => { now = c; take.hidden = flag.hidden = !c; take.textContent = w.take; }; pl.onEnd = () => { b.hidden = false; b.textContent = w.again; take.hidden = flag.hidden = true; if (!pl.file) { save.hidden = false; save.disabled = true; save.textContent = w.preparing; } };
   pl.onFile = () => { save.hidden = false; save.disabled = false; save.textContent = w.save; };
   cv.onclick = () => { if (asking) { asking = false; take.textContent = w.take; pl.resume(); } };
   take.onclick = async () => { if (!now) return; if (!asking) { asking = true; await pl.pause(); take.textContent = w.takeSure; return; } busy(take, async () => { await call("remove", { ...auth(p.code), clipId: now.id }); await watch(p); }); };
