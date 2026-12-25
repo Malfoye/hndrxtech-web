@@ -1,5 +1,5 @@
 // Cuentas y ranking. null los apaga. google:false deja solo correo y contraseña.
-const ACC=null;
+const ACC={google:true};
 /* ===== Todo lo que se edita está aquí ===== */
 // Redes: pon el link y aparece solo al final de la página
 const SOCIAL={Instagram:'',TikTok:'',YouTube:''};
