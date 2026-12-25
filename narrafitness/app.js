@@ -40,7 +40,7 @@ const put=id=>{where=id;if(guy)guy.place($(id));$('tag').hidden=true};
 const demo=k=>{if(!guy)return;const e=EX[k];guy.shape();guy.light(e[4],e[5]);guy.move(k);guy.face(YAW[SIDE[k]??0]);guy.play(still?0:1);plays()};
 const plays=()=>{for(const b of[$('splay'),$('gplay')]){const on=guy&&guy.playing();b.innerHTML=ic(on?'pause':'play');b.setAttribute('aria-label',on?'Pausar movimiento':'Ver movimiento');b.hidden=!guy}};
 $('splay').onclick=$('gplay').onclick=()=>{guy.play(guy.playing()?0:1);plays()};
-const noGL=(el,k)=>{if(!guy)el.style.background=`#ffb51f url(img/${k}.webp) center/contain no-repeat`};
+const noGL=(el,k)=>{if(!guy)el.style.background=`#3f485e url(img/${k}.webp) center/contain no-repeat`};
 
 const FR=-.35,BK=Math.PI-.4;
 const forMu=m=>{const p=MU[m][1],main=Object.keys(EX).filter(k=>p.includes(EX[k][4][0])),also=Object.keys(EX).filter(k=>!main.includes(k)&&EX[k][4].some(x=>p.includes(x)));return[...main,...also]};
