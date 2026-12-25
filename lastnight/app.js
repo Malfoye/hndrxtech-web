@@ -1,4 +1,4 @@
-import { W } from "./words.js?v=1798171222"; import { API, API_KEY } from "./config.js?v=1798171222"; import qrcode from "./qrcode.js?v=1798171222"; import * as Q from "./queue.js?v=1798171222"; import { makePlayer } from "./movie.js?v=1798171222"; import { wildest } from "./wild.js?v=1798171222"; import { makeCamera } from "./camera.js?v=1798171222"; import { makeJam } from "./jam.js?v=1798171222";
+import { W } from "./words.js?v=1798171881"; import { API, API_KEY } from "./config.js?v=1798171881"; import qrcode from "./qrcode.js?v=1798171881"; import * as Q from "./queue.js?v=1798171881"; import { makePlayer } from "./movie.js?v=1798171881"; import { wildest } from "./wild.js?v=1798171881"; import { makeCamera } from "./camera.js?v=1798171881"; import { makeJam } from "./jam.js?v=1798171881";
 const app = document.getElementById("app"), MAX = 10000, TAP = 260;
 const store = { get() { try { return JSON.parse(localStorage.ln) || {}; } catch { return mem; } }, set(x) { mem = x; try { localStorage.ln = JSON.stringify(x); } catch {} } }; let mem = {};
 let S = { device: crypto.randomUUID(), parties: {}, ...store.get() }; store.set(S);
@@ -39,7 +39,7 @@ const face = (me, size = 40) => `<span class="face" style="--s:${size}px">${me?.
 function enter() {
   show(`<section class="night enter"><canvas aria-hidden="true"></canvas><div class="over">${bar(`<button class="lang">${w.other}</button>`)}<h1>${w.hero}</h1><p class="terms">${w.terms} <a href="privacy.html#${lang}">${w.rules}</a></p></div></section>`);
   $(".lang").onclick = () => { setLang((S.pick = lang === "en" ? "es" : "en")); store.set(S); enter(); }; const cv = $("canvas"); $(".night").classList.add("on");
-  import("./party.js?v=1798171222").then((m) => { if ($("canvas") !== cv) return; stage = m.mount(cv, {}); let a = 0; timers.push(setInterval(() => stage?.act((a = (a + 1) % 3)), 3600)); }).catch(console.warn);
+  import("./party.js?v=1798171881").then((m) => { if ($("canvas") !== cv) return; stage = m.mount(cv, {}); let a = 0; timers.push(setInterval(() => stage?.act((a = (a + 1) % 3)), 3600)); }).catch(console.warn);
   hears.signin = async (x) => { tellApp({ t: "auth", show: false }); try { const r = await call("signin", x); S.session = r.session; S.me = r.me; S.hint = x.name || ""; store.set(S); route(); } catch (e) { oops(e); tellApp({ t: "auth", show: true, lang }); } };
   tellApp({ t: "auth", show: true, lang });
 }
@@ -82,7 +82,7 @@ function home() {
     mine.forEach(async ([c, p]) => { const b = $(`[data-c="${c}"]`); try { const n = await call("info", { code: c }), ms = n.revealAt - Date.now(), l = b.lastChild; p.reveal = n.revealAt; l.textContent = ms > 0 ? w.inHours(Math.ceil(ms / 36e5)) : w.ready; l.classList.toggle("hot", ms <= 0); } catch (e) { if (e.code !== "no_party") return; delete S.parties[c]; b.parentNode.remove(); } store.set(S); }); }; $("#shut").onclick = () => $(".sheet").close(); $(".sheet").onclick = (e) => e.target === $(".sheet") && $(".sheet").close();
   // The front page is a tiny party: three photos you can't see, then it's noon.
   const root = $(".night"), cv = $("canvas"), snap = $(".snap"), pile = $(".pile"), proof = $(".proof"), clock = $(".clock"), h1 = $("h1"), calm = matchMedia("(prefers-reduced-motion:reduce)").matches, fl = $(".flash"), shots = []; let act = 0, wait = false; snap.disabled = true;
-  (look === 1 ? import("./room.js?v=1798171222") : import("./party.js?v=1798171222")).then((m) => { if ($("canvas") !== cv) return; stage = m.mount(cv, { still: calm, words: lang === "es" ? ["PERDÓN", "MÁ"] : ["SORRY", "MOM"] }); root.classList.add("on"); snap.disabled = false; }).catch((e) => { console.warn(e); $(".deckline").hidden = true; });
+  (look === 1 ? import("./room.js?v=1798171881") : import("./party.js?v=1798171881")).then((m) => { if ($("canvas") !== cv) return; stage = m.mount(cv, { still: calm, words: lang === "es" ? ["PERDÓN", "MÁ"] : ["SORRY", "MOM"] }); root.classList.add("on"); snap.disabled = false; }).catch((e) => { console.warn(e); $(".deckline").hidden = true; });
   const flash = () => fl.animate([{ opacity: 0.95 }, { opacity: 0 }], { duration: calm ? 1 : 420, easing: "ease-out" });
   const say = (i, t) => { clock.firstChild.textContent = w.clocks[i]; clock.lastChild.textContent = t; };
   const card = (src, i) => `<figure style="--i:${i}"><img src="${src}" alt=""><figcaption class="stamp">${w.clocks[i]}</figcaption></figure>`;
@@ -146,7 +146,7 @@ async function party(p) {
   const unsent = () => waiting.filter((x) => !mine().some((m) => m.id === x.id)), left = () => p.shots - mine().length - unsent().length;
   // ---- the party screen
   const ask = () => { const others = (p.cast || []).filter((x) => x.id !== p.me.id), box = $(".ask"), q = w.asks.findIndex((_, i) => p.votes?.[i] == null && !skip.has(i));
-    const html = others.length < 2 ? `<small>${w.likely}</small><h2>${w.asks[2]}</h2><p>${w.voteWait}</p>` : q < 0 ? `<p>${w.voted}</p>` : `<small>${w.likely}</small><h2>${w.asks[q]}</h2><div class="names">${others.map((x) => `<button data-v="${x.id}">${esc(x.name)}</button>`).join("")}</div><p class="why">${w.voteWhy}</p>`;
+    const html = others.length < 2 ? `<small>${w.askTop}</small><h2>${w.asks[2]}${w.askEnd}</h2><p>${w.voteWait}</p>` : q < 0 ? `<p>${w.voted}</p>` : `<small>${w.askTop}</small><h2>${w.asks[q]}${w.askEnd}</h2><div class="names">${others.map((x) => `<button data-v="${x.id}">${esc(x.name)}</button>`).join("")}</div><p class="why">${w.voteWhy}</p>`;
     if (box.dataset.h === html) return; box.dataset.h = html; box.innerHTML = html;
     box.querySelectorAll("[data-v]").forEach((b) => (b.onclick = () => busy(b, async () => { await call("vote", { ...auth(code), q, target: b.dataset.v }); p.votes = { ...p.votes, [q]: b.dataset.v }; buzz(15); ask(); if (!calm) box.animate([{ transform: "rotate(-2deg) scale(.96)" }, { transform: "none" }], { duration: 260, easing: "ease-out" }); }))); };
   const line = (x) => w.did(x.me ? w.you : x.by, x);
@@ -156,7 +156,15 @@ async function party(p) {
     $(".shots").innerHTML = rows.map((r) => `<li><span><b>${time.format(r.at)}</b> <small>${r.gone ? w.gone : r.wait || waiting.some((x) => x.id === r.id) ? w.sending : w.saved}</small>${r.dare != null ? `<br><small>${esc(w.dares[r.dare] || "")}</small>` : ""}</span></li>`).join("") || `<li><small>${w.mineNone}</small></li>`;
     $(".cast").innerHTML = (p.cast || []).map((x) => `<li>${x.pic ? `<img class="mini" src="${AVATAR}${x.id}" alt="" onerror="this.remove()">` : ""}${esc(x.name)} <b>${x.n}</b></li>`).join("");
     $(".feed").innerHTML = (p.feed || []).map((x) => `<li${x.dare != null || x.wild ? ' class="hot"' : ""}><span>${esc(line(x))}${x.dare != null ? `<small>${esc(w.dares[x.dare] || "")}</small>` : ""}</span><time>${time.format(x.at)}</time></li>`).join("") || `<li>${w.quiet}</li>`;
-    ask(); drawDare();
+    ask(); drawDare(); finish();
+  };
+  // Out of shots: the camera goes off and this screen takes its place.
+  const finish = () => {
+    if (rec) return; const out = left() <= 0, at = $(".fin"); $("[data-cam]").hidden = out; $(".room .row").classList.toggle("one", out);
+    if (!out) { if (at) { at.remove(); if (where === 1) wake(); } return; }
+    if (!at) { $(".gate")?.remove(); eye.close(); pane.insertAdjacentHTML("beforeend", `<div class="gate fin"><div class="page">${bar()}<h1>${w.finTop(p.shots)}</h1><p class="lede">${w.finWhy}</p><p class="big cd3"></p><p class="lede" id="sending" role="status"></p><button class="btn" id="toroom">${w.finGo}</button><button class="btn alt" id="more">${w.invite}</button></div></div>`);
+      $("#toroom").onclick = () => to(0); $("#more").onclick = () => sheet.showModal(); tick(); if (!calm) $(".fin").animate([{ opacity: 0 }, { opacity: 1 }], 350); }
+    const n = unsent().length; $("#sending").textContent = n ? w.finSend(n) : "";
   };
   const drawDare = () => { const b = $(".do"); b.firstChild.textContent = onDare ? w.dareOn : w.dare; b.lastChild.textContent = w.dares[dare]; b.classList.toggle("on", onDare); b.setAttribute("aria-pressed", onDare); };
   $(".do").onclick = () => { onDare = !onDare; drawDare(); }; $(".other").onclick = () => { dare = (dare + 1 + Math.floor(Math.random() * (w.dares.length - 1))) % w.dares.length; onDare = false; drawDare(); };
@@ -165,7 +173,7 @@ async function party(p) {
   // Ask the server often while someone is looking at the party, rarely otherwise, never with the phone put away.
   const poll = () => { if (!document.hidden && Date.now() - last > (where === 0 ? 12e3 : 4e4)) sync(); }; deck.onscroll = () => { const n = Math.round(deck.scrollLeft / deck.clientWidth); if (n !== where) { where = n; if (n === 0) poll(); } };
   const flush = () => Q.flush(call, sync).catch(() => {});
-  const tick = () => { const ms = p.revealAt - Date.now() - skew; if (ms <= 0) return route(); const h = Math.floor(ms / 36e5), z = (n) => String(n).padStart(2, 0), s = `${h}:${z(Math.floor(ms / 6e4) % 60)}:${z(Math.floor(ms / 1e3) % 60)}`; $(".cd").textContent = `${s} ${w.until}`; $(".cd2").textContent = s; };
+  const tick = () => { const ms = p.revealAt - Date.now() - skew; if (ms <= 0) return route(); const h = Math.floor(ms / 36e5), z = (n) => String(n).padStart(2, 0), s = `${h}:${z(Math.floor(ms / 6e4) % 60)}:${z(Math.floor(ms / 1e3) % 60)}`; $(".cd").textContent = `${s} ${w.until}`; $(".cd2").textContent = s; const c3 = $(".cd3"); if (c3) c3.textContent = s; };
   // ---- the camera
   const wake = async () => { try { if (!eye.on) await eye.open(); $(".gate")?.remove(); lamp(); return true; } catch (x) { console.warn(x); const y = $("#why"); if (y) y.textContent = w.camNo; else toast(w.camNo); return false; } };
   $("#open").onclick = (e) => busy(e.currentTarget, wake); $("[data-cam]").onclick = (e) => busy(e.currentTarget, async () => { to(1); await wake(); });
@@ -180,7 +188,7 @@ async function party(p) {
   view.onpointermove = (e) => { if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, e); if (pts.size === 2) { const [a, b] = [...pts.values()]; eye.setZoom((base * Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY)) / gap); zoomed(); } };
   view.onpointerup = (e) => { pts.delete(e.pointerId); if (pinched || Math.hypot(e.clientX - tapX, e.clientY - tapY) > 24) return; const n = performance.now(); if (n - tapAt < 320) { tapAt = 0; flip(); } else tapAt = n; }; view.onpointercancel = (e) => pts.delete(e.pointerId);
   view.onwheel = (e) => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { e.preventDefault(); eye.setZoom(eye.zoom * Math.exp(-e.deltaY / 400)); zoomed(); } };
-  const keep = async (x) => { const d = onDare ? dare : null; await Q.put({ id: crypto.randomUUID(), code, guestKey: S.parties[code].key, dare: d, ...x }); if (onDare) $(".other").click(); waiting = (await Q.all()).filter((y) => y.code === code); $(".hint").textContent = w.tips[tip++ % w.tips.length]; paint(); toast(left() > 0 ? w.locked : w.none); flush(); };
+  const keep = async (x) => { const d = onDare ? dare : null; await Q.put({ id: crypto.randomUUID(), code, guestKey: S.parties[code].key, dare: d, ...x }); if (onDare) $(".other").click(); waiting = (await Q.all()).filter((y) => y.code === code); $(".hint").textContent = w.tips[tip++ % w.tips.length]; paint(); if (left() > 0) toast(w.locked); flush(); };
   const sh = $(".shutter"), ring = $(".ring"), foot = $(".camfoot"), wait = (ms) => new Promise((ok) => setTimeout(ok, ms)); let release = null;
   // Recording starts the instant you press. Let go quickly and it becomes a photo instead.
   const press = async () => {
@@ -208,7 +216,7 @@ async function party(p) {
       const { peak, wild } = wildest(loud, dur);
       const blob = new Blob(parts, { type: type.split(";")[0] }); if (!blob.size) throw { code: "x" };
       await keep({ takenAt, mime: blob.type, dur, peak, wild, tiny, bytes: await blob.arrayBuffer() });
-    } catch (e) { oops(e); } finally { rec = locked = false; release = null; clearInterval(meter); ear?.close(); anim?.cancel(); if (view.captureStream) tape?.getVideoTracks().forEach((t) => t.stop()); sh.classList.remove("rec"); foot.classList.remove("rolling", "locked"); sh.style.transform = ""; deck.style.overflowX = ""; glow(false); eye.setZoom(1); zoomed(); }
+    } catch (e) { oops(e); } finally { rec = locked = false; release = null; clearInterval(meter); ear?.close(); anim?.cancel(); if (view.captureStream) tape?.getVideoTracks().forEach((t) => t.stop()); sh.classList.remove("rec"); foot.classList.remove("rolling", "locked"); sh.style.transform = ""; deck.style.overflowX = ""; glow(false); eye.setZoom(1); zoomed(); finish(); }
   };
   // While filming: slide up to zoom, slide left onto the lock to let go of the button.
   let sx = 0, sy = 0, held = false;
