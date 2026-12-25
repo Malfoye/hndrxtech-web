@@ -119,6 +119,10 @@ let L=T[lang];const tr=x=>x&&typeof x==='object'?x[lang]??x.en:x??'';
    Episodio nuevo: agrégalo a "eps". Le llega solo a quien eligió la respuesta que lleva a él ("to").
    "soon:true" la muestra en "Muy pronto" y no necesita episodios. */
 const STORIES=[
+{id:'nobodys-driving',n:{en:'Nobody’s Driving',es:'Nadie va manejando'},cat:'suspense',who:'Nico',cover:'nd-ray.jpg',
+ d:{en:'Ray is driving the school bus down the mountain, and he isn’t feeling well. There’s a crash at the bottom, traffic is stopped, and you’re in the front seat.',es:'Ray va manejando el camión de la escuela montaña abajo y no se siente bien. Hubo un choque allá abajo, el tráfico está parado y tú vas en el asiento de enfrente.'},
+ eps:[{id:'ray',num:1,msgs:[{en:'Ray doesn’t look so good.',es:'Ray no se ve muy bien.'}],v:'nd-1-ray.mp4',ask:[{en:'Sam. Do something.',es:'Sam. Haz algo.'}],
+  opt:[{t:{en:'A. Pull the brake. Nico has nothing to hold on to',es:'A. Jalar el freno. Nico no tiene de dónde agarrarse'},to:'2A'},{t:{en:'B. Steer into the snow. Nobody can see what’s behind it',es:'B. Girar hacia la nieve. Nadie ve qué hay detrás'},to:'2B'}]}]}
 ];
 const GEN=Object.keys(T.en.g),gn=c=>L.g[c]||c;
 /* ===== Lo que se guarda en este dispositivo ===== */
