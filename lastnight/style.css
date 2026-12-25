@@ -148,3 +148,5 @@ body.am{background:#fff}
 .pic{display:grid;justify-items:center;gap:12px;cursor:pointer}.pic input{position:absolute;opacity:0;width:1px;height:1px}
 .who{text-align:center;margin-top:10px}.who h1{font-size:38px;margin-top:16px}.who p{color:var(--lilac);font-size:18px;margin-top:4px}
 .stats{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);text-align:center;color:var(--lilac);font-size:15px}.stats b{display:block;font-size:30px;letter-spacing:-.03em;color:#fff}
+.vol{align-self:flex-start;margin:12px 0 0 -10px;width:46px;height:46px;display:grid;place-items:center;color:#fff}.vol svg{width:27px}.noon .vol{color:#000}.vol[aria-pressed=true] .cross,.vol[aria-pressed=false] .waves{display:none}
+@media (min-width:900px){.vol{position:absolute;top:26px;left:50%;margin:0}}

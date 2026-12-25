@@ -1,4 +1,4 @@
-import { W } from "./words.js?v=1798169543"; import { API, API_KEY } from "./config.js?v=1798169543"; import qrcode from "./qrcode.js?v=1798169543"; import * as Q from "./queue.js?v=1798169543"; import { makePlayer } from "./movie.js?v=1798169543"; import { wildest } from "./wild.js?v=1798169543"; import { makeCamera } from "./camera.js?v=1798169543";
+import { W } from "./words.js?v=1798170162"; import { API, API_KEY } from "./config.js?v=1798170162"; import qrcode from "./qrcode.js?v=1798170162"; import * as Q from "./queue.js?v=1798170162"; import { makePlayer } from "./movie.js?v=1798170162"; import { wildest } from "./wild.js?v=1798170162"; import { makeCamera } from "./camera.js?v=1798170162"; import { makeJam } from "./jam.js?v=1798170162";
 const app = document.getElementById("app"), MAX = 10000, TAP = 260;
 const store = { get() { try { return JSON.parse(localStorage.ln) || {}; } catch { return mem; } }, set(x) { mem = x; try { localStorage.ln = JSON.stringify(x); } catch {} } }; let mem = {};
 let S = { device: crypto.randomUUID(), parties: {}, ...store.get() }; store.set(S);
@@ -20,7 +20,7 @@ const AVATAR = API.replace(/api$/, "") + "avatar/";
 const oops = (e) => { if (e?.code === "signed_out" && S.session) { delete S.session; delete S.me; store.set(S); route(); } if (!e?.code) console.error(e); toast(w.err[e?.code] || w.err.x); };
 const link = (c) => `${location.origin}${location.pathname}?p=${c}`;
 const auth = (c) => ({ code: c, guestKey: S.parties[c]?.key });
-const show = (html, am) => { timers.forEach(clearInterval); timers = []; cam?.close(); cam = null; player?.close(); player = null; stage?.dispose(); stage = null; document.body.classList.toggle("am", !!am); app.innerHTML = html; scrollTo(0, 0); };
+const show = (html, am) => { timers.forEach(clearInterval); timers = []; cam?.close(); cam = null; player?.close(); player = null; stage?.dispose(); stage = null; jam?.close(); jam = null; document.body.classList.toggle("am", !!am); app.innerHTML = html; scrollTo(0, 0); };
 const bar = (right = "") => `<div class="top"><span class="brand">${w.brand}</span>${right}</div>`;
 const busy = async (b, f) => { b.disabled = true; try { await f(); } catch (e) { oops(e); } finally { b.disabled = false; } };
 const fromUrl = () => new URLSearchParams(location.search).get("p")?.toUpperCase(); let at = fromUrl();
@@ -30,13 +30,14 @@ const inApp = !!window.ReactNativeWebView, tellApp = (m) => { if (inApp) window.
 const hears = {}; window.fromApp = (m) => { if (m.signin) hears.signin?.(m.signin); else hears.save?.(m); };
 const share = async (text) => { if (tellApp({ t: "share", text })) return; if (navigator.share) try { return await navigator.share({ text }); } catch (e) { if (e.name === "AbortError") return; } try { await navigator.clipboard.writeText(text); toast(w.copied); } catch { toast(text); } };
 
-let stage;
+let stage, jam;
+const loud = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="waves" d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="cross" d="m16 9.5 5 5M21 9.5l-5 5"/></svg>`;
 const face = (me, size = 40) => `<span class="face" style="--s:${size}px">${me?.photo ? `<img src="${esc(me.photo)}" alt="">` : esc((me?.name || "?")[0].toUpperCase())}</span>`;
 // The app asks who you are first. The phone itself draws the Apple and Google buttons over the empty space at the bottom.
 function enter() {
   show(`<section class="night enter"><canvas aria-hidden="true"></canvas><div class="over">${bar(`<button class="lang">${w.other}</button>`)}<h1>${w.hero}</h1><p class="terms">${w.terms} <a href="privacy.html#${lang}">${w.rules}</a></p></div></section>`);
   $(".lang").onclick = () => { setLang((S.pick = lang === "en" ? "es" : "en")); store.set(S); enter(); }; const cv = $("canvas"); $(".night").classList.add("on");
-  import("./party.js?v=1798169543").then((m) => { if ($("canvas") !== cv) return; stage = m.mount(cv, {}); let a = 0; timers.push(setInterval(() => stage?.act((a = (a + 1) % 3)), 3600)); }).catch(console.warn);
+  import("./party.js?v=1798170162").then((m) => { if ($("canvas") !== cv) return; stage = m.mount(cv, {}); let a = 0; timers.push(setInterval(() => stage?.act((a = (a + 1) % 3)), 3600)); }).catch(console.warn);
   hears.signin = async (x) => { tellApp({ t: "auth", show: false }); try { const r = await call("signin", x); S.session = r.session; S.me = r.me; S.hint = x.name || ""; store.set(S); route(); } catch (e) { oops(e); tellApp({ t: "auth", show: true, lang }); } };
   tellApp({ t: "auth", show: true, lang });
 }
@@ -67,7 +68,7 @@ function home() {
   const mine = Object.entries(S.parties).filter(([, p]) => p.reveal > Date.now() - 7 * 864e5).sort((a, b) => b[1].reveal - a[1].reveal);
   show(`<div class="land"><section class="night"><img class="still" src="img/night.webp" alt=""><canvas aria-hidden="true"></canvas><div class="flash"></div>
   <div class="over">${bar(inApp ? `<button class="lang" id="me" aria-label="${w.prof}">${face(S.me, 42)}</button>` : `<button class="lang">${w.other}</button>`)}<h1>${w.hero}</h1>
-  <div class="proof" hidden></div>
+  <button class="vol" aria-label="${w.music}" aria-pressed="${!S.quiet}" hidden>${loud}</button><div class="proof" hidden></div>
   <div class="deckline"><div class="pile" aria-hidden="true"></div><button class="snap" aria-label="${w.snap}"><span></span></button><p class="clock"><b>${w.clocks[0]}</b><small>${w.snap}</small></p></div>
   <div class="go"><button class="btn" data-new>${w.start}</button><div class="two"><button class="link" id="code">${w.have}</button>${mine.length ? `<button class="link" id="mine">${w.yours} <b>${mine.length}</b></button>` : ""}</div>${inApp ? `<a class="fine" style="text-align:center;padding:6px" href="privacy.html#${lang}">${w.rules}</a>` : ""}</div></div></section>
   <section class="how">${[0, 2, 3].map((k, i) => `<div><b class="stamp">${w.clocks[k]}</b><p>${w.how[i]}</p></div>`).join("")}</section>
@@ -78,16 +79,17 @@ function home() {
   app.querySelectorAll("[data-c]").forEach((b) => (b.onclick = () => go(b.dataset.c))); if ($("#mine")) $("#mine").onclick = () => $(".sheet").showModal(); $("#shut").onclick = () => $(".sheet").close(); $(".sheet").onclick = (e) => e.target === $(".sheet") && $(".sheet").close();
   // The front page is a tiny party: three photos you can't see, then it's noon.
   const root = $(".night"), cv = $("canvas"), snap = $(".snap"), pile = $(".pile"), proof = $(".proof"), clock = $(".clock"), h1 = $("h1"), calm = matchMedia("(prefers-reduced-motion:reduce)").matches, fl = $(".flash"), shots = []; let act = 0, wait = false; snap.disabled = true;
-  import("./party.js?v=1798169543").then((m) => { if ($("canvas") !== cv) return; stage = m.mount(cv, { still: calm }); root.classList.add("on"); snap.disabled = false; }).catch((e) => { console.warn(e); $(".deckline").hidden = true; });
+  import("./party.js?v=1798170162").then((m) => { if ($("canvas") !== cv) return; stage = m.mount(cv, { still: calm }); root.classList.add("on"); snap.disabled = false; }).catch((e) => { console.warn(e); $(".deckline").hidden = true; });
   const flash = () => fl.animate([{ opacity: 0.95 }, { opacity: 0 }], { duration: calm ? 1 : 420, easing: "ease-out" });
   const say = (i, t) => { clock.firstChild.textContent = w.clocks[i]; clock.lastChild.textContent = t; };
   const card = (src, i) => `<figure style="--i:${i}"><img src="${src}" alt=""><figcaption class="stamp">${w.clocks[i]}</figcaption></figure>`;
+  const vol = $(".vol"); vol.onclick = () => { S.quiet = !S.quiet; store.set(S); jam?.quiet(S.quiet); vol.setAttribute("aria-pressed", !S.quiet); };
   snap.onclick = () => {
-    if (wait || !stage) return;
-    if (act === 3) { act = 0; shots.length = 0; stage.act(0); pile.innerHTML = proof.innerHTML = ""; proof.hidden = true; h1.textContent = w.hero; root.classList.remove("noon"); say(0, w.snap); snap.ariaLabel = w.snap; return; }
+    if (wait || !stage) return; if (!jam) try { jam = makeJam(S.quiet); vol.hidden = false; } catch (e) { console.warn(e); }
+    if (act === 3) { act = 0; shots.length = 0; stage.act(0); jam?.act(0); pile.innerHTML = proof.innerHTML = ""; proof.hidden = true; h1.textContent = w.hero; root.classList.remove("noon"); say(0, w.snap); snap.ariaLabel = w.snap; return; }
     shots.push(stage.shoot()); flash(); buzz(15); pile.insertAdjacentHTML("beforeend", `<img src="${shots.at(-1)}" style="--i:${act}" alt="">`);
-    if (act < 2) { stage.act(++act); return say(act, act === 1 ? w.locked : w.snap2); }
-    wait = true; say(2, w.locked); setTimeout(() => { if ($("canvas") !== cv) return; wait = false; act = 3; stage.act(3); flash(); root.classList.add("noon"); h1.textContent = w.this; proof.innerHTML = shots.map(card).join(""); proof.hidden = false; pile.innerHTML = ""; say(3, w.redo); snap.ariaLabel = w.redo; }, 900);
+    if (act < 2) { stage.act(++act); jam?.act(act); return say(act, act === 1 ? w.locked : w.snap2); }
+    wait = true; say(2, w.locked); setTimeout(() => { if ($("canvas") !== cv) return; wait = false; act = 3; stage.act(3); jam?.act(3); flash(); root.classList.add("noon"); h1.textContent = w.this; proof.innerHTML = shots.map(card).join(""); proof.hidden = false; pile.innerHTML = ""; say(3, w.redo); snap.ariaLabel = w.redo; }, 900);
   };
 }
 function create() {
