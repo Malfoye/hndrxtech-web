@@ -1,4 +1,4 @@
-import { W } from "./words.js?v=1798170679"; import { API, API_KEY } from "./config.js?v=1798170679"; import qrcode from "./qrcode.js?v=1798170679"; import * as Q from "./queue.js?v=1798170679"; import { makePlayer } from "./movie.js?v=1798170679"; import { wildest } from "./wild.js?v=1798170679"; import { makeCamera } from "./camera.js?v=1798170679"; import { makeJam } from "./jam.js?v=1798170679";
+import { W } from "./words.js?v=1798171222"; import { API, API_KEY } from "./config.js?v=1798171222"; import qrcode from "./qrcode.js?v=1798171222"; import * as Q from "./queue.js?v=1798171222"; import { makePlayer } from "./movie.js?v=1798171222"; import { wildest } from "./wild.js?v=1798171222"; import { makeCamera } from "./camera.js?v=1798171222"; import { makeJam } from "./jam.js?v=1798171222";
 const app = document.getElementById("app"), MAX = 10000, TAP = 260;
 const store = { get() { try { return JSON.parse(localStorage.ln) || {}; } catch { return mem; } }, set(x) { mem = x; try { localStorage.ln = JSON.stringify(x); } catch {} } }; let mem = {};
 let S = { device: crypto.randomUUID(), parties: {}, ...store.get() }; store.set(S);
@@ -6,8 +6,8 @@ let S = { device: crypto.randomUUID(), parties: {}, ...store.get() }; store.set(
 const phone = () => (navigator.languages?.length ? navigator.languages : [navigator.language || "en"]).map((l) => l.slice(0, 2).toLowerCase()).find((l) => W[l]) || "en";
 const MX = /^America\/(Mexico_City|Cancun|Merida|Monterrey|Matamoros|Chihuahua|Ciudad_Juarez|Ojinaga|Mazatlan|Bahia_Banderas|Hermosillo|Tijuana|Ensenada|Santa_Isabel)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone), COST = MX ? { one: "$99 MXN", plan: "$199 MXN" } : { one: "$4.99", plan: "$9.99" };
 const cash = (s) => s.replace(/\$(4\.99|99)(?![\d.])/g, () => COST.one).replace(/\$(9\.99|199)(?![\d.])/g, () => COST.plan); for (const l in W) { W[l].price = cash(W[l].price); W[l].plans = W[l].plans.map((r) => r.map(cash)); }
-// Two front pages to compare: ?look=1 is the balloon room, ?look=2 the story characters
-const look = +(new URLSearchParams(location.search).get("look") || S.look || 2); if (new URLSearchParams(location.search).has("look")) { S.look = look; store.set(S); }
+// The front page is the balloon room; ?look=2 shows the flat drawings
+const look = +(new URLSearchParams(location.search).get("look") || 1);
 let lang = S.pick || phone(), w = W[lang], timers = [], cam, player;
 const setLang = (l) => { lang = l; w = W[l]; document.documentElement.lang = l; document.title = w.brand; };
 setLang(lang);
@@ -39,7 +39,7 @@ const face = (me, size = 40) => `<span class="face" style="--s:${size}px">${me?.
 function enter() {
   show(`<section class="night enter"><canvas aria-hidden="true"></canvas><div class="over">${bar(`<button class="lang">${w.other}</button>`)}<h1>${w.hero}</h1><p class="terms">${w.terms} <a href="privacy.html#${lang}">${w.rules}</a></p></div></section>`);
   $(".lang").onclick = () => { setLang((S.pick = lang === "en" ? "es" : "en")); store.set(S); enter(); }; const cv = $("canvas"); $(".night").classList.add("on");
-  import("./party.js?v=1798170679").then((m) => { if ($("canvas") !== cv) return; stage = m.mount(cv, {}); let a = 0; timers.push(setInterval(() => stage?.act((a = (a + 1) % 3)), 3600)); }).catch(console.warn);
+  import("./party.js?v=1798171222").then((m) => { if ($("canvas") !== cv) return; stage = m.mount(cv, {}); let a = 0; timers.push(setInterval(() => stage?.act((a = (a + 1) % 3)), 3600)); }).catch(console.warn);
   hears.signin = async (x) => { tellApp({ t: "auth", show: false }); try { const r = await call("signin", x); S.session = r.session; S.me = r.me; S.hint = x.name || ""; store.set(S); route(); } catch (e) { oops(e); tellApp({ t: "auth", show: true, lang }); } };
   tellApp({ t: "auth", show: true, lang });
 }
@@ -82,7 +82,7 @@ function home() {
     mine.forEach(async ([c, p]) => { const b = $(`[data-c="${c}"]`); try { const n = await call("info", { code: c }), ms = n.revealAt - Date.now(), l = b.lastChild; p.reveal = n.revealAt; l.textContent = ms > 0 ? w.inHours(Math.ceil(ms / 36e5)) : w.ready; l.classList.toggle("hot", ms <= 0); } catch (e) { if (e.code !== "no_party") return; delete S.parties[c]; b.parentNode.remove(); } store.set(S); }); }; $("#shut").onclick = () => $(".sheet").close(); $(".sheet").onclick = (e) => e.target === $(".sheet") && $(".sheet").close();
   // The front page is a tiny party: three photos you can't see, then it's noon.
   const root = $(".night"), cv = $("canvas"), snap = $(".snap"), pile = $(".pile"), proof = $(".proof"), clock = $(".clock"), h1 = $("h1"), calm = matchMedia("(prefers-reduced-motion:reduce)").matches, fl = $(".flash"), shots = []; let act = 0, wait = false; snap.disabled = true;
-  (look === 1 ? import("./room.js?v=1798170679") : import("./party.js?v=1798170679")).then((m) => { if ($("canvas") !== cv) return; stage = m.mount(cv, { still: calm, words: lang === "es" ? ["PERDÓN", "MÁ"] : ["SORRY", "MOM"] }); root.classList.add("on"); snap.disabled = false; }).catch((e) => { console.warn(e); $(".deckline").hidden = true; });
+  (look === 1 ? import("./room.js?v=1798171222") : import("./party.js?v=1798171222")).then((m) => { if ($("canvas") !== cv) return; stage = m.mount(cv, { still: calm, words: lang === "es" ? ["PERDÓN", "MÁ"] : ["SORRY", "MOM"] }); root.classList.add("on"); snap.disabled = false; }).catch((e) => { console.warn(e); $(".deckline").hidden = true; });
   const flash = () => fl.animate([{ opacity: 0.95 }, { opacity: 0 }], { duration: calm ? 1 : 420, easing: "ease-out" });
   const say = (i, t) => { clock.firstChild.textContent = w.clocks[i]; clock.lastChild.textContent = t; };
   const card = (src, i) => `<figure style="--i:${i}"><img src="${src}" alt=""><figcaption class="stamp">${w.clocks[i]}</figcaption></figure>`;
