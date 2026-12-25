@@ -1,4 +1,4 @@
-import { W } from "./words.js?v=1798165661"; import { API, API_KEY } from "./config.js?v=1798165661"; import qrcode from "./qrcode.js?v=1798165661"; import * as Q from "./queue.js?v=1798165661"; import { makePlayer } from "./movie.js?v=1798165661"; import { wildest } from "./wild.js?v=1798165661"; import { makeCamera } from "./camera.js?v=1798165661";
+import { W } from "./words.js?v=1798165947"; import { API, API_KEY } from "./config.js?v=1798165947"; import qrcode from "./qrcode.js?v=1798165947"; import * as Q from "./queue.js?v=1798165947"; import { makePlayer } from "./movie.js?v=1798165947"; import { wildest } from "./wild.js?v=1798165947"; import { makeCamera } from "./camera.js?v=1798165947";
 const app = document.getElementById("app"), MAX = 10000, TAP = 260;
 const store = { get() { try { return JSON.parse(localStorage.ln) || {}; } catch { return mem; } }, set(x) { mem = x; try { localStorage.ln = JSON.stringify(x); } catch {} } }; let mem = {};
 let S = { device: crypto.randomUUID(), parties: {}, ...store.get() }; store.set(S);
@@ -41,7 +41,7 @@ function home() {
   app.querySelectorAll("[data-c]").forEach((b) => (b.onclick = () => go(b.dataset.c)));
   // The front page is a tiny party: three photos you can't see, then it's noon.
   const root = $(".night"), cv = $("canvas"), snap = $(".snap"), pile = $(".pile"), proof = $(".proof"), clock = $(".clock"), h1 = $("h1"), calm = matchMedia("(prefers-reduced-motion:reduce)").matches, fl = $(".flash"), shots = []; let act = 0, wait = false; snap.disabled = true;
-  import("./party.js?v=1798165661").then((m) => { if ($("canvas") !== cv) return; stage = m.mount(cv, { still: calm }); root.classList.add("on"); snap.disabled = false; }).catch((e) => { console.warn(e); $(".deckline").hidden = true; });
+  import("./party.js?v=1798165947").then((m) => { if ($("canvas") !== cv) return; stage = m.mount(cv, { still: calm }); root.classList.add("on"); snap.disabled = false; }).catch((e) => { console.warn(e); $(".deckline").hidden = true; });
   const flash = () => fl.animate([{ opacity: 0.95 }, { opacity: 0 }], { duration: calm ? 1 : 420, easing: "ease-out" });
   const say = (i, t) => { clock.firstChild.textContent = w.clocks[i]; clock.lastChild.textContent = t; };
   const card = (src, i) => `<figure style="--i:${i}"><img src="${src}" alt=""><figcaption class="stamp">${w.clocks[i]}</figcaption></figure>`;

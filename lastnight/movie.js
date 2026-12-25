@@ -1,5 +1,5 @@
 // Cuts the clips to a beat, in the browser. The soundtrack is generated here, so there is no music to license.
-import qrcode from "./qrcode.js?v=1798165661";
+import qrcode from "./qrcode.js?v=1798165947";
 const SITE = "hndrxtech.com/lastnight";
 const BPM = 122, BEAT = 60 / BPM, WD = 720, HT = 1280, TITLE = 4, AWARD = 5, CREDITS = 13;
 // Fewer shots means longer looks. Photos stay up briefly. A long clip is trimmed to its wildest moment, and the wildest shots get the most time.
@@ -64,10 +64,12 @@ export async function makePlayer(canvas, m, words, onLoad) {
       const v = vids[i % 2], c = pl.cuts[i], p = (t - c.from) / (c.to - c.from);
       const pic = list[i].img || v, pw = list[i].img ? pic.naturalWidth : v.videoWidth, ph = list[i].img ? pic.naturalHeight : v.videoHeight;
       if (pw && (list[i].img || (v.readyState >= 2 && !v.seeking))) { const k = Math.max(WD / pw, HT / ph) * (1 + (list[i].img ? 0.1 : 0.05) * p), w = pw * k, h = ph * k; g.drawImage(pic, (WD - w) / 2, (HT - h) / 2, w, h); }
-      const gr = g.createLinearGradient(0, HT - 330, 0, HT); gr.addColorStop(0, "#0000"); gr.addColorStop(1, "#000a"); g.fillStyle = gr; g.fillRect(0, HT - 330, WD, 330);
-      // the time is burned in like an old film camera did it
-      g.textAlign = "right"; g.font = "50px Stamp"; g.shadowColor = "#ff5a00"; g.shadowBlur = 16; g.fillStyle = "#ffb03a"; g.fillText(clock.format(list[i].at).toUpperCase().replace(/[^0-9:APM]+/g, " ").replace(/P M|A M/, (x) => x[0] + "M").trim().replace(" ", "   "), WD - 48, HT - 70); g.shadowBlur = 0; g.textAlign = "left"; g.font = "700 38px Instrument"; g.fillStyle = "#fff"; g.fillText(list[i].by, 48, HT - 72);
-      const dare = list[i].dare != null && words.dares[list[i].dare]; if (dare) { g.font = "700 38px Instrument"; const L = wrap(dare, WD - 170); g.fillStyle = "#fff"; g.fillRect(0, 96, Math.max(...L.map((l) => g.measureText(l).width)) + 92, L.length * 48 + 34); g.fillStyle = "#000"; L.forEach((l, k) => g.fillText(l, 44, 150 + k * 48)); }
+      const gr = g.createLinearGradient(0, 0, 0, 340); gr.addColorStop(0, "#000b"); gr.addColorStop(1, "#0000"); g.fillStyle = gr; g.fillRect(0, 0, WD, 340);
+      // Top center, clear of the buttons: the time burned in like an old film camera did it, then who filmed it
+      g.textAlign = "center"; g.font = "58px Stamp"; g.shadowColor = "#ff5a00"; g.shadowBlur = 18; g.fillStyle = "#ffb03a"; g.fillText(clock.format(list[i].at).toUpperCase().replace(/[^0-9:APM]+/g, " ").replace(/P M|A M/, (x) => x[0] + "M").trim().replace(" ", "   "), WD / 2, 118);
+      g.shadowColor = "#000a"; g.shadowBlur = 10; g.font = "700 44px Instrument"; g.fillStyle = "#fff"; g.fillText(list[i].by, WD / 2, 184); g.shadowBlur = 0;
+      const dare = list[i].dare != null && words.dares[list[i].dare]; if (dare) { g.font = "700 32px Instrument"; const L = wrap(dare, WD - 200), bw = Math.max(...L.map((l) => g.measureText(l).width)) + 56, bh = L.length * 40 + 30; g.fillStyle = "#fff"; g.beginPath(); g.roundRect ? g.roundRect((WD - bw) / 2, 216, bw, bh, 26) : g.rect((WD - bw) / 2, 216, bw, bh); g.fill(); g.fillStyle = "#000"; L.forEach((l, k) => g.fillText(l, WD / 2, 256 + k * 40)); }
+      g.textAlign = "left";
       const fl = t - c.from; if (fl < 0.09) { g.fillStyle = `rgba(255,244,228,${0.75 * (1 - fl / 0.09)})`; g.fillRect(0, 0, WD, HT); }
     } else if (t < pl.credits) { // who won each vote
       const len = AWARD * BEAT, k = Math.min(prizes.length - 1, Math.floor((t - pl.prizes) / len)), a = prizes[k], p = t - pl.prizes - k * len; g.fillStyle = "#fff"; g.fillRect(0, 0, WD, HT); g.textAlign = "left"; g.fillStyle = "#000"; g.fillStyle = "#6b6b70"; g.font = "600 40px Instrument"; g.fillText(words.likely, 55, 400);
