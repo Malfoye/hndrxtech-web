@@ -1,6 +1,6 @@
 export const W = {
 en:{brand:"Last Night",hero:"What did we do last night?",lede:"Everyone at the party gets 10 shots. Nobody sees anything until noon tomorrow. Then you all get the movie.",
-start:"Throw a party",have:"I have a code",other:"Español",back:"Back",
+start:"Throw a party",snap:"Take a photo. You won't see it until noon.",snap2:"Keep going. It gets worse.",clocks:["11:48 PM","1:36 AM","4:12 AM","12:00 PM"],this:"This. This is what we did.",redo:"Do it again",how:["One person throws the party. Everyone else scans the code and they're in. No download, no account.","Ten shots each. Tap for a photo, hold for a video. Nobody can look back at any of it, not even you.","The same movie opens for everyone. It finds the wildest parts and tells you who filmed them."],have:"I have a code",other:"Español",back:"Back",
 ptitle:"Party name",ptitleEx:"New Year's at Jake's",yname:"Your name",date:"Night of the party",adult:"I'm 18 or older, and I'll only film people who are okay with it.",
 price:"Free for up to 5 people. Bigger parties: your first one is free, then one person pays $9.99 and the movie unlocks for everyone.",make:"Create the party",
 code:"Party code",join:"Join the party",joinTo:h=>`${h} invited you`,open:"Open the camera",
@@ -17,7 +17,7 @@ tell:"Tell the group",tellMsg:(t,u)=>`The movie from ${t} is ready 👀 ${u}`,no
 loading:(a,b)=>`Loading ${a} of ${b}`,play:"Play",again:"Watch again",take:"Take this out",takeSure:"Remove it for everyone?",save:"Save movie",preparing:"Watch to the end to save it",done:"Done",credits:"Starring",theend:"See you next time",
 err:{no_party:"We can't find that party. Check the code.",over:"This party is already over.",full:"This party is full.",missing:"Fill in both names first.",adult:"You need to be 18 or older.",bad_time:"Pick a night from today on.",no_shots:"You're out of shots.",net:"No connection. Try again in a moment.",server:"Something broke on our side. Try again.",x:"That didn't work. Try again."}},
 es:{brand:"Anoche",hero:"¿Qué hicimos anoche?",lede:"Cada quien tiene 10 tomas en la fiesta. Nadie ve nada hasta mañana a mediodía. Ahí les llega la película a todos.",
-start:"Armar una fiesta",have:"Tengo un código",other:"English",back:"Atrás",
+start:"Armar una fiesta",snap:"Toma una foto. No la verás hasta mediodía.",snap2:"Síguele. Se pone peor.",clocks:["11:48 pm","1:36 am","4:12 am","12:00 pm"],this:"Esto. Esto hicimos.",redo:"Otra vez",how:["Una persona arma la fiesta. Los demás escanean el código y ya están dentro. Sin descargar nada, sin cuenta.","Diez tomas cada quien. Toca para una foto, mantén para un video. Nadie puede ver nada después, ni tú.","La misma película se abre para todos. Encuentra las partes más locas y te dice quién las grabó."],have:"Tengo un código",other:"English",back:"Atrás",
 ptitle:"Nombre de la fiesta",ptitleEx:"Año Nuevo en casa de Beto",yname:"Tu nombre",date:"Noche de la fiesta",adult:"Tengo 18 años o más y solo voy a grabar a quien esté de acuerdo.",
 price:"Gratis hasta 5 personas. Si son más, la primera fiesta es gratis; después una persona paga $199 y la película se abre para todos.",make:"Crear la fiesta",
 code:"Código de la fiesta",join:"Entrar a la fiesta",joinTo:h=>`Te invitó ${h}`,open:"Abrir la cámara",

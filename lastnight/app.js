@@ -15,21 +15,38 @@ let tt; const toast = (m) => { const t = document.getElementById("toast"); t.tex
 const oops = (e) => { if (!e?.code) console.error(e); toast(w.err[e?.code] || w.err.x); };
 const link = (c) => `${location.origin}${location.pathname}?p=${c}`;
 const auth = (c) => ({ code: c, guestKey: S.parties[c]?.key });
-const show = (html, am) => { timers.forEach(clearInterval); timers = []; stream?.getTracks().forEach((t) => t.stop()); stream = null; player?.close(); player = null; document.body.classList.toggle("am", !!am); app.innerHTML = html; scrollTo(0, 0); };
+const show = (html, am) => { timers.forEach(clearInterval); timers = []; stream?.getTracks().forEach((t) => t.stop()); stream = null; player?.close(); player = null; stage?.dispose(); stage = null; document.body.classList.toggle("am", !!am); app.innerHTML = html; scrollTo(0, 0); };
 const bar = (right = "") => `<div class="top"><span class="brand"><img src="icon.svg" alt="">${w.brand}</span>${right}</div>`;
 const busy = async (b, f) => { b.disabled = true; try { await f(); } catch (e) { oops(e); } finally { b.disabled = false; } };
 const fromUrl = () => new URLSearchParams(location.search).get("p")?.toUpperCase(); let at = fromUrl();
 const go = (c) => { at = c; try { history.pushState(null, "", c ? `?p=${c}` : location.pathname); } catch {} route(); };
 const share = async (text) => { if (navigator.share) try { return await navigator.share({ text }); } catch (e) { if (e.name === "AbortError") return; } try { await navigator.clipboard.writeText(text); toast(w.copied); } catch { toast(text); } };
 
-const coneArt = `<svg class="cone" viewBox="0 0 260 230" aria-hidden="true"><path d="M112 14h36l54 172H58z" fill="#ff6b35"/><path d="M96 66h68l16 50H80z" fill="#fff4e4"/><rect x="26" y="184" width="208" height="30" rx="10" fill="#ff6b35"/><path d="M84 134h40v8a20 20 0 0 1-40 0zM136 134h40v8a20 20 0 0 1-40 0z" fill="#120c26"/><path d="M78 134h104" stroke="#120c26" stroke-width="7" stroke-linecap="round"/><path d="M118 172q12 7 24 0" fill="none" stroke="#120c26" stroke-width="5" stroke-linecap="round"/></svg>`;
+let stage;
 function home() {
-  const mine = Object.entries(S.parties).sort((a, b) => b[1].reveal - a[1].reveal).slice(0, 3);
-  show(`<div class="page">${bar(`<button class="lang">${w.other}</button>`)}${coneArt}<h1 class="hero" style="margin-top:0">${w.hero}</h1><p class="lede">${w.lede}</p>
-  ${mine.map(([c, p]) => `<button class="btn alt" data-c="${esc(c)}">${esc(p.title)}</button>`).join("")}
-  <button class="btn" id="new">${w.start}</button><button class="link" id="code">${w.have}</button><a class="fine" style="text-align:center;padding:8px" href="privacy.html#${lang}">${w.rules}</a></div>`);
-  $(".lang").onclick = () => { setLang(lang === "en" ? "es" : "en"); home(); }; $("#new").onclick = create; $("#code").onclick = askCode;
+  const mine = Object.entries(S.parties).sort((a, b) => b[1].reveal - a[1].reveal).slice(0, 2);
+  show(`<div class="land"><section class="night"><img class="still" src="img/night.webp" alt=""><canvas aria-hidden="true"></canvas><div class="flash"></div>
+  <div class="over">${bar(`<button class="lang">${w.other}</button>`)}<h1>${w.hero}</h1>
+  <div class="proof" hidden></div>
+  <div class="deckline"><div class="pile" aria-hidden="true"></div><button class="snap" aria-label="${w.snap}"><span></span></button><p class="clock"><b>${w.clocks[0]}</b><small>${w.snap}</small></p></div>
+  <div class="go">${mine.map(([c, p]) => `<button class="btn mine" data-c="${esc(c)}">${esc(p.title)}</button>`).join("")}<button class="btn" data-new>${w.start}</button><button class="link" id="code">${w.have}</button></div></div></section>
+  <section class="band b1"><h2>${w.clocks[0]}</h2><p>${w.how[0]}</p></section><section class="band b2"><h2>${w.clocks[2]}</h2><p>${w.how[1]}</p></section><section class="band b3"><h2>${w.clocks[3]}</h2><p>${w.how[2]}</p><img src="img/ball.webp" width="480" height="600" loading="lazy" alt=""></section>
+  <section class="band b4"><p>${w.price}</p><button class="btn" data-new>${w.start}</button><a href="privacy.html#${lang}">${w.rules}</a></section></div>`);
+  $(".lang").onclick = () => { setLang(lang === "en" ? "es" : "en"); home(); }; app.querySelectorAll("[data-new]").forEach((b) => (b.onclick = create)); $("#code").onclick = askCode;
   app.querySelectorAll("[data-c]").forEach((b) => (b.onclick = () => go(b.dataset.c)));
+  // The front page is a tiny party: three photos you can't see, then it's noon.
+  const root = $(".night"), cv = $("canvas"), snap = $(".snap"), pile = $(".pile"), proof = $(".proof"), clock = $(".clock"), h1 = $("h1"), calm = matchMedia("(prefers-reduced-motion:reduce)").matches, fl = $(".flash"), shots = []; let act = 0, wait = false; snap.disabled = true;
+  import("./party.js").then((m) => { if ($("canvas") !== cv) return; stage = m.mount(cv, { still: calm }); root.classList.add("on"); snap.disabled = false; }).catch((e) => { console.warn(e); $(".deckline").hidden = true; });
+  const flash = () => fl.animate([{ opacity: 0.95 }, { opacity: 0 }], { duration: calm ? 1 : 420, easing: "ease-out" });
+  const say = (i, t) => { clock.firstChild.textContent = w.clocks[i]; clock.lastChild.textContent = t; };
+  const card = (src, i) => `<figure style="--i:${i}"><img src="${src}" alt=""><figcaption>${w.clocks[i]}</figcaption></figure>`;
+  snap.onclick = () => {
+    if (wait || !stage) return;
+    if (act === 3) { act = 0; shots.length = 0; stage.act(0); pile.innerHTML = proof.innerHTML = ""; proof.hidden = true; h1.textContent = w.hero; root.classList.remove("noon"); say(0, w.snap); snap.ariaLabel = w.snap; return; }
+    shots.push(stage.shoot()); flash(); navigator.vibrate?.(15); pile.insertAdjacentHTML("beforeend", `<img src="${shots.at(-1)}" style="--i:${act}" alt="">`);
+    if (act < 2) { stage.act(++act); return say(act, act === 1 ? w.locked : w.snap2); }
+    wait = true; say(2, w.locked); setTimeout(() => { if ($("canvas") !== cv) return; wait = false; act = 3; stage.act(3); flash(); root.classList.add("noon"); h1.textContent = w.this; proof.innerHTML = shots.map(card).join(""); proof.hidden = false; pile.innerHTML = ""; say(3, w.redo); snap.ariaLabel = w.redo; }, 900);
+  };
 }
 function create() {
   const d = new Date(Date.now() - 6 * 36e5), iso = (x) => `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, 0)}-${String(x.getDate()).padStart(2, 0)}`;
@@ -53,7 +70,7 @@ function askCode() {
   $(".lang").onclick = home; $("form").onsubmit = (e) => { e.preventDefault(); const c = e.target.c.value.trim().toUpperCase(); busy($(".btn"), async () => { await call("info", { code: c }); go(c); }); };
 }
 function join(p) {
-  show(`<form class="page">${bar(`<button type="button" class="lang">${w.other}</button>`)}<p class="lede" style="margin-top:auto">${esc(w.joinTo(p.host))}</p><h1 style="font-size:clamp(42px,13vw,60px)">${esc(p.title)}</h1><p class="lede">${w.lede}</p>
+  show(`<form class="page invited">${bar(`<button type="button" class="lang">${w.other}</button>`)}<p class="lede" style="margin-top:auto">${esc(w.joinTo(p.host))}</p><h1 style="font-size:clamp(42px,13vw,60px)">${esc(p.title)}</h1><p class="lede">${w.lede}</p>
   <label class="f">${w.yname}<input type="text" name="name" maxlength="24" autocomplete="given-name" value="${esc(S.name || "")}"></label>
   <label class="check"><input type="checkbox" name="adult"><span>${w.adult}</span></label><button class="btn">${w.join}</button><a class="fine" style="text-align:center" target="_blank" href="privacy.html#${lang}">${w.rules}</a></form>`);
   $(".lang").onclick = () => { setLang(lang === "en" ? "es" : "en"); join(p); };
@@ -71,7 +88,7 @@ async function party(p) {
   <div class="qr">${qr.createSvgTag({ scalable: true, margin: 0 })}</div><p class="code">${code}</p><div class="row"><a class="btn alt" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(w.invMsg(p.title, link(code)))}">${w.wa}</a><button class="btn" id="share">${w.share}</button></div>
   <p class="fine" style="text-align:center"><span id="ppl"></span></p></div></section>
   <section class="pane cam"><video playsinline muted autoplay></video><div class="cambar"><div><b>${esc(p.title)}</b><span class="cd"></span></div><button class="round" id="flip" aria-label="Flip camera">${flipIcon}</button></div>
-  <div class="camfoot"><p class="hint">${w.hint}</p><button class="round" data-to="0" aria-label="${w.invite}">${qrIcon}</button><button class="shutter" aria-label="Film"><svg viewBox="0 0 98 98" aria-hidden="true"><circle cx="49" cy="49" r="45" fill="none" stroke="#fff4e455" stroke-width="5"/><circle class="ring" cx="49" cy="49" r="45" fill="none" stroke="#ff6b35" stroke-width="6" stroke-dasharray="283" stroke-dashoffset="283"/></svg><span></span></button><button class="round" data-to="2" aria-label="${w.mine}">${listIcon}</button></div>
+  <div class="camfoot"><p class="hint">${w.hint}</p><button class="round" data-to="0" aria-label="${w.invite}">${qrIcon}</button><button class="shutter" aria-label="Film"><svg viewBox="0 0 98 98" aria-hidden="true"><circle cx="49" cy="49" r="45" fill="none" stroke="#fff4e455" stroke-width="5"/><circle class="ring" cx="49" cy="49" r="45" fill="none" stroke="#ff3d8b" stroke-width="6" stroke-dasharray="283" stroke-dashoffset="283"/></svg><span></span></button><button class="round" data-to="2" aria-label="${w.mine}">${listIcon}</button></div>
   <div class="gate"><div class="page">${bar(`<button class="lang" id="out">${w.back}</button>`)}<h1 style="margin-top:auto;font-size:clamp(40px,12vw,56px)">${esc(p.title)}</h1><p class="lede" id="why">${w.camWhy}</p><button class="btn" id="open">${w.open}</button><button class="link" data-to="0">${w.invite}</button></div></div></section>
   <section class="pane"><div class="page">${bar(`<button class="lang" data-to="1">${w.back}</button>`)}<h2 style="font-size:32px">${w.mine}</h2><ul class="shots"></ul><p class="fine">${w.mineNote}</p><p class="push"><span class="big count cd2"></span><br><span class="fine">${w.until}</span></p></div></section></div>`);
   const deck = $(".deck"), video = $("video"), to = (i, smooth = true) => deck.scrollTo({ left: i * deck.clientWidth, behavior: smooth && !matchMedia("(prefers-reduced-motion:reduce)").matches ? "smooth" : "instant" });
