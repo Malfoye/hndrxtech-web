@@ -1,6 +1,6 @@
 // Cuts the party into one movie, in the browser: a case file of the night. Fast collages, the best seconds of each
 // clip, freeze frames marked as evidence, and a wall with everybody on it. The soundtrack is made here, so nothing to license.
-import qrcode from "./qrcode.js?v=1798313436"; import { goat } from "./toon.js?v=1798313436";
+import qrcode from "./qrcode.js?v=1798314286"; import { goat } from "./toon.js?v=1798314286";
 const SITE = "hndrxtech.com/lastnight";
 const BPM = 122, BEAT = 60 / BPM, WD = 720, HT = 1280;
 const RED = "#ff2d3f", YEL = "#ffd23a", BLUE = "#2f62ff", INK = "#0b0b0c", DESK = [RED, BLUE, YEL, "#fff"];
@@ -176,7 +176,7 @@ export async function makePlayer(canvas, m, words, onLoad, kit = makeKit()) {
       if (x.v != null) { load(x); const v = vids[x.v]; if (v.readyState && Math.abs(v.currentTime - x.at) > 0.08) v.currentTime = x.at; v.preservesPitch = false; v.playbackRate = x.rate || 1; v.g.gain.value = x.rate ? 1 : x.type === "open" ? 0.8 : 1; v.play().catch(() => {}); }
       // The music steps back when somebody is talking
       mg?.gain.setTargetAtTime(x.type === "shot" && x.v != null ? 0.36 : 0.75, ac.currentTime, 0.05);
-      load(reels.find((r) => r.from > x.from && r.v !== x.v) || null); self.onClip?.(c && !["title", "wall", "burst"].includes(x.type) ? { ...c, id: x.is ? x.is.map((i) => list[i].id).join(", ") : c.id } : null);
+      load(reels.find((r) => r.from > x.from && r.v !== x.v) || null); self.onClip?.(c && !["title", "wall", "burst"].includes(x.type) ? { ...c, id: x.is ? x.is.map((i) => list[i].id).join(", ") : c.id, who: (x.is ? x.is.map((i) => list[i]) : [c]).filter((y, i, a) => y.g && a.findIndex((z) => z.g === y.g) === i).map((y) => ({ g: y.g, by: y.by })) } : null);
     }
     const p = t - x.from, q = p / (x.to - x.from), v = x.v != null ? vids[x.v] : null, live = v && v.readyState >= 2 && !v.seeking ? v : null;
     if (v && !live && p < 0.4 && cur > 0) g.drawImage(last, 0, 0, WD, HT); // still warming up: hold the last picture instead of blinking
