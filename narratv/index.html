@@ -123,7 +123,11 @@ const STORIES=[
 {id:'nobodys-driving',n:{en:'Nobody’s Driving',es:'Nadie va manejando'},cat:'suspense',who:'Nico',cover:'nd-hook.jpg',
  d:{en:'Ray is driving the school bus down the mountain, and his eyes keep closing. There’s a crash at the bottom, traffic is stopped, and you’re up front with your little brother, Nico.',es:'Ray va manejando el camión de la escuela montaña abajo y se le cierran los ojos. Hubo un choque allá abajo, el tráfico está parado y tú vas adelante con Nico, tu hermanito.'},
  eps:[{id:'hook',num:1,msgs:[{en:'RAY IS FALLING ASLEEP',es:'RAY SE ESTÁ QUEDANDO DORMIDO'}],v:'nd-1-hook.mp4',ask:[{en:'Sam. Do something.',es:'Sam. Haz algo.'}],
-  opt:[{t:{en:'A. Pull the brake. Your little brother has nothing to hold on to',es:'A. Jalar el freno. Tu hermanito no tiene de dónde agarrarse'},to:'2A'},{t:{en:'B. Steer into the snow. Nobody can see what’s behind it',es:'B. Girar hacia la nieve. Nadie ve qué hay detrás'},to:'2B'}]}]}
+  opt:[{t:{en:'A. Pull the brake. Your little brother has nothing to hold on to',es:'A. Jalar el freno. Tu hermanito no tiene de dónde agarrarse'},to:'2A'},{t:{en:'B. Steer into the snow. Nobody can see what’s behind it',es:'B. Girar hacia la nieve. Nadie ve qué hay detrás'},to:'2B'}]},
+  {id:'2A',num:2,img:'nd-2a.jpg',msgs:[{en:'WE’RE SLIDING',es:'NOS ESTAMOS PATINANDO'}],v:'nd-2a.mp4',ask:[{en:'Sam. Ray’s not breathing.',es:'Sam. Ray no está respirando.'}],
+  opt:[{t:{en:'A. Help Ray now. Any weight up front can tip the bus',es:'A. Ayudar a Ray ahora. Cualquier peso adelante puede volcar el camión'},to:'3A'},{t:{en:'B. Get the kids out first. Ray isn’t breathing',es:'B. Sacar primero a los niños. Ray no está respirando'},to:'3B'}]},
+  {id:'2B',num:2,img:'nd-2b.jpg',msgs:[{en:'WHAT’S BEHIND THE SNOW',es:'QUÉ HAY DETRÁS DE LA NIEVE'}],v:'nd-2b.mp4',ask:[{en:'Sam. Ray’s not breathing.',es:'Sam. Ray no está respirando.'}],
+  opt:[{t:{en:'A. Help Ray now. Any weight up front can tip the bus',es:'A. Ayudar a Ray ahora. Cualquier peso adelante puede volcar el camión'},to:'3A'},{t:{en:'B. Get the kids out first. Ray isn’t breathing',es:'B. Sacar primero a los niños. Ray no está respirando'},to:'3B'}]}]}
 ];
 const GEN=Object.keys(T.en.g),gn=c=>L.g[c]||c;
 /* ===== Lo que se guarda en este dispositivo ===== */
