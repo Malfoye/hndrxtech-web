@@ -17,6 +17,8 @@ export function makeCamera(canvas) {
     // Phones only allow one camera at a time: let go of one, then take the other. The microphone never stops.
     flip() { return (swap ??= (async () => { const was = facing; eye?.stop(); facing = was === "user" ? "environment" : "user"; want = z = 1;
       try { await wear((await gum({ video: look() })).getVideoTracks()[0]); } catch (e) { facing = was; await wear((await gum({ video: look() })).getVideoTracks()[0]); } })().finally(() => (swap = null))); },
+    // Picks front or back, whether or not the camera is already running
+    async aim(f) { if (f === facing) return; if (self.on) await self.flip(); else { facing = f; want = z = 1; } },
     setZoom(x) { want = Math.min(MAX_ZOOM, Math.max(1, x)); return want; },
     light(on) { return eye?.applyConstraints({ advanced: [{ torch: on }] }).catch(() => {}); },
     tape() { if (!canvas.captureStream) return new MediaStream([eye, mic]); return new MediaStream([canvas.captureStream(30).getVideoTracks()[0], mic]); },

@@ -232,3 +232,4 @@ html:has(#app){touch-action:pan-x pan-y}#app button,#app a{touch-action:manipula
 .rolling #dares{visibility:hidden}.cam:has(.rolling) .me,.cam:has(.rolling) .chip,.deck:has(.rolling)~.tabs{visibility:hidden}.snaptop{margin-bottom:-4px}.room{padding-bottom:40px}
 @media (max-height:640px){.hint{display:none}}
 .camfoot.locked .hold{background:var(--hot);color:#fff}
+.rolling .dare.must{visibility:visible}.rolling .must .other{display:none}.rolling .must .do{border-radius:18px;padding-right:16px}
