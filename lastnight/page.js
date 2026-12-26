@@ -1,0 +1,6 @@
+// The two reading pages (privacy, delete): one language at a time, and a way back that lands where you were.
+const T = { en: ["Back", "Español"], es: ["Atrás", "English"] }, app = !!window.ReactNativeWebView; let l = location.hash.slice(1); if (!T[l]) l = (navigator.language || "en").startsWith("es") ? "es" : "en";
+if (app) { ReactNativeWebView.postMessage(JSON.stringify({ t: "auth", show: false })); document.querySelector("meta[name=viewport]").content += ",maximum-scale=1,user-scalable=no"; addEventListener("gesturestart", (e) => e.preventDefault(), { passive: false }); }
+const draw = () => { document.documentElement.lang = l; for (const s of document.querySelectorAll("section[lang]")) s.hidden = s.lang !== l; document.getElementById("back").lastChild.textContent = T[l][0]; const o = document.getElementById("other"); o.textContent = T[l][1]; };
+document.getElementById("back").onclick = (e) => { e.preventDefault(); if (history.length > 1 && document.referrer.startsWith(location.origin)) history.back(); else location.href = "./"; };
+document.getElementById("other").onclick = (e) => { e.preventDefault(); l = l === "en" ? "es" : "en"; history.replaceState(null, "", "#" + l); draw(); scrollTo(0, 0); }; draw();
