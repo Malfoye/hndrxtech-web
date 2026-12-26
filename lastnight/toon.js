@@ -1,6 +1,6 @@
 // The front page: hand-drawn cartoon people standing in a room that was built and lit in Blender.
 // The rooms are pictures, the people are drawn live, and party.js decides where everybody is.
-import { blocking } from "./party.js?v=1798320529";
+import { blocking } from "./party.js?v=1798320712";
 const { sin, cos, abs, min, max, PI, atan2, hypot } = Math, LINE = "#2a1a30", OUT = 10;
 const BOX = [-1160, -60, 2480, 2130]; // the part of the drawing every room picture covers
 const skinA = "#f2bd92", skinB = "#c98a5e", skinC = "#e8a878";
@@ -99,7 +99,9 @@ export const portrait = (g, shirt, q, t = 1) => person(g, { shirt, hip: [0, 0], 
 const pics = {}, get = (src) => (pics[src] ??= new Promise((ok, no) => { const i = new Image(); i.onload = () => ok((pics[src].img = i)); i.onerror = no; i.src = src; }));
 const file = (n) => new URL("img/" + n, import.meta.url).href, url = (lang, a) => file(`r-${lang}${a}.webp`), reels = {};
 const reel = (n, loop) => (reels[n] ??= (() => { const v = document.createElement("video"); v.muted = v.playsInline = true; v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.preload = "auto"; v.loop = !!loop; v.src = file(n + ".mp4"); v.load(); const on = (_, m) => { v.at = m.mediaTime; v.requestVideoFrameCallback(on); }; v.requestVideoFrameCallback?.(on); return v; })());
-export const load = (lang, still) => { if (!still) reel(`m-${lang}0`); return get(url(lang, 0)).then(() => { [1, 2, 3].reduce((p, a) => p.then(() => get(url(lang, a))), Promise.resolve()).then(() => { if (still) return; reel("ball", 1); for (const a of [1, 2, 3]) reel(`m-${lang}${a}`); }).catch(() => {}); }); };
+export const load = (lang, still) => { if (!still) reel(`m-${lang}0`); return get(url(lang, 0)).then(() => { get(url(lang, 1)).then(() => { if (!still) { reel("ball", 1); reel(`m-${lang}1`); } }).catch(() => {}); }); };
+// The rest only comes down once somebody plays with the front page, so opening it stays light
+export const rest = (lang, still) => { for (const a of [2, 3]) get(url(lang, a)).catch(() => {}); if (!still) for (const a of [2, 3]) reel(`m-${lang}${a}`); };
 // The camera of each film: where it starts and how many frames it takes to come home. Same numbers as blend/site.json
 const PX = 290, HC = 1.25, D = 7.5, PATH = [[0.12, -3.2, 2.3, 80], [0.42, -3.0, 1.95, 44, 1], [-0.2, -3.3, 0.8, 44, 1], [-0.5, -2.5, 1.25, 52]];
 const camera = (a, f) => { const [x, y, z, n, out] = PATH[a], p = min(1, max(0, f / (n - 1))), u = out ? 1 - (1 - p) ** 3 : p * p * p * (p * (p * 6 - 15) + 10); return [x * (1 - u), y + (-D - y) * u, z + (HC - z) * u]; };
