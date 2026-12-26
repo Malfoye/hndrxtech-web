@@ -1,6 +1,6 @@
 // Cuts the party into one movie, in the browser: a case file of the night. Fast collages, the best seconds of each
 // clip, freeze frames marked as evidence, and a wall with everybody on it. The soundtrack is made here, so nothing to license.
-import qrcode from "./qrcode.js?v=1798319039"; import { goat } from "./toon.js?v=1798319039";
+import qrcode from "./qrcode.js?v=1798320529"; import { goat } from "./toon.js?v=1798320529"; import { promptOf } from "./words.js?v=1798320529";
 const SITE = "hndrxtech.com/lastnight";
 const BPM = 122, BEAT = 60 / BPM, WD = 720, HT = 1280;
 const RED = "#ff2d3f", YEL = "#ffd23a", BLUE = "#2f62ff", INK = "#0b0b0c", DESK = [RED, BLUE, YEL, "#fff"];
@@ -18,9 +18,11 @@ export function direct(list, awards = 0) {
   // Photos wait until there are enough for a collage, and the collages take turns
   const flush = () => { const k = pics.length; if (!k) return; const x = { is: pics, desk: desk++ % DESK.length }; pics = [];
     if (k === 1) add("shot", 3, { i: x.is[0], at: 0 }); else if (k === 3 || (k === 2 && desk % 2)) add("split", k + 2, x); else if (k === 4) add("grid", 6, x); else add(heap++ % 2 ? "strip" : "pile", k + 1, x); };
+  const calls = new Set(all.filter((i) => list[i].dare >= 100).sort((a, b) => score(list[b]) - score(list[a])).slice(0, 6)); // Truth or Dare: the question gets its own card first
   for (let i = 0; i < n; i++) {
     if (gaps.has(i)) { flush(); add("gap", 4, { mins: Math.round((list[i].at - list[i - 1].at) / 6e4), joke: joke++ }); }
     if (list[i].photo && list[i].dare == null) { pics.push(i); if (pics.length >= [3, 5, 4, 6][size % 4]) { flush(); size++; } continue; }
+    if (list[i].dare >= 100 && calls.has(i)) { flush(); add("call", 4, { i, still: true }); }
     if (list[i].photo) { add("shot", 3, { i, at: 0 }); continue; }
     if (i === star && hot && n >= 6) { flush(); const p = picks(n >= 14 ? 14 : 6, star); if (p.length % 2) p.pop(); add("burst", p.length / 2 + 1, { is: p }); }
     const rank = films.indexOf(i), want = n <= 4 ? 12 : rank === 0 ? 9 : rank < films.length / 3 ? 6 : rank < (films.length * 2) / 3 ? 4 : 3, [b, at] = part(i, want), len = b * BEAT;
@@ -28,7 +30,7 @@ export function direct(list, awards = 0) {
     if (i === star && hot) { const s = 4 * BEAT * 0.5, d = list[i].dur / 1000; if (d > s + 0.2) add("again", 4, { i, at: Math.max(0, Math.min(list[i].peak / 1000 - s / 2, d - s - 0.05)), rate: 0.5 }); }
     if (n >= 4 && rank < 3 && (rank === 0 || list[i].wild >= 28)) add("freeze", 5, { i, at: Math.max(0, Math.min(list[i].peak / 1000, list[i].dur / 1000 - 5 * BEAT - 0.05)), letter: letter++, still: true });
   }
-  flush(); if (n >= 4) add("wall", 9, { is: all }); if (n >= 3) add("facts", 6); for (let k = 0; k < Math.min(3, awards); k++) add("award", 5, { k }); add("credits", 12);
+  flush(); if (n >= 4) add("wall", 9, { is: all }); if (n >= 3) add("facts", 6); for (let k = 0; k < Math.min(4, awards); k++) add("award", 5, { k }); add("credits", 12);
   return { segs, end: t * BEAT };
 }
 // Leaves out photos that are black, blank or nearly the same as the one before. Never touches a dare, never leaves fewer than five.
@@ -70,6 +72,7 @@ async function track(len, segs) {
       else if (x.type === "burst") { const last = j === n - 1; if (!last) { kick(t); click(t); click(t + BEAT / 2); const r = j < n / 2 ? 2 : 4; for (let s = 0; s < r; s++) hiss(t + (s * BEAT) / r, 0.1 + (0.2 * j) / n, 0.07, 1600); osc("sawtooth", 220 * 2 ** (j / n), t, 0.09, BEAT); } }
       else if (x.type === "freeze") { if (j === 0) scratch(t); if (j === 1) thud(t); if (j === 2) { for (const s of [0, 0.12, 0.24, 0.36]) { const f = hiss(t + s, 0.1, 0.09, 2400, "bandpass"); f.Q.value = 6; } } if (j === 4) { clap(t); clap(t + BEAT / 2); hiss(t + BEAT * 0.75, 0.3, 0.1, 1800); } }
       else if (x.type === "gap") { hiss(t, 0.06, 0.03, 6000); hiss(t + BEAT / 2, 0.035, 0.03, 6000); if (j === 2) bleat(t); }
+      else if (x.type === "call") { if (j === 0) { thud(t); clap(t); } if (j === 1) { thud(t); hiss(t, 0.2, 0.3, 4000); } if (j > 1) for (let s = 0; s < 4; s++) hiss(t + (s * BEAT) / 4, 0.08 + 0.03 * (j * 4 + s - 8), 0.06, 1500); }
       else if (x.type === "again") { if (j % 2 === 0) thud(t); osc("sawtooth", roots[0] / 2, t, 0.1, 0.5); }
       else if (x.type === "facts") { if (j % 2 === 0) { thud(t); clap(t); chord(roots[j / 2], j / 2, t, 0.06, 0.4); } else { hiss(t, 0.1, 0.05, 7000); hiss(t + BEAT / 2, 0.1, 0.05, 7000); } }
       else if (x.type === "award") { if (j < 2) for (let s = 0; s < 4; s++) hiss(t + (s * BEAT) / 4, 0.1 + 0.04 * (j * 4 + s), 0.06, 1500); else { if (j === 2) { thud(t); hiss(t, 0.3, 0.7, 5000); } groove(b, t, 1); } }
@@ -97,7 +100,7 @@ export async function makePlayer(canvas, m, words, onLoad, kit = makeKit()) {
   await Promise.all([0, 1, 2, 3].map(async (w) => { for (let i = w; i < m.clips.length; i += 4) {
     try { const r = await fetch(m.clips[i].url); if (!r.ok) throw 0; const src = URL.createObjectURL(await r.blob()); let img; if (m.clips[i].photo) { img = new Image(); img.src = src; await img.decode(); } clips[i] = { ...m.clips[i], src, img }; } catch {}
     onLoad?.(++got, m.clips.length); } }));
-  const list = weed(clips.filter(Boolean).map((c) => (c.img ? { ...c, look: study(c.img) } : c))), prizes = m.awards || [], pl = direct(list, prizes.length), music = await track(pl.end, pl.segs);
+  const list = weed(clips.filter(Boolean).map((c) => (c.img ? { ...c, look: study(c.img) } : c))), prizes = [...(m.awards || []).slice(0, 3), ...(m.chickens?.length ? [{ chick: m.chickens }] : [])], pl = direct(list, prizes.length), music = await track(pl.end, pl.segs);
   onLoad?.(-1); for (const c of list) if (c.img) c.th = paint(c.img, 540, 960);
   const films = list.filter((c) => !c.photo).sort((a, b) => b.wild - a.wild); await peek(films, new Set([...pl.segs.filter((x) => x.type === "freeze").map((x) => list[x.i]), ...films.slice(0, 5)]));
   const { ac, vids } = kit, bus = ac.createGain(), dest = ac.createMediaStreamDestination(), ears = ac.createGain();
@@ -131,7 +134,7 @@ export async function makePlayer(canvas, m, words, onLoad, kit = makeKit()) {
     // Top center, clear of the buttons: the time burned in like an old film camera did it, then who filmed it
     g.textAlign = "center"; g.font = "58px Stamp"; g.shadowColor = "#ff5a00"; g.shadowBlur = 18; g.fillStyle = "#ffb03a"; g.fillText(stampT(c.at), WD / 2, 118);
     g.shadowColor = "#000a"; g.shadowBlur = 10; g.font = "700 44px Instrument"; g.fillStyle = "#fff"; g.fillText(c.by, WD / 2, 184); g.shadowBlur = 0; g.textAlign = "left";
-    const dare = c.dare != null && words.dares[c.dare]; if (dare) slab(dare, WD / 2, 262, 38, -0.025, YEL, INK); }
+    const game = c.dare >= 100, dare = game ? words.forWho(c.dare, c.to || c.by) : c.dare != null && words.dares[c.dare]; if (dare) slab(dare, WD / 2, 262, 38, -0.025, YEL, INK); }
   const hour = (c, y = 118) => { g.textAlign = "center"; g.font = "58px Stamp"; const s = stampT(c.at), w = g.measureText(s).width + 50; g.fillStyle = INK; g.fillRect((WD - w) / 2, y - 64, w, 86); g.fillStyle = "#ffb03a"; g.fillText(s, WD / 2, y); g.textAlign = "left"; };
   // Every stretch of video gets one of two players; the next one is always warmed up.
   const reels = pl.segs.filter((x) => x.i != null && !x.still && !list[x.i].photo); reels.forEach((x, k) => (x.v = k % 2));
@@ -159,7 +162,8 @@ export async function makePlayer(canvas, m, words, onLoad, kit = makeKit()) {
       place(WD / 2, HT / 2, -0.14 * R - 0.02, z, () => { for (let r = 0; r < rows; r++) for (let s = -1; s <= cols; s++) { const X = (s - (cols - 1) / 2) * w, Y = (r - (rows - 1) / 2) * h + (s % 2 ? h / 2 : 0); if (Math.hypot(X, Y) * z > 1100) continue; const id = (((r * (cols + 2) + s + 1) * 7) % n + n) % n; fill(pic(list[x.is[id]], t + id), X - w / 2 + 5, Y - h / 2 + 5, w - 10, h - 10); } });
       const a = p - BEAT * 4; if (a > 0) { g.fillStyle = `rgba(0,0,0,${0.42 * cap(a / 0.3)})`; g.fillRect(0, 0, WD, HT); slab(m.title, WD / 2, HT * 0.47, 140, -0.06, RED, "#fff", slam(a / 0.16)); if (a > BEAT) pen(words.wallT, WD / 2, HT * 0.66, 100, -0.03, "#fff", pop((a - BEAT) / 0.2)); if (a > BEAT * 1.6) { doodle("star", 120, 330, 62, 62, YEL, t, (a - BEAT * 1.6) / 0.3); doodle("star", 610, 960, 74, 74, YEL, t, (a - BEAT * 2) / 0.3, 0.3); } flash(a, 0.6); } },
     facts(x, c, p, q, t) { const k = Math.min(2, Math.floor(p / (2 * BEAT))), a = p - k * 2 * BEAT, [num, word] = [[names.length && m.cast.length, words.suspects(m.cast.length)], [count, words.proof(count)], [0, words.regrets]][k], fg = k === 2 ? INK : "#fff"; g.fillStyle = [RED, BLUE, YEL][k]; g.fillRect(0, 0, WD, HT); place(WD / 2, HT * 0.45, 0, slam(a / 0.16), () => { g.font = "700 480px Instrument"; g.textAlign = "center"; g.fillStyle = fg; g.fillText(String(num), 0, 170); g.textAlign = "left"; }); slab(word, WD / 2, HT * 0.68, 92, -0.03, fg, k === 2 ? YEL : INK, pop((a - 0.12) / 0.2)); },
-    award(x, c, p, q, t) { const a = prizes[x.k], b = p - BEAT * 2; desk(x.k + 1, t); slab(words.askTop.replace(/^[^:]*: ?/, ""), WD / 2, 260, 46, -0.02, INK, "#fff"); slab(words.asks[a.q] + words.askEnd, WD / 2, 400, 84, -0.02, "#fff", INK); if (b > 0) { a.names.forEach((k, j) => slab(k, WD / 2, 780 + j * 170, 150, 0.04, RED, "#fff", slam(b / 0.16))); doodle("crown", WD / 2, 610, 105, 80, YEL, t, b / 0.35, -0.06, 15); for (let s = 0; s < 46; s++) { const y = -60 + ((rnd(s) * 900 + b * (500 + rnd(s + 5) * 500)) % (HT + 100)); g.fillStyle = [RED, YEL, BLUE, "#fff"][s % 4]; place(rnd(s + 50) * WD, y, b * 6 + s, 1, () => g.fillRect(-9, -14, 18, 28)); } flash(b); } },
+    call(x, c, p, q, t) { const k = Math.floor(c.dare / 100) - 1, a = p - BEAT; desk(k, t); slab(words.kinds[k], WD / 2, 300, k < 2 ? 190 : 130, -0.06, k === 3 ? INK : "#fff", k === 3 ? "#fff" : k === 2 ? INK : k === 1 ? BLUE : RED, slam(p / 0.16)); slab(c.to || c.by, WD / 2, 520, 110, 0.03, INK, YEL, pop((p - 0.15) / 0.2)); if (a > 0) slab((k === 4 ? words.neverT + " " : "") + promptOf(words, c.dare), WD / 2, 860, 74, -0.02, "#fff", INK, pop(a / 0.2)); flash(p); },
+    award(x, c, p, q, t) { const a = prizes[x.k], b = p - BEAT * 2; if (a.chick) { desk(2, t); slab(words.chickT, WD / 2, 260, 110, -0.04, INK, "#fff", slam(p / 0.16)); if (p > BEAT) a.chick.forEach((k, j) => slab(k.name + words.times(k.n), WD / 2, 500 + j * 150, 110, j % 2 ? -0.03 : 0.03, RED, "#fff", slam((p - BEAT - j * 0.12) / 0.16))); goat(g, { x: 330, y: 1190, k: 1.5, face: 1, chew: 1, shades: true, walk: 0 }, t); return; } desk(x.k + 1, t); slab(words.askTop.replace(/^[^:]*: ?/, ""), WD / 2, 260, 46, -0.02, INK, "#fff"); slab(words.asks[a.q] + words.askEnd, WD / 2, 400, 84, -0.02, "#fff", INK); if (b > 0) { a.names.forEach((k, j) => slab(k, WD / 2, 780 + j * 170, 150, 0.04, RED, "#fff", slam(b / 0.16))); doodle("crown", WD / 2, 610, 105, 80, YEL, t, b / 0.35, -0.06, 15); for (let s = 0; s < 46; s++) { const y = -60 + ((rnd(s) * 900 + b * (500 + rnd(s + 5) * 500)) % (HT + 100)); g.fillStyle = [RED, YEL, BLUE, "#fff"][s % 4]; place(rnd(s + 50) * WD, y, b * 6 + s, 1, () => g.fillRect(-9, -14, 18, 28)); } flash(b); } },
     credits(x, c, p, q, t) { g.fillStyle = "#000"; g.fillRect(0, 0, WD, HT); slab(words.credits, WD / 2, 200, 66, -0.03, YEL, INK, slam(p / 0.14));
       const z = Math.min(76, 560 / names.length / 1.15); names.forEach((k, j) => { if (p > 0.3 + j * 0.13) { let s = z; g.font = `700 ${s}px Instrument`; while (g.measureText(k).width > WD - 110 && s > 20) g.font = `700 ${(s -= 3)}px Instrument`; g.textAlign = "center"; g.fillStyle = "#fff"; g.fillText(k, WD / 2, 340 + j * z * 1.15); g.textAlign = "left"; } });
       const Q = 270, qx = 55, qy = HT - 90 - Q, cells = code.getModuleCount(), dot = (Q - 36) / cells; g.fillStyle = "#fff"; g.beginPath(); g.roundRect ? g.roundRect(qx, qy, Q, Q, 22) : g.rect(qx, qy, Q, Q); g.fill(); g.fillStyle = "#000"; for (let a = 0; a < cells; a++) for (let b = 0; b < cells; b++) if (code.isDark(a, b)) g.fillRect(qx + 18 + b * dot, qy + 18 + a * dot, dot + 0.6, dot + 0.6);
