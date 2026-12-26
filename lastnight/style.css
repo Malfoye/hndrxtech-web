@@ -196,3 +196,7 @@ img.brand{height:30px;width:auto;margin-left:-4px;border-radius:0}.night .top .b
 .noonpart>*{min-width:0}
 .game.org{background:#ff8a1f;color:#1b0f2e}.game.pur{background:#7a3cf0;color:#fff}.game.pur .btn{background:#fff;color:#0b0b0c}
 .game .hero .stk{width:min(48vw,min(210px,26vh))}.play em{flex:none;margin:-6px 0 -6px -8px}.play .stk{width:68px;height:68px;display:block;overflow:visible;transform:rotate(-6deg)}.play span{flex:1}.play{gap:12px}
+
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:8px}.steps li{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:600;line-height:1.25;color:#fff}.steps .stk{width:52px;height:52px;flex:none;overflow:visible}.steps li:nth-child(odd) .stk{transform:rotate(-5deg)}.steps li:nth-child(2) .stk{transform:rotate(4deg)}
+.invited .lede{color:#e4e4e8}.invited:before{background:linear-gradient(#0000 6%,#000d 40%,#000f 62%),url(img/night.webp) top/cover}
+@media (max-width:899px){.night h1 span{text-align:center;max-width:300px}}
