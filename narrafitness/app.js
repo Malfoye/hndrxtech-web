@@ -33,23 +33,22 @@ const YEAR=365,PMAX=10;
 const daysIn=()=>{const w={},from=S.pr.at(-1)||0;for(const l of S.log)if(l.t>from)(w[day(monday(l.t))]??={})[day(l.t)]=7/l.g;return Object.values(w).reduce((a,d)=>a+min(7,Object.values(d).reduce((x,y)=>x+y,0)),0)};
 const need=n=>n<3?n-1:round(YEAR*((n-1)/(TOP-1))**1.6),levelOf=x=>{let n=1;while(n<TOP&&x+1e-6>=need(n+1))n++;return n},level=()=>levelOf(daysIn());
 const toGo=(n,x)=>{const k=max(1,Math.ceil((need(n)-x)*S.days/7-1e-6));return k==1?'Te falta 1 entrenamiento':`Te faltan ${k} entrenamientos`};
+const weeks=x=>{const w=Math.ceil((need(TOP)-x)/7-1e-6);return w<2?'Una semana':`Unas ${w} semanas`};
 const rankRow=()=>({n:S.nick,x:xpAll(),l:level(),...(S.pr.length?{p:S.pr.length}:{})});
 // insignias: cada prestigio tiene un pico más y otro color, tenis incluidos
 const PC=['#e2402f','#c77a3f','#b9c3d6','#f0b429','#3f8cff','#2fbf71','#9b5cff','#ff4fa0','#19c5d9','#f4f6fa','#14161d'];
 const badge=(p,off)=>{const n=5+p,q=[];for(let i=0;i<n*2;i++){const a=i*Math.PI/n-Math.PI/2,d=i%2?17.5:23;q.push((24+d*Math.cos(a)).toFixed(1)+','+(24+d*Math.sin(a)).toFixed(1))}return`<svg class="bdg${off?' off':''}" viewBox="0 0 48 48" role="img" aria-label="Prestigio ${p}${off?', todavía no':''}"><polygon points="${q.join(' ')}" fill="${PC[p]}" stroke="${p==10?'#f0b429':'#0004'}"/><circle cx="24" cy="24" r="12.5" fill="#141720" stroke="${p==10?'#f0b429':'#fff8'}"/><text x="24" y="29.500" text-anchor="middle">${p}</text></svg>`};
 const title=(n,p=S.pr.length)=>`${p?badge(p):''}Nivel ${n}, ${tier(n)[1]}`;
-const tier=n=>TIER.findLast(t=>t[0]<=n),pic=n=>`<img src="img/n${tier(n)[0]}.webp" alt="" width="400" height="640" loading="lazy">`;
-// cuerpo de cada nivel. Lo que más entrenas crece más.
-function form(n){const l=.1+1.65*((n-1)/(TOP-1))**.8,a=new Array(17).fill(0);for(const w of S.log)for(const k in w.ex)if(EX[k]){const c=w.ex[k].length;EX[k][4].forEach(p=>a[p]+=c);EX[k][5].forEach(p=>a[p]+=c*.4)}const x=max(...a);return{l,m:a.map(v=>max(.05,min(1.8,l+((x?v/x:.6)-.6)*.35*min(1,l*1.2))))}}
+const tier=n=>TIER.findLast(t=>t[0]<=n),pic='<img src="img/guy.webp" alt="" width="400" height="640" loading="lazy">';
 const xbar=(x,n=levelOf(x))=>{const a=need(n),b=need(n+1),f=n>=TOP?1:(x-a)/(b-a);return`<div class="xp" role="progressbar" aria-valuenow="${round(f*100)}" aria-label="Avance al siguiente nivel"><i style="width:${f*100}%"></i></div>`};
 const lastOf=k=>{for(let i=S.log.length-1;i>=0;i--)if(S.log[i].ex[k]?.length)return S.log[i].ex[k];return null};
 const toast=t=>{const e=$('toast');e.textContent=t;try{e.hidePopover();e.showPopover()}catch{}e.offsetWidth;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>{e.classList.remove('on');setTimeout(()=>{if(!e.classList.contains('on'))try{e.hidePopover()}catch{}},250)},2600)};
 
 /* ---------- personaje ---------- */
-let guy=null;const js=u=>new Promise((y,n)=>{const s=document.createElement('script');s.src=u+'?v=1798232319';s.async=false;s.onload=y;s.onerror=n;document.head.append(s)});
+let guy=null;const js=u=>new Promise((y,n)=>{const s=document.createElement('script');s.src=u+'?v=1798249066';s.async=false;s.onload=y;s.onerror=n;document.head.append(s)});
 let where='home';
 const put=id=>{where=id;if(guy)guy.place($(id));$('tag').hidden=true};
-const demo=k=>{if(!guy)return;const e=EX[k];guy.shape();guy.light(e[4],e[5]);guy.move(k);guy.face(YAW[SIDE[k]??0]);guy.play(still?0:1);plays()};
+const demo=k=>{if(!guy)return;const e=EX[k];guy.light(e[4],e[5]);guy.move(k);guy.face(YAW[SIDE[k]??0]);guy.play(still?0:1);plays()};
 const plays=()=>{for(const b of[$('splay'),$('gplay')]){const on=guy&&guy.playing();b.innerHTML=ic(on?'pause':'play');b.setAttribute('aria-label',on?'Pausar movimiento':'Ver movimiento');b.hidden=!guy}};
 $('splay').onclick=$('gplay').onclick=()=>{guy.play(guy.playing()?0:1);plays()};
 const noGL=(el,k)=>{if(!guy)el.style.background=`#3f485e url(img/${k}.webp) center/contain no-repeat`};
@@ -59,8 +58,8 @@ const forMu=m=>{const p=MU[m][1],main=Object.keys(EX).filter(k=>p.includes(EX[k]
 /* pone al personaje donde va en cada pantalla */
 function stage3d(){if($('gym').open||$('sheet').open)return;
  if(view=='progreso')return look();
- if(view=='ejercicios'&&W=='ej'){put('body');if(guy){guy.move(null);guy.shape();guy.light(fm?MU[fm][1]:[])}return sides()}
- if(view!='inicio')return;put('home');if(!guy)return;guy.move(null);guy.shape(form(level()));guy.light(S.set&&!restDay()?[...new Set((S.cur?S.cur.l:RU[nextK()][2]).flatMap(k=>EX[k][4]))]:[]);guy.face(FR)}
+ if(view=='ejercicios'&&W=='ej'){put('body');if(guy){guy.move(null);guy.light(fm?MU[fm][1]:[])}return sides()}
+ if(view!='inicio')return;put('home');if(!guy)return;guy.move(null);guy.light(S.set&&!restDay()?[...new Set((S.cur?S.cur.l:RU[nextK()][2]).flatMap(k=>EX[k][4]))]:[]);guy.face(FR)}
 let bk=0;const sides=()=>{press($('side'),b=>b.id=='s'+bk);$('tag').lastElementChild.textContent=fm?MU[fm][0]:''};
 function pickMu(m,turn=true){fm=m;if(m&&turn){bk=MU[m][3];if(guy)guy.face(bk?BK:FR)}lib();stage3d();const c=$('fm').querySelector('[aria-pressed=true]');$('fm').scrollTo({left:c.offsetLeft-$('fm').offsetLeft-60,behavior:still?'auto':'smooth'})}
 $('side').onclick=e=>{const b=e.target.closest('button');if(!b)return;bk=+b.id[1];if(guy)guy.face(bk?BK:FR);sides()};
@@ -88,7 +87,7 @@ function hoy(){for(const i of['hoy','homeru'])$(i).hidden=!S.set;if(!S.set)retur
  $('do').innerHTML=rd?`<a class="btn dark" href="#progreso">Ver mi progreso</a><button class="btn ghost" id="hgo">Entrenar otra vez</button>`:`<button class="btn big" id="hgo">${c?'Seguir entrenando':'Empezar'}</button>${c?'<button class="quiet" id="hno">Descartar y empezar de cero</button>':''}`;
  $('hoy').innerHTML=`${S.log.length||c?'':`<div id="how"><h2>Así de fácil</h2><ol><li><b>Toca Empezar</b>Sale el primer ejercicio y el personaje te enseña cómo se hace.</li><li><b>Copia el movimiento</b>¿La máquina está ocupada? Cámbiala por otra con un toque.</li><li><b>Marca cada serie</b>Nosotros contamos tu descanso y guardamos tus pesos.</li></ol></div>`}
  <div class="card" id="list"><h2>${c||rd?n:'Lo que vas a hacer'}</h2>${l.map(x=>row(x)).join('')}</div>
- <div id="side2"><a class="card" id="lvl" href="#progreso">${pic(lv)}<div><p class="sub">Tu personaje</p><h3>${title(lv)}</h3>${xbar(x,lv)}<p class="sub">${lv<TOP?`${toGo(lv+1,x)} para el nivel ${lv+1}.`:S.pr.length<PMAX?`Un año completo. Ya puedes entrar a Prestigio ${S.pr.length+1}.`:'Prestigio 10, lo más alto que hay.'}</p></div></a>
+ <div id="side2"><a class="card" id="lvl" href="#progreso">${pic}<div><p class="sub">Tu personaje</p><h3>${title(lv)}</h3>${xbar(x,lv)}<p class="sub">${lv<TOP?`${toGo(lv+1,x)} para el nivel ${lv+1}.`:S.pr.length<PMAX?`Un año completo. Ya puedes entrar a Prestigio ${S.pr.length+1}.`:'Prestigio 10, lo más alto que hay.'}</p></div></a>
  <div id="week" class="card"><div class="head"><h3>Tu semana</h3><a href="#rutinas">Cambiar plan</a></div>${week()}<p class="sub">${w>=S.days?'Cumpliste tu semana. El descanso también cuenta.':w?`Llevas ${w} de ${S.days} días.`:`Tu meta: ${S.days} días por semana.`}</p></div></div>`;
  $('hgo').onclick=()=>c?resume():start(k);if($('hno'))$('hno').onclick=()=>{S.cur=null;save();draw()}}
 
@@ -129,27 +128,27 @@ function rut(k){const r=RU[k];$('v-rutina').innerHTML=`<a class="back" href="#ru
 /* ---------- progreso ---------- */
 let sure=0;
 function heatA(){const a=new Array(17).fill(0),t=Date.now()-7*864e5;for(const l of S.log)if(l.t>t)for(const k in l.ex)if(EX[k]){const n=l.ex[k].length;EX[k][4].forEach(p=>a[p]+=n);EX[k][5].forEach(p=>a[p]+=n*.4)}return a.map(x=>min(1,x/8))}
-let show3='yo',see=0;
-function look(){put('heat');if(!guy)return;guy.move(null);guy.face(FR);const n=see||level();guy.shape(show3=='yo'?form(n):null,see?0:700);guy.heat(show3=='yo'?[]:heatA())}
+let show3='yo';
+function look(){put('heat');if(!guy)return;guy.move(null);guy.face(FR);guy.heat(show3=='yo'?[]:heatA())}
 function prog(){
  const L=S.log,wk={};L.forEach(l=>wk[day(monday(l.t))]=1);let st=0;for(let d=monday(),f=1;;f=0){if(wk[day(d)])st++;else if(!f)break;d.setDate(d.getDate()-7);d.setHours(0,0,0,0)}
  const m0=monday(),vol=L.filter(l=>l.t>=m0).reduce((a,l)=>a+Object.values(l.ex).flat().reduce((b,s)=>b+(s.w||0)*(s.r||0),0),0);
  const best=Object.keys(EX).map(k=>{const h=L.map(l=>max(0,...(l.ex[k]||[]).map(s=>s.w||0))).filter(Boolean);return h.length?{k,h,b:max(...h)}:null}).filter(Boolean).sort((a,b)=>b.h.length-a.h.length);
  const line=h=>{if(h.length<2)return'<i></i>';h=h.slice(-10);const a=min(...h),b=max(...h);return`<svg viewBox="0 0 90 32" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M${h.map((v,i)=>`${3+i*84/(h.length-1)} ${b==a?16:28-(v-a)/(b-a)*24}`).join('L')}"/></svg>`};
- $('v-progreso').innerHTML=`<h1>Tu progreso</h1><div class="prog"><div class="stage" id="heat"><div class="seg" id="s3" role="group" aria-label="Qué ver"><button data-v="yo">Tu personaje</button><button data-v="mu">Últimos 7 días</button></div><div id="lvbox"></div></div><div><p class="sub" id="pts">Cumple tus días cada semana y subes de nivel. En un año llegas a Leyenda. El músculo que más entrenas crece más.</p><dl class="kp"><div class="card"><dd>${inWeek()}/${S.days}</dd><dt>días esta semana</dt></div><div class="card"><dd>${st}</dd><dt>${st==1?'semana seguida':'semanas seguidas'}</dt></div><div class="card"><dd>${round(S.unit=='kg'?vol:vol*LB).toLocaleString('es-MX')}</dd><dt>${S.unit} esta semana</dt></div></dl>
+ $('v-progreso').innerHTML=`<h1>Tu progreso</h1><div class="prog"><div class="stage" id="heat"><div class="seg" id="s3" role="group" aria-label="Qué ver"><button data-v="yo">Tu personaje</button><button data-v="mu">Últimos 7 días</button></div><div id="lvbox"></div></div><div><p class="sub" id="pts">Cumple tus días cada semana y subes de nivel. En un año llegas a Leyenda.</p><dl class="kp"><div class="card"><dd>${inWeek()}/${S.days}</dd><dt>días esta semana</dt></div><div class="card"><dd>${st}</dd><dt>${st==1?'semana seguida':'semanas seguidas'}</dt></div><div class="card"><dd>${round(S.unit=='kg'?vol:vol*LB).toLocaleString('es-MX')}</dd><dt>${S.unit} esta semana</dt></div></dl>
  <div class="card box"><div class="head"><h2>Tus mejores pesos</h2><div class="seg" id="un" role="group" aria-label="Unidad">${['kg','lb'].map(u=>`<button aria-pressed="${u==S.unit}">${u}</button>`).join('')}</div></div>${best.length?best.slice(0,8).map(x=>`<div class="mk"><div><b>${EX[x.k][0]}</b><span>${x.h.length==1?'1 vez':x.h.length+' veces'}</span></div>${line(x.h)}<em>${show(x.b)} ${S.unit}</em></div>`).join(''):`<p class="sub">Anota el peso cuando entrenes y aquí verás cómo subes.</p>`}</div>
  <div class="card box"><h2>Prestigio</h2><p class="sub">Al llegar a Leyenda puedes empezar otra vez desde el nivel 1 y ganar una insignia. Todos la ven en el ranking.</p><div class="bds">${PC.slice(1).map((_,i)=>badge(i+1,i>=S.pr.length)).join('')}</div></div>
  <div class="card box" id="wks"><h2 style="margin-bottom:8px">Entrenamientos</h2>${L.length?L.slice(-10).reverse().map(l=>`<div class="mk" style="grid-template-columns:minmax(0,1fr) auto"><div><b></b><span>${new Date(l.t).toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'})}</span></div><span>${Object.values(l.ex).flat().length} series, ${l.m} min</span></div>`).join(''):`<p class="sub">Todavía no hay ninguno.</p><button class="btn" style="margin-top:14px" data-go="${nextK()}">Empezar ${RU[nextK()][0]}</button>`}</div>
  <p class="sub" style="font-size:14px">${user?'Guardado en tu cuenta.':'Se guarda solo en este dispositivo.'}${L.length?` <button class="quiet" id="wipe">${sure?'Toca otra vez para borrar todo':'Borrar mi historial'}</button>`:''}</p></div></div>`;
  if(L.length){[...$('v-progreso').querySelectorAll('#wks .mk b')].forEach((b,i)=>b.textContent=L[L.length-1-i].n);$('wipe').onclick=()=>{if(sure){S={...D0,unit:S.unit,days:S.days,place:S.place,lvl:S.lvl,set:1,uid:S.uid,nick:S.nick,log:[]};S.wiped=Date.now();save(1);sure=0;put('home');draw()}else{sure=1;$('wipe').textContent='Toca otra vez para borrar todo';setTimeout(()=>{sure=0;if($('wipe'))$('wipe').textContent='Borrar mi historial'},4000)}}}
  $('un').onclick=e=>{const b=e.target.closest('button');if(b){S.unit=b.textContent;save(1);put('home');prog()}};
- const x=daysIn(),lv=levelOf(x),P=S.pr.length;see=0;
+ const x=daysIn(),lv=levelOf(x),P=S.pr.length;
  const box=()=>{press($('s3'),b=>b.dataset.v==show3);if(show3=='mu'){$('lvbox').innerHTML=`<p>${L.length?'En rojo, lo que has trabajado esta semana.':'Aquí se enciende en rojo lo que entrenes.'}</p>`;return}
-  $('lvbox').innerHTML=`<h2>${title(lv)}</h2>${xbar(x,lv)}<p id="lt"></p>${lv>=TOP?P<PMAX?`<button class="btn" id="pgo">Entrar a Prestigio ${P+1}</button>`:'':`<label><span>Hoy</span><input id="lr" type="range" min="${lv}" max="${TOP}" value="${lv}" aria-label="Ver tu personaje en otro nivel"><span>Nivel ${TOP}</span></label>`}`;
-  const t=()=>{const n=see||lv,f=need(n)-x;$('lt').textContent=n>lv?`Así se ve en nivel ${n}, ${tier(n)[1]}. ${Math.ceil(f/7)<2?'Una semana más':`Unas ${Math.ceil(f/7)} semanas más`} cumpliendo tus ${S.days} días.`:lv<TOP?`${toGo(lv+1,x)} para el nivel ${lv+1}. Desliza para ver cómo se va a poner.`:P<PMAX?'Llegaste a lo más alto con un año completo.':'Prestigio 10. No hay nada más arriba.'};t();if($('pgo'))$('pgo').onclick=ask;if($('lr'))$('lr').oninput=e=>{see=+e.target.value;t();look()}};
+  $('lvbox').innerHTML=`<h2>${title(lv)}</h2>${xbar(x,lv)}<p>${lv<TOP?`${toGo(lv+1,x)} para el nivel ${lv+1}. ${weeks(x)} para Leyenda.`:P<PMAX?'Llegaste a lo más alto con un año completo.':'Prestigio 10. No hay nada más arriba.'}</p>${lv>=TOP&&P<PMAX?`<button class="btn" id="pgo">Entrar a Prestigio ${P+1}</button>`:''}`;
+  if($('pgo'))$('pgo').onclick=ask};
  const ask=()=>{$('lvbox').innerHTML=`<h2>${badge(P+1)}Prestigio ${P+1}</h2><p>Vuelves al nivel 1 y ganas la insignia y tenis nuevos. Tu historial y tus puntos se quedan. No se puede deshacer.</p><div class="two"><button class="btn ghost" id="pn">Todavía no</button><button class="btn" id="py">Sí, entrar</button></div>`;$('py').focus({preventScroll:true});$('pn').onclick=()=>box();
   $('py').onclick=()=>{S.pr=[...S.pr,Date.now()];save(1);toast(`¡Prestigio ${S.pr.length}!`);put('home');draw()}};
- $('s3').onclick=e=>{const b=e.target.closest('button');if(b){show3=b.dataset.v;see=0;box();look()}};box();look()}
+ $('s3').onclick=e=>{const b=e.target.closest('button');if(b){show3=b.dataset.v;box();look()}};box();look()}
 
 /* ---------- entrenar ---------- */
 let end=0,tot=REST,tick=0,ac=null,lock=null,panel='';
@@ -185,11 +184,11 @@ function finish(){const c=S.cur,ex={};stop();for(const k in c.s){const a=c.s[k].
  if(!n){toast('Marca al menos una serie, o sal con la flecha.');return}
  const m=max(1,min(240,round((Date.now()-c.t)/6e4))),vol=Object.values(ex).flat().reduce((a,s)=>a+(s.w||0)*(s.r||0),0);
  const up=Object.keys(ex).filter(k=>{const b=max(0,...S.log.flatMap(l=>(l.ex[k]||[]).map(s=>s.w||0))),w=max(0,...ex[k].map(s=>s.w||0));return b&&w>b});
- const x0=xpAll(),l0=level(),f0=form(l0);
+ const x0=xpAll(),l0=level();
  S.log.push({t:Date.now(),n:c.n,k:c.k,m,g:S.days,ex});if(c.k&&c.k==nextK())S.pos=(S.pos+1)%S.days;S.cur=null;save(1);const x1=xpAll(),e1=daysIn(),l1=levelOf(e1);
  for(const i of['gfig','gbody','gfoot'])$(i).hidden=true;$('gend').hidden=true;$('gbar').innerHTML='';
  const d=document.createElement('div');d.id='done';d.innerHTML=`<div class="stage slot" id="dfig"></div><div><h2>${l1>l0?l1==TOP?'¡Ya eres Leyenda!':`¡Subiste a nivel ${l1}!`:'Entrenamiento hecho'}</h2><p class="lv"><b>+${x1-x0} puntos</b><span>${title(l1)}</span></p>${xbar(e1,l1)}<dl class="nums"><div><dd>${n}</dd><dt>series</dt></div><div><dd>${m}</dd><dt>min</dt></div>${vol?`<div><dd>${num(round(S.unit=='kg'?vol:vol*LB))}</dd><dt>${S.unit} en total</dt></div>`:''}</dl>${up.length?`<p><b>Subiste de peso en ${up.map(k=>EX[k][0].toLowerCase()).join(', ')}.</b></p>`:''}<p class="sub">La próxima te toca ${RU[nextK()][0].toLowerCase()}.</p>${ACC&&!user?`<button class="btn" id="ds">Guardar mi progreso</button><p class="sub">Crea tu cuenta para no perderlo si cambias de celular.</p>`:''}<button class="btn${ACC&&!user?' ghost':''}" id="dp">Ver mi progreso</button></div>`;$('gym').firstElementChild.append(d);
- put('dfig');if(guy){guy.move(null);guy.face(FR);guy.light([]);guy.shape(f0);setTimeout(()=>where=='dfig'&&guy.shape(form(l1),1800),500)}
+ put('dfig');if(guy){guy.move(null);guy.face(FR);guy.light([]);}
  $('dp').onclick=()=>{$('gym').close();location.hash='progreso'};if($('ds'))$('ds').onclick=()=>account();$('d'+(ACC&&!user?'s':'p')).focus({preventScroll:true})}
 $('gym').addEventListener('close',()=>{stop();lock?.release();lock=null;if(where=='dfig')put('home');$('done')?.remove();draw()});
 
@@ -237,13 +236,13 @@ function nickWire(box){const f=box.querySelector('.nf'),i=f.nick,m=f.querySelect
 async function setNick(n){const a=await app0();while(busy)await new Promise(y=>setTimeout(y,100));clearTimeout(push.t);S.nick=n;keep();const{cur:_,uid:__,...d}=S;await a.store(d);if(n)await a.publish(day(monday()),rankRow(),xpWeek());else await a.unpublish(day(monday()))}
 let rw='w',rn=0;
 async function rank(){const V=$('v-ranking'),x=xpAll();
- if(!user||!S.nick){V.innerHTML=`<h1>Ranking</h1><div class="card join"><div class="pics">${[1,8,16].map(pic).join('')}</div><div><h2>Compite con los demás</h2><p>Ganas 50 puntos cada día que entrenas y 10 por cada serie. Cada lunes todos empiezan de cero.</p>${user?nickForm():'<button class="btn" id="rj">Entrar para competir</button>'}</div></div>`;if(user)nickWire(V);else $('rj').onclick=()=>account();return}
+ if(!user||!S.nick){V.innerHTML=`<h1>Ranking</h1><div class="card join"><div class="pics">${pic}</div><div><h2>Compite con los demás</h2><p>Ganas 50 puntos cada día que entrenas y 10 por cada serie. Cada lunes todos empiezan de cero.</p>${user?nickForm():'<button class="btn" id="rj">Entrar para competir</button>'}</div></div>`;if(user)nickWire(V);else $('rj').onclick=()=>account();return}
  V.innerHTML=`<h1>Ranking</h1><div class="tools"><div class="seg" id="rw" role="group" aria-label="Periodo"><button data-v="w">Esta semana</button><button data-v="t">Desde siempre</button></div></div><div class="card box" id="rl" aria-live="polite"><p class="sub">Cargando…</p></div><p class="sub">50 puntos por entrenar y 10 por cada serie, hasta 350 al día. El de la semana empieza de cero cada lunes.</p>`;
  press($('rw'),b=>b.dataset.v==rw);$('rw').onclick=e=>{const b=e.target.closest('button');if(b){rw=b.dataset.v;rank()}};
  const w=rw=='w',my=w?xpWeek():x,n=++rn;try{const a=await app0(),{list,pos}=await a.top(w?day(monday()):'',my);if(n!=rn)return;
-  const row=(r,i)=>`<li class="${r.me?'me':''}"><em>${i}</em><span class="pf">${pic(max(1,min(TOP,r.l|0)))}</span><div><b></b><span>${title(max(1,min(TOP,r.l|0)),max(0,min(PMAX,r.p|0)))}</span></div><strong>${num(r.x|0)}</strong></li>`;
+  const row=(r,i)=>`<li class="${r.me?'me':''}"><em>${i}</em><span class="pf"></span><div><b></b><span>${title(max(1,min(TOP,r.l|0)),max(0,min(PMAX,r.p|0)))}</span></div><strong>${num(r.x|0)}</strong></li>`;
   const all=[...list];let h=list.map((r,i)=>row(r,i+1)).join('');if(pos){const r={...rankRow(),me:1,x:my};all.push(r);h+=row(r,pos)}
-  $('rl').innerHTML=(h?`<ol class="rk">${h}</ol>`:'')+(my?'':`<p class="sub" style="padding:10px 0">Entrena ${w?'esta semana ':''}para aparecer aquí.</p>`);[...$('rl').querySelectorAll('li b')].forEach((b,i)=>b.textContent=all[i].n+(all[i].me?' (tú)':''))}
+  $('rl').innerHTML=(h?`<ol class="rk">${h}</ol>`:'')+(my?'':`<p class="sub" style="padding:10px 0">Entrena ${w?'esta semana ':''}para aparecer aquí.</p>`);[...$('rl').querySelectorAll('li b')].forEach((b,i)=>{b.textContent=all[i].n+(all[i].me?' (tú)':'');b.closest('li').querySelector('.pf').textContent=all[i].n[0].toUpperCase()})}
  catch(e){console.error(e);if(n==rn){$('rl').innerHTML='<p class="sub">No se pudo cargar. Revisa tu internet.</p><button class="btn ghost" id="rr" style="margin-top:12px">Intentar otra vez</button>';$('rr').onclick=rank}}}
 
 /* ---------- navegación ---------- */
@@ -264,6 +263,6 @@ for(const n in SOCIAL)if(SOCIAL[n]){const a=document.createElement('a');a.href=S
 me();draw();if(ACC&&S.uid)app().catch(console.error);
 /* el personaje pesa más que todo lo demás, por eso llega después de la página */
 Promise.all(['three.min.js','guy.js','guy3d.js'].map(js)).then(()=>{guy=makeGuy($('cv'));guy.wear(PC[S.pr.length]);wire();document.body.classList.add('g3');for(const i of['sfig','gfig'])$(i).style.background='';
- if($('done')){put('dfig');guy.shape(form(level()))}else if($('gym').open){put('gfig');demo(S.cur.l[S.cur.i])}else if($('sheet').open){put('sfig');demo(sheet.k)}else stage3d()}).catch(e=>{console.error(e);$('cv').hidden=true;document.body.classList.add('no3')});
+ if($('done')){put('dfig')}else if($('gym').open){put('gfig');demo(S.cur.l[S.cur.i])}else if($('sheet').open){put('sfig');demo(sheet.k)}else stage3d()}).catch(e=>{console.error(e);$('cv').hidden=true;document.body.classList.add('no3')});
 if(location.hostname=='hndrxtech.com'&&'serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
