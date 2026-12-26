@@ -162,3 +162,16 @@ img.brand{height:30px;width:auto;margin-left:-4px;border-radius:0}.night .top .b
 
 .sign h1{margin-top:auto;font-size:clamp(40px,12vw,56px)}.keys{display:grid;gap:12px;justify-items:center}.apple{width:min(100%,400px);height:40px;border-radius:20px;background:#fff;color:#1f1f1f;border:1px solid #dadce0;font:500 15px/1 system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:9px}.apple:disabled{opacity:.5}.goog{width:min(100%,400px);min-height:44px;display:grid;justify-items:center;color-scheme:light}
 .sign .fine a{color:#fff}
+
+/* sheets sit at the bottom, so they don't need the space the notch does */
+.sheet .page{padding-top:24px}.sheet h2:focus{outline:0}
+.pcard{width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px;text-align:left;background:var(--night2);color:#fff;border-radius:20px;padding:14px 14px 14px 18px;min-height:76px}.pcard:active{transform:scale(.98)}
+.pcard span{display:grid;gap:1px;min-width:0}.pcard b{font-size:19px;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pcard small{font-size:15px;color:var(--lilac)}.pcard .who:empty{display:none}
+.pcard i{flex:none;font-style:normal;font-weight:700;font-size:16px;background:#fff;color:#000;border-radius:20px;padding:10px 18px}.pcard.hot i{background:var(--dawn)}.pcard.hot .when{color:var(--dawn);font-weight:700}
+.plist{display:grid;gap:10px}.plist .pcard{border-top:0}.plist .pcard small{white-space:normal}.go .pcard{background:#1c1c1ef0;margin-bottom:10px}.go .pcard b{margin:0;display:block;background:none;color:#fff;padding:0;height:auto}
+.vtop{display:flex;justify-content:space-between;align-items:baseline;font-size:17px}.vtop span{color:#6b6b70;font-weight:600;font-variant-numeric:tabular-nums}
+.segs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:0 0 4px}.segs button{height:44px;display:grid;align-items:center}.segs s{display:block;height:8px;border-radius:4px;background:#e2e2e6;transition:background .2s}.segs .in s{background:var(--hot)}.segs .cur s{outline:2.5px solid #000;outline-offset:2px}
+.names button{display:flex;align-items:center;gap:8px;transition:background .15s,opacity .2s}.names .mini{margin:0 0 0 -8px}.names.done button{opacity:.35}.names.done [aria-pressed=true]{opacity:1;background:var(--hot)}.names [aria-pressed=true]:after{content:"";width:14px;height:8px;border:solid #fff;border-width:0 0 3px 3px;transform:rotate(-45deg) translate(2px,-2px)}
+.vnext{min-height:44px;margin-top:8px;font-weight:700;text-decoration:underline;text-underline-offset:4px;color:#000}
+.picks{list-style:none;padding:0;margin:0}.picks button{width:100%;min-height:48px;display:flex;justify-content:space-between;align-items:center;gap:14px;text-align:left;color:#000;border-top:1px solid #e2e2e6}.picks span{color:#6b6b70;font-size:15px}.picks b{text-align:right}
+.plist .pcard b{color:#fff}.vnext,.picks button,.segs button{padding-left:0;padding-right:0}

@@ -1,6 +1,6 @@
 // Cuts the party into one movie, in the browser: a case file of the night. Fast collages, the best seconds of each
 // clip, freeze frames marked as evidence, and a wall with everybody on it. The soundtrack is made here, so nothing to license.
-import qrcode from "./qrcode.js?v=1798318694"; import { goat } from "./toon.js?v=1798318694";
+import qrcode from "./qrcode.js?v=1798318943"; import { goat } from "./toon.js?v=1798318943";
 const SITE = "hndrxtech.com/lastnight";
 const BPM = 122, BEAT = 60 / BPM, WD = 720, HT = 1280;
 const RED = "#ff2d3f", YEL = "#ffd23a", BLUE = "#2f62ff", INK = "#0b0b0c", DESK = [RED, BLUE, YEL, "#fff"];
