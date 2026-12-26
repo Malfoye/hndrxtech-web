@@ -146,7 +146,7 @@ body.am{background:#fff}
 /* the app: who you are */
 .face{width:var(--s);height:var(--s);border-radius:50%;background:#2c2c2e;color:#fff;display:inline-grid;place-items:center;overflow:hidden;font-weight:700;font-size:calc(var(--s)*.42);text-decoration:none}.face img{width:100%;height:100%;object-fit:cover}
 .mini{width:30px;height:30px;border-radius:50%;object-fit:cover;vertical-align:-8px;margin-right:7px}
-.enter{height:100dvh}.enter:after{background:linear-gradient(#000b,transparent 34%,transparent 48%,#000 80%)}.terms{margin-top:auto;padding-bottom:178px;text-align:center;font-size:14px;color:var(--lilac)}.terms a{color:#fff}
+.enter{height:100dvh}.enter:after{background:linear-gradient(#000b,transparent 34%,transparent 48%,#000 80%)}.terms{margin-top:auto;padding-bottom:178px;text-align:center;font-size:14px;color:var(--lilac)}.terms a,.terms .code{color:#fff}.terms .code{letter-spacing:0;background:none;border:0;font:inherit;text-decoration:underline;padding:8px;opacity:.75;cursor:pointer}
 .pic{display:grid;justify-items:center;gap:12px;cursor:pointer}.pic input{position:absolute;opacity:0;width:1px;height:1px}
 .who{text-align:center;margin-top:10px}.who h1{font-size:38px;margin-top:16px}.who p{color:var(--lilac);font-size:18px;margin-top:4px}
 .stats{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);text-align:center;color:var(--lilac);font-size:15px}.stats b{display:block;font-size:30px;letter-spacing:-.03em;color:#fff}
