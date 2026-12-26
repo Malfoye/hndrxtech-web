@@ -233,3 +233,4 @@ html:has(#app){touch-action:pan-x pan-y}#app button,#app a{touch-action:manipula
 @media (max-height:640px){.hint{display:none}}
 .camfoot.locked .hold{background:var(--hot);color:#fff}
 .rolling .dare.must{visibility:visible}.rolling .must .other{display:none}.rolling .must .do{border-radius:18px;padding-right:16px}
+.pane .hub{min-height:100%;padding-bottom:18px}.pane .tkt{min-height:clamp(230px,calc(100dvh - 500px),430px)}.pane .hub .reel.many{overscroll-behavior-x:auto}
