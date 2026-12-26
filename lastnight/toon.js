@@ -1,6 +1,6 @@
 // The front page: hand-drawn cartoon people standing in a room that was built and lit in Blender.
 // The rooms are pictures, the people are drawn live, and party.js decides where everybody is.
-import { blocking } from "./party.js?v=1798318328";
+import { blocking } from "./party.js?v=1798318694";
 const { sin, cos, abs, min, max, PI, atan2, hypot } = Math, LINE = "#2a1a30", OUT = 10;
 const BOX = [-1160, -60, 2480, 2130]; // the part of the drawing every room picture covers
 const skinA = "#f2bd92", skinB = "#c98a5e", skinC = "#e8a878";

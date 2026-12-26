@@ -1,4 +1,4 @@
-import { W } from "./words.js?v=1798318328"; import { API, API_KEY } from "./config.js?v=1798318328"; import qrcode from "./qrcode.js?v=1798318328"; import * as Q from "./queue.js?v=1798318328"; import { makePlayer, makeKit } from "./movie.js?v=1798318328"; import { wildest } from "./wild.js?v=1798318328"; import { makeCamera } from "./camera.js?v=1798318328"; import { makeJam } from "./jam.js?v=1798318328";
+import { W } from "./words.js?v=1798318694"; import { API, API_KEY } from "./config.js?v=1798318694"; import qrcode from "./qrcode.js?v=1798318694"; import * as Q from "./queue.js?v=1798318694"; import { makePlayer, makeKit } from "./movie.js?v=1798318694"; import { wildest } from "./wild.js?v=1798318694"; import { makeCamera } from "./camera.js?v=1798318694"; import { makeJam } from "./jam.js?v=1798318694";
 // Browsers can hold on to an old copy for ten minutes. If there's a newer one, load it, once, and never in the middle of a party.
 const fresh = async () => { const mine = new URL(import.meta.url).searchParams.get("v"); if (!mine || new URLSearchParams(location.search).has("p")) return; try { const v = (await (await fetch("v.txt?" + Date.now(), { cache: "no-store" })).text()).trim(); if (/^\d+$/.test(v) && +v > +mine && sessionStorage.getItem("ln-v") !== v) { sessionStorage.setItem("ln-v", v); await fetch(location.pathname, { cache: "reload" }); location.reload(); } } catch {} }; fresh(); document.addEventListener("visibilitychange", () => { if (!document.hidden && document.querySelector(".night")) fresh(); });
 const app = document.getElementById("app"), MAX = 10000, TAP = 260;
@@ -37,12 +37,30 @@ const share = async (text) => { if (tellApp({ t: "share", text })) return; if (n
 let stage, jam;
 const loud = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="waves" d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="cross" d="m16 9.5 5 5M21 9.5l-5 5"/></svg>`;
 const face = (me, size = 40) => `<span class="face" style="--s:${size}px">${me?.photo ? `<img src="${esc(me.photo)}" alt="">` : esc((me?.name || "?")[0].toUpperCase())}</span>`;
+// Everyone needs an account to film. On the website Apple's and Google's own buttons sit on the page.
+const GOOGLE_ID = "442025827707-kb60j4rm9jv1d5b51uipvqmr51kdqrul.apps.googleusercontent.com", APPLE_ID = ""; // APPLE_ID stays empty until Apple has the website on file
+const script = (src) => new Promise((ok, no) => { if (document.querySelector(`script[src="${src}"]`)?.dataset.on) return ok(); const s = document.createElement("script"); s.src = src; s.onload = () => { s.dataset.on = 1; ok(); }; s.onerror = () => { s.remove(); no({ code: "net" }); }; document.head.append(s); });
+const sha = async (x) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(x)))].map((b) => b.toString(16).padStart(2, "0")).join("");
+let next; // what they were doing when we asked for an account: "join", "create" or nothing
+function account(p, what) {
+  if (S.session && S.me) return true; next = what; if (S.session) return setup(), false;
+  const odd = /Instagram|FBAN|FBAV|TikTok|musical_ly|Bytedance|Snapchat|Line\//i.test(navigator.userAgent); // Google won't sign anyone in inside these apps, and the camera is blocked there too
+  show(`<div class="page invited sign">${bar(`<button class="lang">${w.back}</button>`)}<h1>${p ? esc(p.title) : w.start}</h1><p class="lede">${odd ? w.odd : w.signWhy}</p>${odd ? `<button class="btn" id="cp">${w.cpl}</button>` : `<div class="keys">${APPLE_ID ? `<button type="button" class="apple"><svg viewBox="0 0 24 24" width="20" aria-hidden="true"><path fill="currentColor" d="M17.05 12.54c-.03-2.6 2.12-3.85 2.22-3.91-1.21-1.77-3.1-2.01-3.77-2.04-1.6-.16-3.13.94-3.94.94-.82 0-2.07-.92-3.4-.9-1.75.03-3.37 1.02-4.27 2.59-1.82 3.16-.47 7.84 1.31 10.4.87 1.26 1.9 2.67 3.26 2.62 1.31-.05 1.8-.85 3.39-.85 1.58 0 2.03.85 3.41.82 1.41-.02 2.3-1.28 3.16-2.55 1-1.46 1.41-2.88 1.43-2.95-.03-.01-2.75-1.05-2.8-4.17ZM14.45 4.9c.72-.87 1.21-2.09 1.08-3.3-1.04.04-2.3.69-3.05 1.57-.67.77-1.26 2.01-1.1 3.2 1.16.09 2.35-.59 3.07-1.47Z"/></svg>${w.apple}</button>` : ""}<div class="goog"></div></div>`}<p class="fine" style="text-align:center">${w.terms} <a href="privacy.html#${lang}" target="_blank">${w.rules}</a></p></div>`);
+  $(".lang").onclick = () => (p ? join(p) : home()); if (odd) { $("#cp").onclick = async () => { try { await navigator.clipboard.writeText(location.href); toast(w.copied); } catch { toast(location.href); } }; return false; }
+  const got = async (x) => { try { const r = await call("signin", x); S.session = r.session; S.me = r.me; S.hint = x.name || S.name || ""; store.set(S); route(); } catch (e) { oops(e); } };
+  const box = $(".goog"); script("https://accounts.google.com/gsi/client").then(() => { if ($(".goog") !== box) return; google.accounts.id.initialize({ client_id: GOOGLE_ID, callback: (r) => { let name = ""; try { name = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(r.credential.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0)))).given_name || ""; } catch {} got({ provider: "google", token: r.credential, name }); }, ux_mode: "popup", use_fedcm_for_button: true }); google.accounts.id.renderButton(box, { theme: "outline", size: "large", shape: "pill", text: "continue_with", width: Math.min(400, box.clientWidth), locale: lang }); }).catch(oops);
+  if (!APPLE_ID) return false;
+  const apple = $(".apple"), nonce = crypto.randomUUID() + crypto.randomUUID(); apple.disabled = true; // the popup only opens if nothing is awaited between the tap and signIn()
+  Promise.all([script(`https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/${lang === "es" ? "es_MX" : "en_US"}/appleid.auth.js`), sha(nonce)]).then(([, n]) => { AppleID.auth.init({ clientId: APPLE_ID, scope: "name", redirectURI: "https://hndrxtech.com/lastnight/", nonce: n, usePopup: true }); apple.disabled = false; }).catch(oops);
+  apple.onclick = () => AppleID.auth.signIn().then((r) => got({ provider: "apple", token: r.authorization.id_token, nonce, name: r.user?.name?.firstName || "" })).catch((e) => { if (!/popup_closed|user_cancel|cancelled/i.test(e?.error || "")) { console.warn(e); toast(w.err.signin); } });
+  return false;
+}
 // The app asks who you are first. The phone itself draws the Apple and Google buttons over the empty space at the bottom.
 function enter() {
   show(`<section class="night enter"><canvas aria-hidden="true"></canvas><div class="over">${bar(`<button class="lang">${w.other}</button>`)}<h1><img src="img/logo-${lang}.webp" alt="${w.brand}"><span>${w.hero}</span></h1><p class="terms">${w.terms} <a href="privacy.html#${lang}">${w.rules}</a><br><button class="code">${w.review}</button></p></div></section>`);
   $(".code").onclick = () => { tellApp({ t: "auth", show: false }); show(`<div class="page">${bar(`<button class="lang">${w.back}</button>`)}<h1>${w.review}</h1><form class="page" style="padding:0"><label>${w.reviewL}<input name="c" type="text" autocomplete="off" autocapitalize="characters" required></label><button class="btn">${w.reviewGo}</button></form></div>`); $(".lang").onclick = enter; $("form").onsubmit = (e) => { e.preventDefault(); const v = e.target.c.value.trim().toUpperCase(); busy($(".btn"), async () => { const r = await call("signin", { provider: "review", token: v }); S.session = r.session; S.me = r.me; store.set(S); route(); }); }; };
   $(".lang").onclick = () => { setLang((S.pick = lang === "en" ? "es" : "en")); store.set(S); enter(); }; const cv = $("canvas"); $(".night").classList.add("on");
-  import("./toon.js?v=1798318328").then(async (m) => { await m.load(lang); if ($("canvas") !== cv) return; stage = m.mount(cv, { lang, below: () => $("h1 span").getBoundingClientRect().bottom - cv.getBoundingClientRect().top }); let a = 0; timers.push(setInterval(() => stage?.act((a = (a + 1) % 3)), 3600)); }).catch(console.warn);
+  import("./toon.js?v=1798318694").then(async (m) => { await m.load(lang); if ($("canvas") !== cv) return; stage = m.mount(cv, { lang, below: () => $("h1 span").getBoundingClientRect().bottom - cv.getBoundingClientRect().top }); let a = 0; timers.push(setInterval(() => stage?.act((a = (a + 1) % 3)), 3600)); }).catch(console.warn);
   hears.signin = async (x) => { tellApp({ t: "auth", show: false }); try { const r = await call("signin", x); S.session = r.session; S.me = r.me; S.hint = x.name || ""; store.set(S); route(); } catch (e) { oops(e); tellApp({ t: "auth", show: true, lang }); } };
   tellApp({ t: "auth", show: true, lang });
 }
@@ -72,7 +90,7 @@ async function profile() {
 function home() {
   const mine = Object.entries(S.parties).filter(([, p]) => p.reveal > Date.now() - 7 * 864e5).sort((a, b) => b[1].reveal - a[1].reveal);
   show(`<div class="land"><section class="night"><img class="still" src="img/${look === 1 ? "night" : "room"}.webp" alt=""><canvas aria-hidden="true"></canvas><div class="flash"></div>
-  <div class="over">${bar(inApp ? `<button class="lang" id="me" aria-label="${w.prof}">${face(S.me, 42)}</button>` : `<button class="lang">${w.other}</button>`)}<h1><img src="img/logo-${lang}.webp" alt="${w.brand}"><span>${w.hero}</span></h1>
+  <div class="over">${bar(S.me ? `<button class="lang" id="me" aria-label="${w.prof}">${face(S.me, 42)}</button>` : `<button class="lang">${w.other}</button>`)}<h1><img src="img/logo-${lang}.webp" alt="${w.brand}"><span>${w.hero}</span></h1>
   <button class="vol" aria-label="${w.music}" aria-pressed="${!S.quiet}" hidden>${loud}</button><div class="proof" hidden></div>
   <div class="deckline"><div class="pile" aria-hidden="true"></div><button class="snap" aria-label="${w.snap}"><span></span></button><p class="clock"><b>${w.clocks[0]}</b><small>${w.snap}</small></p></div>
   <div class="go"><button class="btn" data-new>${w.start}</button><div class="two"><button class="link" id="code">${w.have}</button>${mine.length ? `<button class="link" id="mine">${w.yours} <b>${mine.length}</b></button>` : ""}</div>${inApp ? `<a class="fine" style="text-align:center;padding:6px" href="privacy.html#${lang}">${w.rules}</a>` : ""}</div></div></section>
@@ -80,12 +98,12 @@ function home() {
   <section class="noonpart"><div class="prints"><img src="img/${look === 1 ? "p" : "a"}1.webp" width="480" height="600" loading="lazy" alt=""><img src="img/${look === 1 ? "p" : "a"}2.webp" width="480" height="600" loading="lazy" alt=""></div>
   <div class="cost"><h2>${w.plansT}</h2><ul>${w.plans.map(([n, c, d]) => `<li><span><b>${n}</b><small>${d}</small></span><strong>${c}</strong></li>`).join("")}</ul><p>${w.small}</p><button class="btn" data-new>${w.start}</button><a href="privacy.html#${lang}">${w.rules}</a></div></section>
   <dialog class="sheet"><div class="page"><div class="top"><h2>${w.yours}</h2><button class="lang" id="shut">${w.close}</button></div><ul class="plist">${mine.map(([c, p]) => { const ms = p.reveal - Date.now(); return `<li><button data-c="${esc(c)}"><b>${esc(p.title)}</b><span${ms > 0 ? "" : ' class="hot"'}>${ms > 0 ? w.inHours(Math.ceil(ms / 36e5)) : w.ready}</span></button></li>`; }).join("")}</ul></div></dialog></div>`);
-  $(".over .lang").onclick = inApp ? profile : () => { setLang((S.pick = lang === "en" ? "es" : "en")); store.set(S); home(); }; app.querySelectorAll("[data-new]").forEach((b) => (b.onclick = create)); $("#code").onclick = askCode;
+  $(".over .lang").onclick = S.me ? profile : () => { setLang((S.pick = lang === "en" ? "es" : "en")); store.set(S); home(); }; app.querySelectorAll("[data-new]").forEach((b) => (b.onclick = create)); $("#code").onclick = askCode;
   app.querySelectorAll("[data-c]").forEach((b) => (b.onclick = () => go(b.dataset.c))); if ($("#mine")) $("#mine").onclick = () => { $(".sheet").showModal(); // a host can move the time, so ask again; erased parties leave the list
     mine.forEach(async ([c, p]) => { const b = $(`[data-c="${c}"]`); try { const n = await call("info", { code: c }), ms = n.revealAt - Date.now(), l = b.lastChild; p.reveal = n.revealAt; l.textContent = ms > 0 ? w.inHours(Math.ceil(ms / 36e5)) : w.ready; l.classList.toggle("hot", ms <= 0); } catch (e) { if (e.code !== "no_party") return; delete S.parties[c]; b.parentNode.remove(); } store.set(S); }); }; $("#shut").onclick = () => $(".sheet").close(); $(".sheet").onclick = (e) => e.target === $(".sheet") && $(".sheet").close();
   // The front page is a tiny party: three photos you can't see, then it's noon.
   const root = $(".night"), cv = $("canvas"), snap = $(".snap"), pile = $(".pile"), proof = $(".proof"), clock = $(".clock"), h1 = $("h1 span"), calm = matchMedia("(prefers-reduced-motion:reduce)").matches, fl = $(".flash"), shots = []; let act = 0, wait = false; snap.disabled = true;
-  (look === 1 ? import("./toon.js?v=1798318328") : import("./room.js?v=1798318328")).then(async (m) => { await m.load?.(lang, calm); if ($("canvas") !== cv) return; stage = m.mount(cv, { still: calm, lang, below: () => h1.getBoundingClientRect().bottom - cv.getBoundingClientRect().top, above: () => snap.getBoundingClientRect().top - cv.getBoundingClientRect().top, words: lang === "es" ? ["PERDÓN", "MÁ"] : ["SORRY", "MOM"] }); root.classList.add("on"); snap.disabled = false; }).catch((e) => { console.warn(e); $(".deckline").hidden = true; });
+  (look === 1 ? import("./toon.js?v=1798318694") : import("./room.js?v=1798318694")).then(async (m) => { await m.load?.(lang, calm); if ($("canvas") !== cv) return; stage = m.mount(cv, { still: calm, lang, below: () => h1.getBoundingClientRect().bottom - cv.getBoundingClientRect().top, above: () => snap.getBoundingClientRect().top - cv.getBoundingClientRect().top, words: lang === "es" ? ["PERDÓN", "MÁ"] : ["SORRY", "MOM"] }); root.classList.add("on"); snap.disabled = false; }).catch((e) => { console.warn(e); $(".deckline").hidden = true; });
   const flash = () => fl.animate([{ opacity: 0.95 }, { opacity: 0 }], { duration: calm ? 1 : 420, easing: "ease-out" });
   const say = (i, t) => { clock.firstChild.textContent = w.clocks[i]; clock.lastChild.textContent = t; };
   const card = (src, i) => `<figure style="--i:${i}"><img src="${src}" alt=""><figcaption class="stamp">${w.clocks[i]}</figcaption></figure>`;
@@ -99,20 +117,19 @@ function home() {
   };
 }
 function create() {
+  if (!account(null, "create")) return;
   const d = new Date(Date.now() - 6 * 36e5), iso = (x) => `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, 0)}-${String(x.getDate()).padStart(2, 0)}`;
   const max = new Date(+d + 13 * 864e5);
   show(`<form class="page">${bar(`<button type="button" class="lang">${w.back}</button>`)}<h1 style="font-size:40px">${w.start}</h1>
   <label class="f">${w.ptitle}<input type="text" name="title" maxlength="40" placeholder="${w.ptitleEx}" autocomplete="off"></label>
-  ${S.me ? "" : `<label class="f">${w.yname}<input type="text" name="name" maxlength="24" autocomplete="given-name" value="${esc(S.name || "")}"></label>`}
   <label class="f">${w.date}<input type="date" name="date" value="${iso(d)}" min="${iso(d)}" max="${iso(max)}"></label>
-  ${S.me ? "" : `<label class="check"><input type="checkbox" name="adult"><span>${w.adult}</span></label>`}
   <button class="btn push">${w.make}</button>${inApp ? "" : `<p class="fine">${w.price}</p>`}</form>`);
   $(".lang").onclick = home;
   $("form").onsubmit = (e) => { e.preventDefault(); const f = e.target; busy($(".btn"), async () => {
     const [y, m, day] = f.date.value.split("-").map(Number), revealAt = +new Date(y, m - 1, day + 1, 12);
     if (!revealAt) throw { code: "bad_time" };
-    const r = await call("create", { title: f.title.value, ...(S.me ? { session: S.session } : { name: f.name.value, adult: f.adult.checked }), revealAt, tz: Intl.DateTimeFormat().resolvedOptions().timeZone, lang, device: S.device });
-    if (!S.me) S.name = f.name.value; S.parties[r.code] = { key: r.guestKey || S.session, title: f.title.value, reveal: revealAt }; store.set(S); go(r.code);
+    const r = await call("create", { title: f.title.value, session: S.session, revealAt, tz: Intl.DateTimeFormat().resolvedOptions().timeZone, lang, device: S.device });
+    S.parties[r.code] = { key: r.guestKey || S.session, title: f.title.value, reveal: revealAt }; store.set(S); go(r.code);
   }); };
 }
 function askCode() {
@@ -121,11 +138,10 @@ function askCode() {
 }
 function join(p) {
   show(`<form class="page invited">${bar(`<button type="button" class="lang">${w.other}</button>`)}<p class="lede" style="margin-top:auto">${esc(w.joinTo(p.host))}</p><h1 style="font-size:clamp(42px,13vw,60px)">${esc(p.title)}</h1><p class="lede">${w.lede}</p>
-  ${S.me ? "" : `<label class="f">${w.yname}<input type="text" name="name" maxlength="24" autocomplete="given-name" value="${esc(S.name || "")}"></label>`}
-  ${S.me ? "" : `<label class="check"><input type="checkbox" name="adult"><span>${w.adult}</span></label>`}<button class="btn">${w.join}</button>${!inApp && matchMedia("(pointer:coarse)").matches ? `<a class="link" id="toapp" style="text-align:center" href="lastnight://?p=${encodeURIComponent(p.code)}">${w.toApp}</a>` : ""}<a class="fine" style="text-align:center" target="_blank" href="privacy.html#${lang}">${w.rules}</a></form>`);
+  <button class="btn">${w.join}</button>${!inApp && matchMedia("(pointer:coarse)").matches ? `<a class="link" id="toapp" style="text-align:center" href="lastnight://?p=${encodeURIComponent(p.code)}">${w.toApp}</a>` : ""}<a class="fine" style="text-align:center" target="_blank" href="privacy.html#${lang}">${w.rules}</a></form>`);
   $(".lang").onclick = () => { setLang((S.pick = lang === "en" ? "es" : "en")); store.set(S); join(p); };
-  $("form").onsubmit = (e) => { e.preventDefault(); const f = e.target; busy($(".btn"), async () => {
-    const r = await call("join", { code: p.code, ...(S.me ? { session: S.session } : { name: f.name.value, adult: f.adult.checked }) }); if (!S.me) S.name = f.name.value; S.parties[p.code] = { key: r.guestKey || S.session, title: p.title, reveal: p.revealAt }; store.set(S); route(); }); };
+  $("form").onsubmit = (e) => { e.preventDefault(); if (!account(p, "join")) return; busy($(".btn"), async () => {
+    const r = await call("join", { code: p.code, session: S.session }); S.parties[p.code] = { key: r.guestKey || S.session, title: p.title, reveal: p.revealAt }; store.set(S); route(); }); };
 }
 const icon = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
 const flipIcon = icon("M4 9a8 8 0 0 1 14-3l2 2M20 4v4h-4M20 15a8 8 0 0 1-14 3l-2-2M4 20v-4h4"), roomIcon = icon("M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM2.5 20a6.5 6.5 0 0 1 13 0M16 4.3a3.5 3.5 0 0 1 0 6.4M18 14.2a6.5 6.5 0 0 1 3.5 5.8"), listIcon = icon("M7 4h13v13H7zM4 8v12h12"), boltIcon = icon("M13 3 5 14h6l-1 7 8-11h-6z"), lockIcon = icon("M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"), swapIcon = icon("M4 8h13l-3-3M20 16H7l3 3");
@@ -278,9 +294,11 @@ async function watch(p, kit, keep) {
   if (keep) roll(true);
 }
 async function route() {
-  if (inApp && !S.session) return enter(); if (inApp && !S.me) return setup();
-  const c = at; if (!c) return home();
-  try { const p = await call("info", S.parties[c] ? auth(c) : { code: c }); if (S.parties[c]) { S.parties[c].reveal = p.revealAt; store.set(S); } if (!S.parties[c]) { if (p.revealed) throw { code: "over" }; return join(p); } return await (p.revealed ? morning(p) : party(p)); }
+  if (inApp && !S.session) return enter(); if (S.session && !S.me) return setup();
+  const c = at, want = next; next = null; if (!c) return want === "create" ? create() : home();
+  // Joined on another phone or in the app? The account remembers.
+  if (S.me && !S.parties[c]) { const p = await call("info", { code: c, guestKey: S.session }).catch(() => null); if (p) { S.parties[c] = { key: S.session, title: p.title, reveal: p.revealAt }; store.set(S); } }
+  try { const p = await call("info", S.parties[c] ? auth(c) : { code: c }); if (S.parties[c]) { S.parties[c].reveal = p.revealAt; store.set(S); } if (!S.parties[c]) { if (p.revealed) throw { code: "over" }; join(p); if (want === "join" && S.me) app.querySelector("form").requestSubmit(); return; } return await (p.revealed ? morning(p) : party(p)); }
   catch (e) { oops(e); if (e.code === "net" || e.code === "server") { show(`<div class="page">${bar()}<h1 class="hero">${w.err[e.code]}</h1><button class="btn">OK</button></div>`); $(".btn").onclick = route; } else { at = null; try { history.replaceState(null, "", location.pathname); } catch {} home(); } }
 }
 onpopstate = () => { at = fromUrl(); route(); }; addEventListener("online", () => Q.flush(call).catch(() => {}));
