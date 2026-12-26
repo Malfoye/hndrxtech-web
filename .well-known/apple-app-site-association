@@ -1,0 +1,20 @@
+{
+ "applinks": {
+  "details": [
+   {
+    "appIDs": [
+     "YPK2LNN6FM.com.hndrxtech.lastnight"
+    ],
+    "components": [
+     {
+      "/": "/lastnight/",
+      "?": {
+       "p": "?*"
+      },
+      "comment": "Party invites"
+     }
+    ]
+   }
+  ]
+ }
+}

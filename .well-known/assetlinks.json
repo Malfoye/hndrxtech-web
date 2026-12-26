@@ -1,0 +1,17 @@
+[
+ {
+  "relation": [
+   "delegate_permission/common.handle_all_urls"
+  ],
+  "target": {
+   "namespace": "android_app",
+   "package_name": "com.hndrxtech.lastnight",
+   "sha256_cert_fingerprints": [
+    "ED:C3:7E:C1:C5:F1:73:62:E5:EC:29:1E:E7:48:38:AD:F6:24:67:3C:1E:5C:1E:D4:C1:1C:08:3E:A9:D1:18:05",
+    "E0:1B:55:37:1D:7B:82:DC:CE:7E:6F:EA:F1:EB:D9:24:B4:97:15:1A:41:48:9C:D8:B5:2E:7E:41:DF:8F:68:A8",
+    "5E:16:5F:46:FA:DD:B3:65:6E:1B:59:28:19:9A:27:8D:A5:A0:CB:BD:9C:7A:A3:9E:BD:5A:45:84:FA:4C:4A:7E",
+    "BD:8E:2A:13:F2:4C:42:3C:B1:AD:74:3A:CA:FC:42:ED:9A:A0:6B:1C:6E:DC:69:B5:BB:79:67:82:59:27:93:EF"
+   ]
+  }
+ }
+]
