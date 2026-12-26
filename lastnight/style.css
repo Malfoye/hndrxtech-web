@@ -186,3 +186,13 @@ img.brand{height:30px;width:auto;margin-left:-4px;border-radius:0}.night .top .b
 
 .glist{display:grid;gap:10px}.glist button{text-align:left;border-radius:20px;padding:13px 18px;min-height:74px;color:#fff;background:#ff2d3f}.glist .yel{background:#ffd23a;color:#0b0b0c}.glist .blue{background:#2f62ff}.glist .ink{background:#fff;color:#0b0b0c}.glist button:active{transform:scale(.98)}.glist b{display:block;font-size:23px;letter-spacing:-.03em}.glist small{font-size:15px;font-weight:600}
 .game .alt2{background:none!important;box-shadow:inset 0 0 0 3px currentColor;color:inherit!important}.game .names button{background:#fff;color:#0b0b0c}.clock2{font-size:44px!important;font-weight:700!important;font-variant-numeric:tabular-nums;letter-spacing:-.03em}.got{list-style:none;padding:0;font-weight:700;font-size:18px;max-height:130px;overflow:auto}.big2{font-size:30px!important;font-weight:700!important;letter-spacing:-.02em}.blue .two2 button{background:#fff;color:#0b0b0c}
+
+/* Game cards with their stickers */
+.cost ul:has(.gcard),.glist{display:grid;gap:12px}.cost .gcard,.glist .gcard{display:flex;justify-content:flex-start;align-items:center;gap:14px;border:0;border-radius:26px;padding:10px 18px 10px 12px;min-height:112px;color:#fff;background:#ff2d3f;text-align:left}.gcard .stk{width:92px;height:92px;flex:none;transform:rotate(-6deg);overflow:visible}.gcard:nth-child(even) .stk{transform:rotate(6deg)}
+.cost .gcard b,.glist .gcard b{display:block;font-size:26px;letter-spacing:-.035em;line-height:1.05;margin-bottom:4px}.cost .gcard small,.glist .gcard small{font-size:16px;line-height:1.25;font-weight:600;color:inherit;display:block}
+.cost .g-hunt,.glist .g-hunt{background:#ff8a1f;color:#1b0f2e}.cost .g-never,.glist .g-never{background:#2f62ff}.cost .g-potato,.glist .g-potato{background:#ffd23a;color:#1b0f2e}.cost .g-act,.glist .g-act{background:#7a3cf0}
+.glist .gcard{min-height:92px;padding:6px 16px 6px 10px}.glist .stk{width:78px;height:78px}.glist .gcard b{font-size:23px}.glist .gcard small{font-size:15px}
+.hero{flex:1;display:grid;place-items:center;min-height:150px}.hero .stk{width:min(62vw,270px);height:auto;overflow:visible}.shake .stk{animation:shake .16s linear infinite alternate}@keyframes shake{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}@media (prefers-reduced-motion:reduce){.shake .stk{animation:none}}
+.noonpart>*{min-width:0}
+.game.org{background:#ff8a1f;color:#1b0f2e}.game.pur{background:#7a3cf0;color:#fff}.game.pur .btn{background:#fff;color:#0b0b0c}
+.game .hero .stk{width:min(48vw,min(210px,26vh))}.play em{flex:none;margin:-6px 0 -6px -8px}.play .stk{width:68px;height:68px;display:block;overflow:visible;transform:rotate(-6deg)}.play span{flex:1}.play{gap:12px}
