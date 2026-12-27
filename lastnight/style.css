@@ -244,3 +244,11 @@ html:has(#app){touch-action:pan-x pan-y}#app button,#app a{touch-action:manipula
 .tkt i{flex:none;font-style:normal}.snapto{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:#1c1c1e}.snapto svg{width:27px;height:27px}.tkt .see{background:#ffb03a;color:#0b0b0c;font-weight:700;font-size:17px;border-radius:24px;padding:12px 20px}.reel .steps{padding:26px 20px;margin:0}
 .room{gap:14px}.game .round{width:44px;height:44px;background:#0000001f;color:inherit}.game.ink .round{background:#ffffff26}.game .round svg{width:24px;height:24px}
 .tkt .crew{white-space:normal}
+
+/* The explainer */
+.demo{position:relative;display:block;padding:0;border:0;background:none;align-self:center;border-radius:26px;overflow:hidden;aspect-ratio:9/10;width:min(100%,calc(46dvh*.9));flex:none}.demo video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}.demo span{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);white-space:nowrap;background:#0b0b0ccc;color:#fff;font-weight:700;font-size:15px;border-radius:20px;padding:9px 16px}
+.explain{gap:10px}.explain h1{font-size:clamp(34px,10vw,46px)}.explain .lede{font-size:17px;margin:4px 0 -6px}.explain .what{font-size:19px;font-weight:600;line-height:1.3;margin-bottom:auto}
+.seehow{align-self:center;display:flex;align-items:center;gap:8px;min-height:48px;padding:0 22px 0 16px;border-radius:24px;background:#0b0b0cd9;color:#fff;font-weight:700;font-size:18px;margin-top:auto;margin-bottom:14px;pointer-events:auto}.seehow svg{width:24px;height:24px;fill:currentColor}.enter .seehow{margin-top:10px}
+.howto{background:#000;padding:56px 20px;display:grid;gap:22px;justify-items:center}.howto h2{font-size:38px;letter-spacing:-.03em}.howto .demo{width:min(100%,420px)}
+.tv{width:100%;height:100dvh;max-width:none;max-height:none;border:0;padding:0;margin:0;background:#000;overflow:hidden}.tv video{width:100%;height:100%;object-fit:contain;display:block}.tv .round{position:absolute;right:14px;top:calc(12px + env(safe-area-inset-top));color:#fff}
+@media(max-height:680px){.demo{width:min(100%,calc(41dvh*.9))}.explain .what{font-size:17px}.explain{gap:8px}}.demo span{bottom:8px;font-size:14px;padding:7px 14px}
