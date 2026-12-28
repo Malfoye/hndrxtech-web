@@ -1,4 +1,4 @@
-import { W, promptOf } from "./words.js?v=1798355102"; import { STICKER } from "./stickers.js?v=1798355102"; import { API, API_KEY } from "./config.js?v=1798355102"; import qrcode from "./qrcode.js?v=1798355102"; import * as Q from "./queue.js?v=1798355102"; import { makePlayer, makeKit } from "./movie.js?v=1798355102"; import { wildest } from "./wild.js?v=1798355102"; import { makeCamera } from "./camera.js?v=1798355102";
+import { W, promptOf } from "./words.js?v=1798481201"; import { STICKER } from "./stickers.js?v=1798481201"; import { API, API_KEY } from "./config.js?v=1798481201"; import qrcode from "./qrcode.js?v=1798481201"; import * as Q from "./queue.js?v=1798481201"; import { makePlayer, makeKit } from "./movie.js?v=1798481201"; import { wildest } from "./wild.js?v=1798481201"; import { makeCamera } from "./camera.js?v=1798481201";
 // Browsers can hold on to an old copy for ten minutes. If there's a newer one, load it, once, and never in the middle of a party.
 const fresh = async () => { const mine = new URL(import.meta.url).searchParams.get("v"); if (!mine || new URLSearchParams(location.search).has("p")) return; try { const v = (await (await fetch("v.txt?" + Date.now(), { cache: "no-store" })).text()).trim(); if (/^\d+$/.test(v) && +v > +mine && sessionStorage.getItem("ln-v") !== v) { sessionStorage.setItem("ln-v", v); await fetch(location.pathname, { cache: "reload" }); location.reload(); } } catch {} }; fresh(); document.addEventListener("visibilitychange", () => { if (!document.hidden && document.querySelector(".night")) fresh(); });
 const app = document.getElementById("app"), MAX = 10000, TAP = 260;
@@ -18,7 +18,7 @@ setLang(lang);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const $ = (q) => app.querySelector(q);
 async function call(action, body = {}) {
-  let r; try { r = await fetch(API, { method: "POST", headers: { "content-type": "application/json", ...(API_KEY && { apikey: API_KEY }) }, body: JSON.stringify({ action, ...body }) }); } catch { throw { code: "net" }; }
+  let r; try { r = await fetch(API, { method: "POST", headers: { "content-type": "application/json", ...(API_KEY && { apikey: API_KEY }) }, body: JSON.stringify({ action, ...body }), signal: AbortSignal.timeout?.(2e4) }); } catch { throw { code: "net" }; }
   const j = await r.json().catch(() => ({ error: "server" })); if (!r.ok) throw { code: j.error || "server" }; return j;
 }
 let tt; const note = document.getElementById("toast"), toast = (m) => { const t = note; (document.querySelector("dialog[open]") || document.body).append(t); t.textContent = m; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 2600); };
@@ -32,7 +32,7 @@ const head = (left, title, right = "") => `<header class="hd">${left || "<span><
 const bar = (right = "") => `<div class="top"><img class="brand" src="img/logo-${lang}-s.webp" alt="${w.brand}">${right}</div>`;
 const busy = async (b, f) => { b.disabled = true; try { await f(); } catch (e) { oops(e); } finally { b.disabled = false; } };
 const fromUrl = () => new URLSearchParams(location.search).get("p")?.toUpperCase(); let at = fromUrl(), cold = true, jump = 0;
-const go = (c) => { at = c; try { history.pushState(null, "", c ? `?p=${c}` : location.pathname); } catch {} route(); };
+const go = (c) => { at = c; try { history.pushState(null, "", c ? `?p=${c}` : location.pathname); } catch {} return route(); };
 // Inside the iPhone/Android app: the app shares, vibrates, saves to Photos and sets the "movie is ready" alert.
 const inApp = !!window.ReactNativeWebView, tellApp = (m) => { if (inApp) window.ReactNativeWebView.postMessage(JSON.stringify(m)); return inApp; }, buzz = (n) => tellApp({ t: "buzz", big: n > 20 }) || navigator.vibrate?.(n); if (inApp) document.documentElement.classList.add("app");
 const hears = {}; window.fromApp = (m) => { if (m.signin) hears.signin?.(m.signin); else if (m.push) hears.push?.(m.push); else hears.save?.(m); };
@@ -64,7 +64,7 @@ function enter() {
   show(`<section class="night enter"><canvas aria-hidden="true"></canvas><div class="over">${bar(`<button class="lang">${w.other}</button>`)}<h1><img src="img/logo-${lang}.webp" alt="${w.brand}"><span>${w.hero}</span></h1><button class="seehow">${playIcon}${w.howT}</button><p class="terms">${w.terms} <a href="privacy.html#${lang}">${w.rules}</a><br><button class="code">${w.review}</button></p></div></section>`);
   $(".code").onclick = () => { tellApp({ t: "auth", show: false }); show(`<div class="page">${bar(`<button class="lang">${w.back}</button>`)}<h1>${w.review}</h1><form class="page" style="padding:0"><label>${w.reviewL}<input name="c" type="text" autocomplete="off" autocapitalize="characters" required></label><button class="btn">${w.reviewGo}</button></form></div>`); $(".lang").onclick = enter; $("form").onsubmit = (e) => { e.preventDefault(); const v = e.target.c.value.trim().toUpperCase(); busy($(".btn"), async () => { const r = await call("signin", { provider: "review", token: v }); S.session = r.session; S.me = r.me; store.set(S); route(); }); }; };
   $(".lang").onclick = () => { setLang((S.pick = lang === "en" ? "es" : "en")); store.set(S); enter(); }; const cv = $("canvas"); $(".night").classList.add("on"); $(".seehow").onclick = () => { tellApp({ t: "auth", show: false }); tv(["voice", "example"]); $(".tv").addEventListener("close", () => tellApp({ t: "auth", show: true, lang })); };
-  import("./toon.js?v=1798355102").then(async (m) => { await m.load(lang); if ($("canvas") !== cv) return; m.rest(lang); stage = m.mount(cv, { lang, below: () => $("h1 span").getBoundingClientRect().bottom - cv.getBoundingClientRect().top }); let a = 0; timers.push(setInterval(() => stage?.act((a = (a + 1) % 3)), 3600)); }).catch(console.warn);
+  import("./toon.js?v=1798481201").then(async (m) => { await m.load(lang); if ($("canvas") !== cv) return; m.rest(lang); stage = m.mount(cv, { lang, below: () => $("h1 span").getBoundingClientRect().bottom - cv.getBoundingClientRect().top }); let a = 0; timers.push(setInterval(() => stage?.act((a = (a + 1) % 3)), 3600)); }).catch(console.warn);
   hears.signin = async (x) => { tellApp({ t: "auth", show: false }); try { const r = await call("signin", x); S.session = r.session; S.me = r.me; S.hint = x.name || ""; store.set(S); route(); } catch (e) { oops(e); tellApp({ t: "auth", show: true, lang }); } };
   tellApp({ t: "auth", show: true, lang });
 }
@@ -140,7 +140,7 @@ function home() {
   const reel = $(".reel.many"); if (reel) { const dots = [...app.querySelectorAll(".dots i")], mark = () => { const k = Math.round(reel.scrollLeft / (reel.scrollWidth / dots.length)); dots.forEach((d, i) => d.classList.toggle("on", i === k)); }; reel.onscroll = mark; mark(); }
   $("#shut").onclick = () => $(".sheet").close(); $(".sheet").onclick = (e) => e.target === $(".sheet") && $(".sheet").close();
   demoOn(); const root = $(".night"), cv = $("canvas"), pill = $(".seehow"), h1 = $("h1 span"), calm = matchMedia("(prefers-reduced-motion:reduce)").matches; pill.onclick = () => tv(["voice", "example"]);
-  import("./toon.js?v=1798355102").then(async (m) => { await m.load(lang, calm); if ($("canvas") !== cv) return; stage = m.mount(cv, { still: calm, lang, below: () => h1.getBoundingClientRect().bottom - cv.getBoundingClientRect().top, above: () => pill.getBoundingClientRect().top - cv.getBoundingClientRect().top }); root.classList.add("on"); if (calm) return; let a = 0; timers.push(setInterval(() => { if (scrollY < innerHeight / 2) stage?.act((a = (a + 1) % 3)); if (a === 1) m.rest(lang); }, 4200)); }).catch(console.warn);
+  import("./toon.js?v=1798481201").then(async (m) => { await m.load(lang, calm); if ($("canvas") !== cv) return; stage = m.mount(cv, { still: calm, lang, below: () => h1.getBoundingClientRect().bottom - cv.getBoundingClientRect().top, above: () => pill.getBoundingClientRect().top - cv.getBoundingClientRect().top }); root.classList.add("on"); if (calm) return; let a = 0; timers.push(setInterval(() => { if (scrollY < innerHeight / 2) stage?.act((a = (a + 1) % 3)); if (a === 1) m.rest(lang); }, 4200)); }).catch(console.warn);
 }
 function create() {
   if (!account(null, "create")) return;
@@ -154,8 +154,8 @@ function create() {
   $("form").onsubmit = (e) => { e.preventDefault(); const f = e.target; busy($(".btn"), async () => {
     const [y, m, day] = f.date.value.split("-").map(Number), revealAt = +new Date(y, m - 1, day + 1, 12);
     if (!revealAt) throw { code: "bad_time" };
-    const r = await call("create", { title: f.title.value, session: S.session, revealAt, tz: Intl.DateTimeFormat().resolvedOptions().timeZone, lang, device: S.device });
-    S.parties[r.code] = { key: r.guestKey || S.session, title: f.title.value, reveal: revealAt }; store.set(S); go(r.code);
+    if (f.made) return; const r = await call("create", { title: f.title.value, session: S.session, revealAt, tz: Intl.DateTimeFormat().resolvedOptions().timeZone, lang, device: S.device });
+    S.parties[r.code] = { key: r.guestKey || S.session, title: f.title.value, reveal: revealAt }; store.set(S); f.made = true; await go(r.code);
   }); };
 }
 function askCode() {
@@ -364,9 +364,10 @@ async function party(p, start = 1) {
   timers.push(setInterval(tick, 1000), setInterval(poll, 3000), setInterval(listen, 2500), setInterval(flush, 8000));
 }
 async function morning(p) {
-  await Q.flush(call).catch(() => {});
+  // Shots still waiting to upload get a moment to arrive, but the movie never waits for them
+  const n0 = (await Q.all().catch(() => [])).filter((x) => x.code === p.code).length, up = Q.flush(call).catch(() => {}); if (n0) { await Promise.race([up, new Promise((ok) => setTimeout(ok, 4000))]); up.then(async () => { const n1 = (await Q.all().catch(() => [])).length; if (n1 < n0) { delete films[p.code]; if ($(".none")) route(); } }); }
   const c = await call("cover", auth(p.code)), time = c.latest && new Intl.DateTimeFormat(lang, { timeZone: c.tz, hour: "numeric", minute: "2-digit" }).format(c.latest);
-  if (!c.clips) { show(`<div class="page">${bar()}<h1 class="hero">${w.nothing}</h1><button class="btn">${w.back}</button></div>`, 1); $(".btn").onclick = () => go(); return; }
+  if (!c.clips) { show(`<div class="page">${bar()}<h1 class="hero none">${n0 ? w.stillUp : w.nothing}</h1><button class="btn">${w.back}</button></div>`, 1); $(".btn").onclick = () => go(); return; }
   const names = c.cast.slice(0, 2).join(", ");
   show(`<div class="page">${bar(`<button class="lang">${w.back}</button>`)}<div class="poster">${c.tiny ? `<img src="${esc(c.tiny)}" alt="">` : ""}<h1>${esc(c.title)}</h1><p>${esc(w.starring(names, c.guests - Math.min(2, c.cast.length)))}</p><p class="late">${esc(w.facts(c.clips, time))}</p>${c.top ? `<p>${esc(w.top(c.top.name, c.top.n))}</p>` : ""}</div>
   <button class="btn" id="un">${w.watch}</button><button class="btn alt" id="keep">${c.save || inApp ? w.save : w.unlock(COST.one)}</button><p class="fine" style="text-align:center">${c.unlocked ? w.keptNote : inApp || !CHARGING ? "" : c.pays ? w.unlockNote : w.freeNote(COST.one)}</p>${c.goneAt ? `<p class="fine" style="text-align:center"><b>${w.goneOn(new Intl.DateTimeFormat(lang, { timeZone: c.tz, month: "long", day: "numeric", hour: "numeric", minute: "2-digit" }).format(c.goneAt))}</b></p>` : ""}<button class="link" id="tell">${w.tell}</button>${S.hide?.[p.code]?.length ? `<button class="link" id="unhide">${w.unhide}</button>` : ""}</div>`, 1);
@@ -416,5 +417,7 @@ async function route() {
   catch (e) { oops(e); if (e.code === "net" || e.code === "server") { show(`<div class="page">${bar()}<h1 class="hero">${w.err[e.code]}</h1><button class="btn">OK</button></div>`); $(".btn").onclick = route; } else { at = null; try { history.replaceState(null, "", location.pathname); } catch {} home(); } }
 }
 onpopstate = () => { at = fromUrl(); route(); }; addEventListener("online", () => Q.flush(call).catch(() => {}));
+// Finish any upload left from before, whatever screen this is
+const rest = () => document.visibilityState === "visible" && Q.flush(call).catch(() => {}); document.addEventListener("visibilitychange", rest); setTimeout(rest, 1500);
 addEventListener("demo-noon", route);
 route();
