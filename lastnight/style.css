@@ -268,3 +268,4 @@ html:has(#app){touch-action:pan-x pan-y}#app button,#app a{touch-action:manipula
 .explain .nm{width:100%;min-height:56px;border:0;border-radius:18px;padding:0 18px;font:600 19px Instrument,sans-serif;background:#fff;color:#000}.explain .check{font-size:14px;min-height:0;align-items:center;line-height:1.25}.explain .check input{width:28px;height:28px}
 @media(max-height:760px){.explain .demo{width:min(100%,calc(30dvh*.9))}.explain h1{font-size:32px}.explain .what{font-size:16px}}
 .explain .demo{width:min(100%,calc(36dvh*.9))}@media(max-height:760px){.explain .demo{width:min(100%,calc(28dvh*.9))}}
+@media(max-height:760px){.explain .demo span{font-size:12px;padding:6px 10px;white-space:nowrap}}
