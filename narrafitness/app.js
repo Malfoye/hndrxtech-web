@@ -46,7 +46,7 @@ const lastOf=k=>{for(let i=S.log.length-1;i>=0;i--)if(S.log[i].ex[k]?.length)ret
 const toast=t=>{const e=$('toast');e.textContent=t;try{e.hidePopover();e.showPopover()}catch{}e.offsetWidth;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>{e.classList.remove('on');setTimeout(()=>{if(!e.classList.contains('on'))try{e.hidePopover()}catch{}},250)},2600)};
 
 /* ---------- personaje ---------- */
-let guy=null;const js=u=>new Promise((y,n)=>{const s=document.createElement('script');s.src=u+'?v=1798331103';s.async=false;s.onload=y;s.onerror=n;document.head.append(s)});
+let guy=null;const js=u=>new Promise((y,n)=>{const s=document.createElement('script');s.src=u+'?v=1798780994';s.async=false;s.onload=y;s.onerror=n;document.head.append(s)});
 let where='home';
 const put=id=>{where=id;if(guy)guy.place($(id));$('tag').hidden=true};
 const demo=k=>{if(!guy)return;const e=EX[k];guy.light(e[4],e[5]);forms([]);guy.move(k,YAW[SIDE[k]??0],forms);guy.play(still?0:1);plays()};
@@ -288,7 +288,7 @@ if(VIDEOS.length){$('videos').hidden=false;$('vrail').classList.toggle('one',VID
 for(const n in SOCIAL)if(SOCIAL[n]){const a=document.createElement('a');a.href=SOCIAL[n];a.textContent=n;$('soc').append(a)}
 me();draw();if(ACC&&S.uid)app().catch(console.error);
 /* el personaje pesa más que todo lo demás, por eso llega después de la página */
-Promise.all(['three.min.js','guy.js','guy3d.js'].map(js)).then(()=>{guy=makeGuy($('cv'));guy.wear(PC[S.pr.length]);wire();document.body.classList.add('g3');for(const i of['sfig','gfig'])$(i).style.background='';
+Promise.all(['three.min.js','guy.js','cara.js','guy3d.js'].map(js)).then(()=>{guy=makeGuy($('cv'));guy.wear(PC[S.pr.length]);wire();document.body.classList.add('g3');for(const i of['sfig','gfig'])$(i).style.background='';
  if($('done')){put('dfig')}else if($('gym').open){put('gfig');demo(S.cur.l[S.cur.i])}else if($('sheet').open){put('sfig');demo(sheet.k)}else stage3d()}).catch(e=>{console.error(e);$('cv').hidden=true;document.body.classList.add('no3')});
 if(location.hostname=='hndrxtech.com'&&'serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
