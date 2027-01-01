@@ -23,7 +23,7 @@ window.makeGuy=function(cv,o={}){
  const inv=N.map(n=>new T.Matrix4().makeTranslation(...H(n).negate().toArray()));
  const skel=new T.Skeleton(bones,inv),pick=[],shoes=[];
  const A={p:new Int16Array(bin(GUY.p)),n:new Int8Array(bin(GUY.n)),w:new Uint8Array(bin(GUY.w)),j:new Uint8Array(bin(GUY.j)),s:new Uint8Array(bin(GUY.s)),c:new Uint8Array(bin(GUY.c)),f:new Int16Array(bin(GUY.f)),u:new Uint16Array(bin(GUY.u)),k:new Uint16Array(bin(GUY.k)),i:new Uint16Array(bin(GUY.i))};
- const nrel=new T.Vector2(1,1),map=new T.TextureLoader().load((o.base||'')+'img/guy-map.jpg?v=1798781191',()=>{dirty=1;go();o.onmap&&o.onmap()});map.flipY=false;map.colorSpace=T.NoColorSpace;map.anisotropy=4;
+ const nrel=new T.Vector2(1,1),map=new T.TextureLoader().load((o.base||'')+'img/guy-map.jpg?v=1798781291',()=>{dirty=1;go();o.onmap&&o.onmap()});map.flipY=false;map.colorSpace=T.NoColorSpace;map.anisotropy=4;
  const cut={value:1},uS={value:[new T.Vector4(),new T.Vector4()]},uK={value:new T.Color('#ff2417')},forms=[],SIZE=[0,.013,.016,.013,.017,.013,.013,.017,.009,.012,.018,.007,.004,.012,.017,.013,.013].map(x=>x*1.7);
  const nrm=(p,I,o)=>{o.fill(0);for(let i=0;i<I.length;i+=3){const a=I[i]*3,b=I[i+1]*3,c=I[i+2]*3,ux=p[b]-p[a],uy=p[b+1]-p[a+1],uz=p[b+2]-p[a+2],vx=p[c]-p[a],vy=p[c+1]-p[a+1],vz=p[c+2]-p[a+2],x=uy*vz-uz*vy,y=uz*vx-ux*vz,z=ux*vy-uy*vx;for(const k of[a,b,c]){o[k]+=x;o[k+1]+=y;o[k+2]+=z}}for(let i=0;i<o.length;i+=3){const l=Math.hypot(o[i],o[i+1],o[i+2])||1;o[i]/=l;o[i+1]/=l;o[i+2]/=l}return o};
  // guarda la forma original, una versión lisa y cuánto crece cada punto
@@ -50,18 +50,39 @@ window.makeGuy=function(cv,o={}){
   if(n=='body'||n=='shorts')m.onBeforeCompile=s=>{s.uniforms.uA=uAct;s.uniforms.uC=cut;s.uniforms.uS=uS;s.uniforms.uK=uK;const B=n=='body';
    s.vertexShader='attribute vec4 aM;attribute float aF,aC;uniform float uA[17];varying float vL,vF,vC;varying vec3 vP;\n'+s.vertexShader.replace('#include <skinning_vertex>','#include <skinning_vertex>\nvP=transformed;').replace('#include <begin_vertex>','#include <begin_vertex>\nvL=max(aM.y/255.*uA[int(aM.x+.5)],aM.w/255.*uA[int(aM.z+.5)]);vF=aF;vC=aC;');
    s.fragmentShader='uniform float uC;uniform vec4 uS[2];uniform vec3 uK;varying float vL,vF,vC;varying vec3 vP;\n'+(B?s.fragmentShader.replace('#include <normal_fragment_maps>','vec3 mapN=vec3(texture2D(normalMap,vNormalMapUv).xy*2.-1.,0.);mapN.z=sqrt(max(.02,1.-dot(mapN.xy,mapN.xy)));mapN.xy*=normalScale;normal=normalize(tbn*mapN);'):s.fragmentShader).replace('#include <color_fragment>',(B?'float cv=texture2D(normalMap,vNormalMapUv).z;':'float cv=vC;')+'diffuseColor.rgb*=1.-min(.85,.75*uC)*cv*'+(B?'vec3(.55,.8,.86)':'1.')+';float st=mix(.7,.5+.5*sin(vF),smoothstep(.35,.85,vL));vec3 hot=mix(vec3(.62,.03,.016),vec3(1.,.13,.055),smoothstep(.1,.75,st));diffuseColor.rgb=mix(diffuseColor.rgb,hot*(1.-.5*cv),smoothstep(0.,.85,vL));float sp=0.;for(int i=0;i<2;i++)if(uS[i].w>0.)sp=max(sp,1.-smoothstep(uS[i].w*.45,uS[i].w,distance(vP,uS[i].xyz)));diffuseColor.rgb=mix(diffuseColor.rgb,uK*(1.-.4*cv),sp*.85);').replace('#include <emissivemap_fragment>','totalEmissiveRadiance+=vec3(.55,.05,.02)*smoothstep(.2,1.,vL)*.55;')};
+  // tenis: suela blanca, puntera, agujetas, franja y cuello, pintados según la altura y el largo del pie
+  if(n.startsWith('shoe')){G.computeBoundingBox();const b=G.boundingBox,cx=(b.min.x+b.max.x)/2;m.onBeforeCompile=s=>{s.uniforms.uB={value:new T.Vector4(cx,b.min.z,b.max.z,n.endsWith('R')?-1:1)};
+   s.vertexShader='varying vec3 vE,vN0;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvE=position;vN0=normal;');
+   s.fragmentShader='uniform vec4 uB;varying vec3 vE,vN0;\n'+s.fragmentShader.replace('#include <color_fragment>',`float l=(vE.z-uB.y)/(uB.z-uB.y),y=vE.y,w=.0012,x=(vE.x-uB.x)*uB.w-(l-.5)*.05;vec3 wh=vec3(.9,.9,.88),dk=diffuseColor.rgb*.42;
+#define BD(a,b,v) (smoothstep(a-w,a+w,v)*(1.-smoothstep(b-w,b+w,v)))
+float top=smoothstep(.25,.5,vN0.y);
+diffuseColor.rgb=mix(diffuseColor.rgb,dk,smoothstep(.80,.806,l-.25*(y-.04))*.55);
+diffuseColor.rgb=mix(diffuseColor.rgb,dk,(1.-smoothstep(.15,.156,l+.5*(y-.05)))*.55);
+float fr=(1.-smoothstep(.019,.021,abs(x)))*BD(.42,.76,l)*top;diffuseColor.rgb=mix(diffuseColor.rgb,dk,fr*.8);
+float ln=fract(l*17.);diffuseColor.rgb=mix(diffuseColor.rgb,wh,(1.-smoothstep(.022,.024,abs(x)))*BD(.44,.74,l)*top*smoothstep(.0,.08,ln)*(1.-smoothstep(.44,.52,ln)));
+float sl=l+(y-.03)*1.1;diffuseColor.rgb=mix(diffuseColor.rgb,wh,max(BD(.40,.445,sl),BD(.475,.52,sl))*(1.-top)*(1.-smoothstep(.082,.085,y)));
+float ve=.033+.006*smoothstep(.7,1.,l);diffuseColor.rgb=mix(wh,diffuseColor.rgb,smoothstep(ve-w,ve+w,y));
+diffuseColor.rgb*=1.-.55*BD(ve-.0012,ve+.0016,y);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.02,.022,.03),1.-smoothstep(.009,.011,y));
+diffuseColor.rgb=mix(diffuseColor.rgb,wh*(.86+.14*sin(vE.x*900.+vE.z*900.)),smoothstep(.111,.113,y));`)}}
   const M=new T.SkinnedMesh(G,m);M.frustumCulled=false;M.castShadow=true;M.receiveShadow=n=='body'||n=='shorts';g.add(M);M.bind(skel,new T.Matrix4());
   if(n.startsWith('shoe'))shoes.push(m);if(n=='body'||n=='shorts'){pick.push({G,n,M});morph(G,n,A.k.subarray(of,of+vc))}
  }
  /* la cara de El Mohicano: piezas sueltas que cuelgan de su hueso (cara.js) */
  const uW={value:0},cara={},CC={egg:[SKIN,.58],lid:[SKIN,.58],teeth:['#ffffff',.25],gap:['#3a0e12',.6],mouth:['#3a0e12',.6],fade:['#9c7d6c',.8],hair:['#15110f',.7],goat:['#15110f',.5],brow:['#15110f',.5],eW:['#ffffff',.15],eI:['#4a2a12',.2],eP:['#0b0d14',.1],eS:['#ffffff',.3],ring:['#ffc24a',.25],wrist:['#15171f',.8]},cmat={};
- for(const q of CARA){const k=Object.keys(CC).find(x=>q.n.startsWith(x)),G=new T.BufferGeometry(),P=Float32Array.from(new Int16Array(bin(q.p)),x=>x/80000),c=P.length/3;
+ for(const q of CARA){if(q.n=='fade')continue;const k=Object.keys(CC).find(x=>q.n.startsWith(x)),G=new T.BufferGeometry(),P=Float32Array.from(new Int16Array(bin(q.p)),x=>x/80000),c=P.length/3;
   G.setAttribute('normal',new T.BufferAttribute(Float32Array.from(new Int8Array(bin(q.o)),x=>x/127),3));G.setIndex(new T.BufferAttribute(new Uint16Array(bin(q.i)),1));
   if(k=='egg'){const b=new Uint8Array(bin(q.r)),C=new Float32Array(c*3).fill(1);for(let i=0;i<c;i++){const w=b[i]/255*.8;C[i*3]=1+.12*w;C[i*3+1]=1-.30*w;C[i*3+2]=1-.32*w}G.setAttribute('color',new T.BufferAttribute(C,3))}
   // ojos y cejas giran sobre su propio centro
   const s=q.n.endsWith('R')?-1:1,piv=/^lid/.test(q.n)?[s*.040,.0831,.0810]:/^brow/.test(q.n)?[0,.1,.1]:null;if(piv)for(let i=0;i<c;i++)for(let j=0;j<3;j++)P[i*3+j]-=piv[j];
   G.setAttribute('position',new T.BufferAttribute(P,3));
   const m=cmat[k]??=new T.MeshStandardMaterial({color:CC[k][0],roughness:CC[k][1],metalness:k=='ring'?.8:0,vertexColors:k=='egg',side:/lid|gap/.test(k)?T.DoubleSide:T.FrontSide});
+  // rapado: sombra de pelo corto que se difumina en la piel, más densa junto al mohawk
+  if(k=='egg'&&!m.userData.w){m.userData.w=1;m.onBeforeCompile=s=>{s.vertexShader='varying vec3 vE;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvE=position;');
+   s.fragmentShader='varying vec3 vE;float hs(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}\n'+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+float y0=.112+.22*min(vE.z,0.)+.20*max(vE.z,0.),fz=vE.z+.25*abs(vE.x),q=smoothstep(y0-.035,y0+.05,vE.y)*(1.-smoothstep(.040,.108,fz));
+q=max(q,(1.-smoothstep(.018,.046,abs(vE.x)))*smoothstep(.125,.165,vE.y)*.95);
+float px=length(fwidth(vE))*700.,gr=mix(hs(floor(vE*vec3(900.,600.,900.))),.5,smoothstep(.35,1.1,px));
+diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.115,.072,.055),clamp(q*(.62+.5*(gr-.5)),0.,1.));`)}}
   if(k=='hair'&&!m.userData.w){m.userData.w=1;m.onBeforeCompile=s=>{s.uniforms.uW=uW;s.vertexShader='uniform float uW;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nfloat hz=max(0.,position.y-.17);transformed.x+=uW*hz*hz*6.;')}}
   const M=new T.Mesh(G,m);if(piv)M.position.set(...piv);M.castShadow=/egg|hair|wrist|goat/.test(k);M.receiveShadow=k=='egg'||k=='fade'||k=='lid';bones[N.indexOf(q.b)].add(M);cara[q.n]=M}
  // ojos redondos: blanco, iris, pupila y brillo, con las medidas de heads.py
@@ -200,7 +221,7 @@ window.makeGuy=function(cv,o={}){
  /* movimientos de la biblioteca, ya puestos en este cuerpo. Cada archivo trae la forma correcta y los errores comunes */
  const PAR={belly:'hips',chest:'belly',neck:'chest',head:'neck'};for(const s of'LR')for(const[a,b]of[['clav','chest'],['uarm','clav.'],['farm','uarm.'],['twist','farm.'],['hand','farm.'],['fa','hand.'],['fb','fa.'],['thumb','hand.'],['thigh','hips'],['shin','thigh.'],['foot','shin.']])PAR[a+'.'+s]=b.endsWith('.')?b+s:b;
  const ORD=['hips','belly','chest','neck','head',...['L','R'].flatMap(s=>['clav','uarm','farm','twist','hand','fa','fb','thumb'].map(x=>x+'.'+s)),...['L','R'].flatMap(s=>['thigh','shin','foot'].map(x=>x+'.'+s))],BI=ORD.map(n=>[bones[N.indexOf(n)],PAR[n]&&bones[N.indexOf(PAR[n])],PAR[n]&&H(n).sub(H(PAR[n]))]);
- const base=o.base||'',VQ='?v=1798781191',got=new Map;
+ const base=o.base||'',VQ='?v=1798781291',got=new Map;
  const load=u=>{let p=got.get(u);if(!p){p=fetch(base+u+VQ).then(async r=>{if(!r.ok)throw Error(r.status+' '+u);const b=await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(),n=new DataView(b).getUint32(0,true);return{h:JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n))),b,o:n+4}});p.catch(()=>got.delete(u));got.set(u,p)}return p};
  const f32=(c,[o,n])=>new Float32Array(c.b,c.o+o,n);
  async function clip(id){const c=await load('mov/'+id+'.bin'),h=c.h;if(!c.p){c.p={};for(const k in h.p){const a=h.p[k],z=new Int16Array(c.b,c.o+a.q[0],a.q[1]),q=new Float32Array(z.length),n=a.n;for(let e=0;e<108;e++){let v=0;for(let i=0;i<n;i++){v+=z[e*n+i];q[i*108+e]=v/32767}}c.p[k]={n,q,h:f32(c,a.h)};for(const e of['bar','held','parts','rigid'])if(a[e])c.p[k][e]=f32(c,a[e])}c.d=f32(c,h.d);c.t={};for(const k in h.t)c.t[k]=f32(c,h.t[k])}
