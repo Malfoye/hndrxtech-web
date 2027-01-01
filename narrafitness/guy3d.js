@@ -23,7 +23,7 @@ window.makeGuy=function(cv,o={}){
  const inv=N.map(n=>new T.Matrix4().makeTranslation(...H(n).negate().toArray()));
  const skel=new T.Skeleton(bones,inv),pick=[],shoes=[];
  const A={p:new Int16Array(bin(GUY.p)),n:new Int8Array(bin(GUY.n)),w:new Uint8Array(bin(GUY.w)),j:new Uint8Array(bin(GUY.j)),s:new Uint8Array(bin(GUY.s)),c:new Uint8Array(bin(GUY.c)),f:new Int16Array(bin(GUY.f)),u:new Uint16Array(bin(GUY.u)),k:new Uint16Array(bin(GUY.k)),i:new Uint16Array(bin(GUY.i))};
- const nrel=new T.Vector2(1,1),map=new T.TextureLoader().load((o.base||'')+'img/guy-map.jpg?v=1798781291',()=>{dirty=1;go();o.onmap&&o.onmap()});map.flipY=false;map.colorSpace=T.NoColorSpace;map.anisotropy=4;
+ const nrel=new T.Vector2(1,1),map=new T.TextureLoader().load((o.base||'')+'img/guy-map.jpg?v=1798782007',()=>{dirty=1;go();o.onmap&&o.onmap()});map.flipY=false;map.colorSpace=T.NoColorSpace;map.anisotropy=4;
  const cut={value:1},uS={value:[new T.Vector4(),new T.Vector4()]},uK={value:new T.Color('#ff2417')},forms=[],SIZE=[0,.013,.016,.013,.017,.013,.013,.017,.009,.012,.018,.007,.004,.012,.017,.013,.013].map(x=>x*1.7);
  const nrm=(p,I,o)=>{o.fill(0);for(let i=0;i<I.length;i+=3){const a=I[i]*3,b=I[i+1]*3,c=I[i+2]*3,ux=p[b]-p[a],uy=p[b+1]-p[a+1],uz=p[b+2]-p[a+2],vx=p[c]-p[a],vy=p[c+1]-p[a+1],vz=p[c+2]-p[a+2],x=uy*vz-uz*vy,y=uz*vx-ux*vz,z=ux*vy-uy*vx;for(const k of[a,b,c]){o[k]+=x;o[k+1]+=y;o[k+2]+=z}}for(let i=0;i<o.length;i+=3){const l=Math.hypot(o[i],o[i+1],o[i+2])||1;o[i]/=l;o[i+1]/=l;o[i+2]/=l}return o};
  // guarda la forma original, una versión lisa y cuánto crece cada punto
@@ -221,7 +221,7 @@ diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.115,.072,.055),clamp(q*(.62+.5*(gr-.
  /* movimientos de la biblioteca, ya puestos en este cuerpo. Cada archivo trae la forma correcta y los errores comunes */
  const PAR={belly:'hips',chest:'belly',neck:'chest',head:'neck'};for(const s of'LR')for(const[a,b]of[['clav','chest'],['uarm','clav.'],['farm','uarm.'],['twist','farm.'],['hand','farm.'],['fa','hand.'],['fb','fa.'],['thumb','hand.'],['thigh','hips'],['shin','thigh.'],['foot','shin.']])PAR[a+'.'+s]=b.endsWith('.')?b+s:b;
  const ORD=['hips','belly','chest','neck','head',...['L','R'].flatMap(s=>['clav','uarm','farm','twist','hand','fa','fb','thumb'].map(x=>x+'.'+s)),...['L','R'].flatMap(s=>['thigh','shin','foot'].map(x=>x+'.'+s))],BI=ORD.map(n=>[bones[N.indexOf(n)],PAR[n]&&bones[N.indexOf(PAR[n])],PAR[n]&&H(n).sub(H(PAR[n]))]);
- const base=o.base||'',VQ='?v=1798781291',got=new Map;
+ const base=o.base||'',VQ='?v=1798782007',got=new Map;
  const load=u=>{let p=got.get(u);if(!p){p=fetch(base+u+VQ).then(async r=>{if(!r.ok)throw Error(r.status+' '+u);const b=await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(),n=new DataView(b).getUint32(0,true);return{h:JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n))),b,o:n+4}});p.catch(()=>got.delete(u));got.set(u,p)}return p};
  const f32=(c,[o,n])=>new Float32Array(c.b,c.o+o,n);
  async function clip(id){const c=await load('mov/'+id+'.bin'),h=c.h;if(!c.p){c.p={};for(const k in h.p){const a=h.p[k],z=new Int16Array(c.b,c.o+a.q[0],a.q[1]),q=new Float32Array(z.length),n=a.n;for(let e=0;e<108;e++){let v=0;for(let i=0;i<n;i++){v+=z[e*n+i];q[i*108+e]=v/32767}}c.p[k]={n,q,h:f32(c,a.h)};for(const e of['bar','held','parts','rigid'])if(a[e])c.p[k][e]=f32(c,a[e])}c.d=f32(c,h.d);c.t={};for(const k in h.t)c.t[k]=f32(c,h.t[k])}
